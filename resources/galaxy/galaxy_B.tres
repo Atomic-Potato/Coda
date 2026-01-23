@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Galaxy" load_steps=3 format=3 uid="uid://bfqf6h7kbi4tk"]
+
+[ext_resource type="Script" uid="uid://deej4mfjjdgtb" path="res://resources/galaxy/galaxy.gd" id="1_hm8vx"]
+[ext_resource type="Texture2D" uid="uid://brgpnylin5aoq" path="res://graphics/galaxies/galaxy_B.png" id="2_hm8vx"]
+
+[resource]
+script = ExtResource("1_hm8vx")
+name = &"Galaxy B"
+texture = ExtResource("2_hm8vx")
+sectors = 0
+metadata/_custom_type_script = "uid://deej4mfjjdgtb"

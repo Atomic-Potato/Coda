@@ -1,0 +1,504 @@
+[gd_scene load_steps=24 format=3 uid="uid://b22bc2m4n4nyi"]
+
+[ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
+[ext_resource type="Texture2D" uid="uid://doo225wbvy430" path="res://graphics/ship/manual.png" id="2_wdj6m"]
+[ext_resource type="PackedScene" uid="uid://rp403x3rsouj" path="res://components/switch.tscn" id="3_ifaiv"]
+[ext_resource type="Texture2D" uid="uid://dctqso5u24pex" path="res://graphics/ship/coms.png" id="3_m1504"]
+[ext_resource type="Texture2D" uid="uid://cfp7e5uwifd2j" path="res://graphics/ship/circular_light.png" id="4_5k4jt"]
+[ext_resource type="Texture2D" uid="uid://dhrkxyaojjbca" path="res://graphics/ship/year_counter.png" id="6_5k4jt"]
+[ext_resource type="Texture2D" uid="uid://buhur6c2667hg" path="res://graphics/ship/computer.png" id="6_qy63d"]
+[ext_resource type="Texture2D" uid="uid://ke4tl5pqwhlo" path="res://graphics/ship/coordinates.png" id="7_6et1j"]
+[ext_resource type="Texture2D" uid="uid://bc5dogag57qni" path="res://graphics/ship/main_console.png" id="9_etqu2"]
+[ext_resource type="PackedScene" uid="uid://ccvv0h2i3kblx" path="res://components/vertical_light.tscn" id="10_jw1n3"]
+[ext_resource type="Texture2D" uid="uid://bqofikkyna20f" path="res://graphics/ship/launch_button.png" id="11_xdh4e"]
+[ext_resource type="Script" uid="uid://dmljuppu7qo86" path="res://scripts/systems/map.gd" id="12_1fput"]
+[ext_resource type="Script" uid="uid://deej4mfjjdgtb" path="res://resources/galaxy/galaxy.gd" id="12_4fc0e"]
+[ext_resource type="Theme" uid="uid://bfi7647d1sw1h" path="res://graphics/ui_themes/main_theme.tres" id="12_c7dyn"]
+[ext_resource type="Texture2D" uid="uid://ddg4plls8uypk" path="res://graphics/galaxies/galaxy_A.png" id="13_6yxbg"]
+[ext_resource type="Resource" uid="uid://x6f1fdx6cgwk" path="res://resources/galaxy/galaxy_A.tres" id="13_21ko3"]
+[ext_resource type="Resource" uid="uid://bfqf6h7kbi4tk" path="res://resources/galaxy/galaxy_B.tres" id="14_iwo8l"]
+[ext_resource type="Resource" uid="uid://br8toj666oult" path="res://resources/galaxy/galaxy_C.tres" id="15_j7211"]
+
+[sub_resource type="Animation" id="Animation_1fput"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(55.5, -110)]
+}
+
+[sub_resource type="Animation" id="Animation_c7dyn"]
+resource_name = "close_map"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.4, 1),
+"update": 0,
+"values": [Vector2(55.5, 9), Vector2(55.5, -110)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"close"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_6yxbg"]
+resource_name = "open_map"
+length = 0.6
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.6),
+"transitions": PackedFloat32Array(0.4, 1),
+"update": 0,
+"values": [Vector2(55.5, -110), Vector2(55.5, 9)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"open"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1fput"]
+_data = {
+&"RESET": SubResource("Animation_1fput"),
+&"close_map": SubResource("Animation_c7dyn"),
+&"open_map": SubResource("Animation_6yxbg")
+}
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1fput"]
+
+[node name="main" type="Node"]
+
+[node name="2D World" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="2D World"]
+offset = Vector2(128, 96)
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="manual" type="TextureRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -48.0
+offset_right = 71.0
+grow_vertical = 0
+texture = ExtResource("2_wdj6m")
+stretch_mode = 2
+
+[node name="coms" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="coms" type="TextureRect" parent="UI/coms"]
+layout_mode = 1
+offset_right = 50.0
+offset_bottom = 48.0
+texture = ExtResource("3_m1504")
+
+[node name="switch" parent="UI/coms" instance=ExtResource("3_ifaiv")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 3.0
+offset_top = 30.0
+offset_right = 13.0
+offset_bottom = 41.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="circular_light" type="TextureRect" parent="UI/coms"]
+layout_mode = 1
+offset_left = 31.0
+offset_top = 3.0
+offset_right = 38.0
+offset_bottom = 10.0
+texture = ExtResource("4_5k4jt")
+stretch_mode = 2
+
+[node name="YearCounter" type="TextureRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -50.0
+offset_bottom = 48.0
+grow_horizontal = 0
+texture = ExtResource("6_5k4jt")
+stretch_mode = 2
+
+[node name="computer" type="TextureRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -59.0
+offset_top = -52.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = ExtResource("6_qy63d")
+stretch_mode = 2
+
+[node name="coordinates" type="TextureRect" parent="UI"]
+layout_mode = 1
+offset_top = 41.0
+offset_right = 40.0
+offset_bottom = 89.0
+texture = ExtResource("7_6et1j")
+stretch_mode = 2
+
+[node name="Console" type="Control" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="console" type="TextureRect" parent="UI/Console"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -74.0
+offset_top = -40.0
+offset_right = 71.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("9_etqu2")
+stretch_mode = 2
+
+[node name="switch1" parent="UI/Console" instance=ExtResource("3_ifaiv")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 83.0
+offset_top = 163.0
+offset_right = 93.0
+offset_bottom = 174.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="switch2" parent="UI/Console" instance=ExtResource("3_ifaiv")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 98.0
+offset_top = 163.0
+offset_right = 108.0
+offset_bottom = 174.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="switch3" parent="UI/Console" instance=ExtResource("3_ifaiv")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 113.0
+offset_top = 163.0
+offset_right = 123.0
+offset_bottom = 174.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="vertical_light" parent="UI/Console" instance=ExtResource("10_jw1n3")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 79.0
+offset_top = 163.0
+offset_right = 82.0
+offset_bottom = 173.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="vertical_light2" parent="UI/Console" instance=ExtResource("10_jw1n3")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 94.0
+offset_top = 163.0
+offset_right = 97.0
+offset_bottom = 173.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="vertical_light3" parent="UI/Console" instance=ExtResource("10_jw1n3")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 109.0
+offset_top = 163.0
+offset_right = 112.0
+offset_bottom = 173.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="launch" type="TextureRect" parent="UI/Console"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -29.0
+offset_right = 45.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("11_xdh4e")
+stretch_mode = 2
+
+[node name="Map" type="Control" parent="UI" node_paths=PackedStringArray("galaxies_parent", "label_galaxy_name", "anim_player", "button_open", "button_close", "button_next_galaxy", "button_prev_galaxy")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("12_1fput")
+galaxies_parent = NodePath("ColorRect/Glaxies/CenterContainer")
+label_galaxy_name = NodePath("ColorRect/Glaxies/Label")
+anim_player = NodePath("AnimationPlayer")
+button_open = NodePath("ColorRect/open")
+button_close = NodePath("ColorRect/close")
+button_next_galaxy = NodePath("ColorRect/Glaxies/Next")
+button_prev_galaxy = NodePath("ColorRect/Glaxies/Prev")
+resource_galaxies = Array[ExtResource("12_4fc0e")]([ExtResource("13_21ko3"), ExtResource("14_iwo8l"), ExtResource("15_j7211")])
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="UI/Map"]
+libraries = {
+&"": SubResource("AnimationLibrary_1fput")
+}
+
+[node name="ColorRect" type="ColorRect" parent="UI/Map"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -72.5
+offset_top = -206.0
+offset_right = 72.5
+offset_bottom = -86.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.254902, 0.152941, 0.321569, 1)
+
+[node name="HFlowContainer" type="HFlowContainer" parent="UI/Map/ColorRect"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 12.0
+grow_horizontal = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+alignment = 1
+
+[node name="galaxy" type="Button" parent="UI/Map/ColorRect/HFlowContainer"]
+layout_mode = 2
+theme = ExtResource("12_c7dyn")
+text = "galaxy"
+
+[node name="sector" type="Button" parent="UI/Map/ColorRect/HFlowContainer"]
+layout_mode = 2
+theme = ExtResource("12_c7dyn")
+text = "sector
+"
+
+[node name="star" type="Button" parent="UI/Map/ColorRect/HFlowContainer"]
+layout_mode = 2
+theme = ExtResource("12_c7dyn")
+text = "star"
+
+[node name="close" type="Button" parent="UI/Map/ColorRect"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -7.5
+offset_right = 0.5
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("12_c7dyn")
+text = "x"
+
+[node name="open" type="Button" parent="UI/Map/ColorRect"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("12_c7dyn")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1fput")
+
+[node name="Glaxies" type="Control" parent="UI/Map/ColorRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -40.0
+offset_right = 60.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/Map/ColorRect/Glaxies"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 23.0
+grow_horizontal = 2
+theme = ExtResource("12_c7dyn")
+text = "Galaxy A "
+horizontal_alignment = 1
+
+[node name="Next" type="Button" parent="UI/Map/ColorRect/Glaxies"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -8.0
+offset_top = -6.0
+offset_bottom = 6.0
+grow_horizontal = 0
+grow_vertical = 2
+theme = ExtResource("12_c7dyn")
+text = ">"
+
+[node name="Prev" type="Button" parent="UI/Map/ColorRect/Glaxies"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -6.0
+offset_right = 8.0
+offset_bottom = 6.0
+grow_vertical = 2
+theme = ExtResource("12_c7dyn")
+text = "<"
+
+[node name="select" type="Button" parent="UI/Map/ColorRect/Glaxies"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -12.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("12_c7dyn")
+text = "select"
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/Map/ColorRect/Glaxies"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="UI/Map/ColorRect/Glaxies/CenterContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("13_6yxbg")
+
+[node name="border" type="TextureRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_2262g")
+stretch_mode = 2
