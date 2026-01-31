@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=9 format=3 uid="uid://bfi7647d1sw1h"]
+[gd_resource type="Theme" load_steps=10 format=3 uid="uid://bfi7647d1sw1h"]
 
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="1_32kx0"]
 
@@ -33,6 +33,8 @@ border_width_bottom = 1
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8stih"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ps566"]
+
 [resource]
 Button/colors/font_color = Color(0.858824, 0.678431, 0.85098, 1)
 Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
@@ -60,3 +62,6 @@ Button/styles/normal = SubResource("StyleBoxFlat_32kx0")
 Button/styles/pressed = SubResource("StyleBoxEmpty_8stih")
 Label/colors/font_color = Color(0.858824, 0.678431, 0.85098, 1)
 Label/fonts/font = ExtResource("1_32kx0")
+TabContainer/font_sizes/font_size = 13
+TabContainer/fonts/font = ExtResource("1_32kx0")
+TabContainer/styles/panel = SubResource("StyleBoxEmpty_ps566")

@@ -1,0 +1,63 @@
+class_name Computer extends Node
+
+@export var _character_delay: float = 0.025
+@export var _caret_delay: float = 0.5
+
+@export_category("Components")
+@export var _label_main: Label
+@export var _label_secondary: Label
+
+var _is_blink: bool = true
+
+func _ready():
+	_label_main.text = ""
+	_label_secondary.text = ""
+	Events.map.set_player_galaxy.connect(_on_map_event_set_player_galaxy, 1)
+	Events.map.selected_galaxy.connect(_on_map_event_selected_galaxy, 1)
+	_blink()
+
+func _on_map_event_set_player_galaxy(galaxy: Galaxy):
+	_write_text(_label_secondary, galaxy.name, false)
+
+func _on_map_event_selected_galaxy(galaxy: Galaxy):
+	_write_text(
+		_label_main, 
+		"Dest:\n" + galaxy.name + "\nCores: " + str(galaxy.required_cores) \
+		if galaxy else ""
+	)
+
+func _write_text(label: Label, text: String, is_stop_blink: bool = true)-> void:
+	if is_stop_blink: _is_blink = false
+	if not text.is_empty(): label.text = ''
+	var index: int = 0
+	while true:
+		if text:
+			label.text += text[index]
+			index+=1
+			if index == text.length():
+				break
+		else:
+			if not label.text:
+				break
+			label.text = label.text.erase(label.text.length()-1)
+		await get_tree().create_timer(_character_delay).timeout
+	_is_blink = true
+	
+func _blink()->void:
+	_is_blink = true
+	while true:
+		# ik its stupid fking scuffed ahh solution, but fuk u thats why
+		while not _is_blink:
+			await get_tree().create_timer(1).timeout
+			
+		_label_main.text = _label_main.text + "|"
+		await get_tree().create_timer(_caret_delay).timeout
+		if _label_main.text.ends_with("|"):
+			_label_main.text = _label_main.text.trim_suffix("|")
+			await get_tree().create_timer(_caret_delay).timeout
+	
+	
+	
+	
+	
+	

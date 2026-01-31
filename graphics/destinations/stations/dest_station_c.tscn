@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bllkr2y6dxgk1"]
+
+[ext_resource type="Texture2D" uid="uid://fxe36aqlwmb8" path="res://graphics/destinations/stations/station_C.png" id="1_xmrf2"]
+
+[node name="DestStationC" type="Sprite2D"]
+texture = ExtResource("1_xmrf2")

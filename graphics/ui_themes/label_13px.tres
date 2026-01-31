@@ -1,0 +1,9 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://d2gr4fn5sohen"]
+
+[ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="1_3ef2e"]
+
+[resource]
+line_spacing = -2.0
+font = ExtResource("1_3ef2e")
+font_size = 13
+font_color = Color(0.854902, 0.67451, 0.847059, 1)

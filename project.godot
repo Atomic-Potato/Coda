@@ -29,6 +29,14 @@ window/size/window_height_override=768
 window/stretch/scale=4.0
 window/stretch/scale_mode="integer"
 
+[file_customization]
+
+folder_colors={
+"res://graphics/": "green",
+"res://resources/": "yellow",
+"res://scripts/": "red"
+}
+
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0

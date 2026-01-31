@@ -3,60 +3,111 @@ class_name Map extends Control
 const ANIM_OPEN: StringName = "open_map"
 const ANIM_CLOSE: StringName = "close_map"
 
-var texture_rects_galaxies: Array[TextureRect]
-var current_galaxy_index: int = 0
+var _texture_rects_galaxies: Array[TextureRect]
+var _player_galaxy_index: int = 0
+var _current_displayed_galaxy_index: int = 0
+var _selected_galaxy_index: int = 0
 
-@export var galaxies_parent: Node
-@export var label_galaxy_name: Label
-@export var anim_player: AnimationPlayer
-@export var button_open: Button
-@export var button_close: Button
-@export var button_next_galaxy: Button
-@export var button_prev_galaxy: Button
-@export var resource_galaxies: Array[Galaxy]
+@export_category("Components")
+@export var _label_galaxy_name: Label
+@export var _anim_player: AnimationPlayer
+@export var _button_open: Button
+@export var _button_close: Button
+@export var _station_parent: Node2D
+@export_category("Galaxy Tab")
+@export var _button_tab_galaxy: Button
+@export var _galaxies_display_parent: Node
+@export var _button_next_galaxy: Button
+@export var _button_prev_galaxy: Button
+@export var _button_select: Button
+@export var _resource_galaxies: Array[Galaxy]
+@export_category("Sectors Tab")
+@export var _button_tab_sectors: Button
+@export_category("Star Tab")
+@export var _button_tab_star: Button
 
-var is_open: bool
- 
+
+var _is_open: bool
+var _station: Sprite2D 
+
+func get_player_galaxy()-> Galaxy: return _resource_galaxies[_player_galaxy_index]
+func get_selected_galaxy()-> Galaxy: return _resource_galaxies[_selected_galaxy_index]
+
 func _ready():
+	call_deferred("_ready_deffered")
+	Events.energy_dashboard.launch_covered_screen.connect(_on_energy_dashboard_launched)
+	Events.energy_dashboard.launched.connect(play_close)
+
+func _ready_deffered():
 	play_close(true)
-	button_open.pressed.connect(play_open)
-	button_close.pressed.connect(play_close)
-	button_next_galaxy.pressed.connect(select_next_galaxy)
-	button_prev_galaxy.pressed.connect(select_prev_galaxy)
-	create_galaxies()
-	select_galaxy(0)
+	_button_open.pressed.connect(play_open)
+	_button_close.pressed.connect(play_close)
+	_button_next_galaxy.pressed.connect(_display_next_galaxy)
+	_button_prev_galaxy.pressed.connect(_display_prev_galaxy)
+	_button_select.pressed.connect(_select_currently_displayed_galaxy)
+	_create_galaxies()
+	_set_player_galaxy(0)
+	_display_galaxy(0)
+	
 
 func play_open(force: bool = false):
-	if force or (not is_open and not anim_player.is_playing()):
-		anim_player.play(ANIM_OPEN)
+	if force or (not _is_open and not _anim_player.is_playing()):
+		_anim_player.play(ANIM_OPEN)
 func play_close(force: bool = false):
-	if force or (is_open and not anim_player.is_playing()):
-		anim_player.play(ANIM_CLOSE)
+	if force or (_is_open and not _anim_player.is_playing()):
+		_anim_player.play(ANIM_CLOSE)
 
 func open():
-	is_open = true
-	Events.map.opened.emit(is_open)
+	_is_open = true
+	Events.map.opened.emit(_is_open)
 func close():
-	is_open = false
-	Events.map.opened.emit(is_open)
+	_is_open = false
+	Events.map.opened.emit(_is_open)
 
-func create_galaxies():
-	for galaxy: Galaxy in resource_galaxies:
+func _create_galaxies():
+	for galaxy: Galaxy in _resource_galaxies:
 		var texture: TextureRect = TextureRect.new()
 		texture.texture = galaxy.texture
 		texture.hide()
-		galaxies_parent.add_child(texture)
-		texture_rects_galaxies.append(texture)
+		texture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_galaxies_display_parent.add_child(texture)
+		_texture_rects_galaxies.append(texture)
 
-func select_galaxy(index: int):
-	texture_rects_galaxies[current_galaxy_index].hide()
-	label_galaxy_name.text = resource_galaxies[index].name
-	texture_rects_galaxies[index].show()
-	current_galaxy_index = index
+func _set_player_galaxy(index: int):
+	_player_galaxy_index = index
+	if _station: _station.queue_free()
+	var galaxy: Galaxy = get_player_galaxy()
+	_station = galaxy.station_sprite.instantiate()
+	_station_parent.add_child(_station)
+	Events.map.set_player_galaxy.emit(galaxy)
 
-func select_next_galaxy():
-	if current_galaxy_index + 1 < resource_galaxies.size():
-		select_galaxy(current_galaxy_index + 1)
-func select_prev_galaxy():
-	if current_galaxy_index - 1 >= 0:
-		select_galaxy(current_galaxy_index - 1)
+func _unselect_galaxy():
+	_selected_galaxy_index = -1
+	Events.map.selected_galaxy.emit(null)
+
+
+func _select_currently_displayed_galaxy():
+	_selected_galaxy_index = _current_displayed_galaxy_index
+	_button_select.hide()
+	Events.map.selected_galaxy.emit(get_selected_galaxy())
+
+func _display_galaxy(index: int):
+	_texture_rects_galaxies[_current_displayed_galaxy_index].hide()
+	_label_galaxy_name.text = _resource_galaxies[index].name
+	_texture_rects_galaxies[index].show()
+	_current_displayed_galaxy_index = index
+	if index == _player_galaxy_index or index == _selected_galaxy_index:
+		_button_select.hide()
+	else:
+		_button_select.show()
+
+func _display_next_galaxy():
+	if _current_displayed_galaxy_index + 1 < _resource_galaxies.size():
+		_display_galaxy(_current_displayed_galaxy_index + 1)
+func _display_prev_galaxy():
+	if _current_displayed_galaxy_index - 1 >= 0:
+		_display_galaxy(_current_displayed_galaxy_index - 1)
+
+func _on_energy_dashboard_launched()-> void:
+	_set_player_galaxy(_selected_galaxy_index)
+	_unselect_galaxy()
