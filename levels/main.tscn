@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=33 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://bvcbndqiwr4rv" path="res://scripts/visuals/hide_children.gd" id="1_w23s1"]
@@ -21,7 +21,9 @@
 [ext_resource type="Script" uid="uid://hk5a2x7b4qsv" path="res://scripts/systems/computer.gd" id="17_fd7wu"]
 [ext_resource type="LabelSettings" uid="uid://d2gr4fn5sohen" path="res://graphics/ui_themes/label_13px.tres" id="17_iwo8l"]
 [ext_resource type="Script" uid="uid://bn4376eoss18r" path="res://scripts/systems/energy_dashboard.gd" id="17_m080e"]
+[ext_resource type="Script" uid="uid://bl762utf7vufx" path="res://scripts/components/tabs/tabs_manager.gd" id="18_n1xy8"]
 [ext_resource type="Texture2D" uid="uid://ccrtfxi6xpc5k" path="res://graphics/effects/effect_launch.png" id="18_nljbn"]
+[ext_resource type="Script" uid="uid://bpd7275v1b3si" path="res://scripts/components/tabs/tab_button.gd" id="20_3yxmn"]
 
 [sub_resource type="Animation" id="Animation_1fput"]
 length = 0.001
@@ -435,15 +437,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("12_1fput")
-_label_galaxy_name = NodePath("ColorRect/Galaxies/Label")
+_label_galaxy_name = NodePath("ColorRect/TabsManager/Galaxies/Label")
 _anim_player = NodePath("AnimationPlayer")
 _button_open = NodePath("ColorRect/open")
 _button_close = NodePath("ColorRect/close")
 _station_parent = NodePath("../Destinations/SpritePosition")
-_galaxies_display_parent = NodePath("ColorRect/Galaxies/CenterContainer")
-_button_next_galaxy = NodePath("ColorRect/Galaxies/Next")
-_button_prev_galaxy = NodePath("ColorRect/Galaxies/Prev")
-_button_select = NodePath("ColorRect/Galaxies/select")
+_galaxies_display_parent = NodePath("ColorRect/TabsManager/Galaxies/CenterContainer")
+_button_next_galaxy = NodePath("ColorRect/TabsManager/Galaxies/Next")
+_button_prev_galaxy = NodePath("ColorRect/TabsManager/Galaxies/Prev")
+_button_select = NodePath("ColorRect/TabsManager/Galaxies/select")
 _resource_galaxies = Array[ExtResource("12_4fc0e")]([ExtResource("13_21ko3"), ExtResource("14_iwo8l"), ExtResource("15_j7211")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map"]
@@ -466,7 +468,55 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.254902, 0.152941, 0.321569, 1)
 
-[node name="Galaxies" type="Control" parent="Ship/Map/ColorRect"]
+[node name="TabsManager" type="Control" parent="Ship/Map/ColorRect" node_paths=PackedStringArray("_tab_buttons_parent")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("18_n1xy8")
+_tab_buttons_parent = NodePath("TabsButtons")
+metadata/_custom_type_script = "uid://bl762utf7vufx"
+
+[node name="TabsButtons" type="HBoxContainer" parent="Ship/Map/ColorRect/TabsManager"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_right = 43.0
+offset_bottom = 12.0
+grow_vertical = 0
+
+[node name="gax_button" type="Button" parent="Ship/Map/ColorRect/TabsManager/TabsButtons" node_paths=PackedStringArray("tab")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("12_c7dyn")
+text = "(o)"
+script = ExtResource("20_3yxmn")
+tab = NodePath("../../Galaxies")
+
+[node name="sect_button" type="Button" parent="Ship/Map/ColorRect/TabsManager/TabsButtons" node_paths=PackedStringArray("tab")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("12_c7dyn")
+text = "<o>"
+script = ExtResource("20_3yxmn")
+tab = NodePath("../../Sectors")
+
+[node name="star_button" type="Button" parent="Ship/Map/ColorRect/TabsManager/TabsButtons" node_paths=PackedStringArray("tab")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("12_c7dyn")
+text = "+"
+script = ExtResource("20_3yxmn")
+tab = NodePath("../../Star")
+
+[node name="Galaxies" type="Control" parent="Ship/Map/ColorRect/TabsManager"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -474,7 +524,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="Ship/Map/ColorRect/Galaxies"]
+[node name="Label" type="Label" parent="Ship/Map/ColorRect/TabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -484,7 +534,7 @@ theme = ExtResource("12_c7dyn")
 text = "Galaxy A "
 horizontal_alignment = 1
 
-[node name="Next" type="Button" parent="Ship/Map/ColorRect/Galaxies"]
+[node name="Next" type="Button" parent="Ship/Map/ColorRect/TabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -499,7 +549,7 @@ grow_vertical = 2
 theme = ExtResource("12_c7dyn")
 text = ">"
 
-[node name="Prev" type="Button" parent="Ship/Map/ColorRect/Galaxies"]
+[node name="Prev" type="Button" parent="Ship/Map/ColorRect/TabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -511,7 +561,7 @@ grow_vertical = 2
 theme = ExtResource("12_c7dyn")
 text = "<"
 
-[node name="select" type="Button" parent="Ship/Map/ColorRect/Galaxies"]
+[node name="select" type="Button" parent="Ship/Map/ColorRect/TabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -527,7 +577,7 @@ grow_vertical = 0
 theme = ExtResource("12_c7dyn")
 text = "select"
 
-[node name="CenterContainer" type="CenterContainer" parent="Ship/Map/ColorRect/Galaxies"]
+[node name="CenterContainer" type="CenterContainer" parent="Ship/Map/ColorRect/TabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -536,7 +586,32 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Sectors" type="Control" parent="Ship/Map/ColorRect"]
+[node name="Sectors" type="Control" parent="Ship/Map/ColorRect/TabsManager"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="Ship/Map/ColorRect/TabsManager/Sectors"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "SECTORS"
+horizontal_alignment = 1
+
+[node name="Star" type="Control" parent="Ship/Map/ColorRect/TabsManager"]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -546,15 +621,21 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Star" type="Control" parent="Ship/Map/ColorRect"]
-visible = false
+[node name="STAR" type="Label" parent="Ship/Map/ColorRect/TabsManager/Star"]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.5
+offset_top = -11.5
+offset_right = 34.5
+offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
+text = "STAR"
+horizontal_alignment = 1
 
 [node name="close" type="Button" parent="Ship/Map/ColorRect"]
 layout_mode = 1
@@ -582,36 +663,6 @@ grow_horizontal = 2
 grow_vertical = 0
 theme = ExtResource("12_c7dyn")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_1fput")
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/ColorRect"]
-layout_mode = 1
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_right = 43.0
-offset_bottom = 12.0
-grow_vertical = 0
-
-[node name="gax_button" type="Button" parent="Ship/Map/ColorRect/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme = ExtResource("12_c7dyn")
-text = "(o)"
-
-[node name="star_button" type="Button" parent="Ship/Map/ColorRect/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme = ExtResource("12_c7dyn")
-text = "<o>"
-
-[node name="gax_button3" type="Button" parent="Ship/Map/ColorRect/HBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme = ExtResource("12_c7dyn")
-text = "+"
 
 [node name="EnergyDashboard" type="Control" parent="Ship" node_paths=PackedStringArray("_anim_player", "_label_energy", "_label_cores", "_button_launch")]
 layout_mode = 1
