@@ -7,4 +7,4 @@ class_name Galaxy extends Resource
 @export var required_cores: int
 @export var dead_stars_count: int
 ## Contains stars resources
-@export var custom_stars: Array[PackedScene]
+@export var custom_stars: Array[Star]

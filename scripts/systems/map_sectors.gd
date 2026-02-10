@@ -5,6 +5,7 @@ const ANIM_VIEW_FLASH = 'view_flash'
 @export var _content_margin: Vector2i = Vector2i(10, 20)
 @export var _sectors_grid: GridContainer
 @export var _sector_scene: PackedScene
+@export var _star_indicator_scene: PackedScene
 @export var _texture_random_star: CompressedTexture2D
 @export var _check_view_switcher: CheckButton
 @export var _anim_player: AnimationPlayer
@@ -41,12 +42,14 @@ func _load_sectors()-> void:
 	## Create random stars
 	for i: int in range(0, GlobalInfo.galaxy.dead_stars_count):
 		_row_sectors[(i) % _row_sectors.size()]\
-			.stars.append(_forge_random_star())
+			.star_indicators.append(_forge_random_star())
 		offset += 1
 	## Append custom stars
 	for i: int in range(0, GlobalInfo.galaxy.custom_stars.size()):
+		var indicator: StarIndicator = _star_indicator_scene.instantiate()
+		indicator.star = GlobalInfo.galaxy.custom_stars[i]
 		_row_sectors[(i + offset) % _row_sectors.size()]\
-			.stars.append(GlobalInfo.galaxy.custom_stars[i])
+			.star_indicators.append(indicator)
 	
 	## building the grid
 	_row_sectors.shuffle()
@@ -59,21 +62,23 @@ func _load_sectors()-> void:
 		for j: int in range(0, sect_count):
 			# imma go ooga booga for this one
 			# top row
-			if i-1 >= 0 and j-1 >= 0 and _sectors[i-1][j-1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
-			if i-1 >= 0 and _sectors[i-1][j].stars.size() > 0: _sectors[i][j].neighbors_count += 1
-			if i-1 >= 0 and j+1 < sect_count and _sectors[i-1][j+1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+			if i-1 >= 0 and j-1 >= 0 and _sectors[i-1][j-1].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
+			if i-1 >= 0 and _sectors[i-1][j].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
+			if i-1 >= 0 and j+1 < sect_count and _sectors[i-1][j+1].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
 			# mid row
-			if j-1 >= 0 and _sectors[i][j-1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
-			if j+1 < sect_count and _sectors[i][j+1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+			if j-1 >= 0 and _sectors[i][j-1].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
+			if j+1 < sect_count and _sectors[i][j+1].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
 			# bottom
-			if i+1 < sect_count and j-1 >= 0 and _sectors[i+1][j-1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
-			if i+1 < sect_count and _sectors[i+1][j].stars.size() > 0: _sectors[i][j].neighbors_count += 1
-			if i+1 < sect_count and j+1 < sect_count and _sectors[i+1][j+1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+			if i+1 < sect_count and j-1 >= 0 and _sectors[i+1][j-1].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
+			if i+1 < sect_count and _sectors[i+1][j].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
+			if i+1 < sect_count and j+1 < sect_count and _sectors[i+1][j+1].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
 
-func _forge_random_star()-> Star:
+func _forge_random_star()-> StarIndicator:
 	var star: Star = Star.new()
 	star.texture_small_variant = _texture_random_star
-	return star
+	var indicator: StarIndicator = _star_indicator_scene.instantiate()
+	indicator.star = star
+	return indicator
 
 func _switch_view(toggle_on: bool)-> void:
 	for sector: Sector in _row_sectors:

@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="Galaxy" load_steps=4 format=3 uid="uid://x6f1fdx6cgwk"]
+[gd_resource type="Resource" script_class="Galaxy" load_steps=5 format=3 uid="uid://x6f1fdx6cgwk"]
 
 [ext_resource type="Script" uid="uid://deej4mfjjdgtb" path="res://resources/galaxy/galaxy.gd" id="1_7klus"]
+[ext_resource type="Script" uid="uid://bgspwlhrghvgi" path="res://scripts/components/star.gd" id="1_fdxhb"]
 [ext_resource type="PackedScene" uid="uid://61wdc8bw546f" path="res://graphics/destinations/stations/dest_station_a.tscn" id="2_qhrib"]
 [ext_resource type="Texture2D" uid="uid://ddg4plls8uypk" path="res://graphics/galaxies/galaxy_A.png" id="2_xro0h"]
 
@@ -11,6 +12,6 @@ texture = ExtResource("2_xro0h")
 station_sprite = ExtResource("2_qhrib")
 sectors = 10
 required_cores = 0
-dead_stars_count = 5
-custom_stars = Array[PackedScene]([])
+dead_stars_count = 50
+custom_stars = Array[ExtResource("1_fdxhb")]([])
 metadata/_custom_type_script = "uid://deej4mfjjdgtb"

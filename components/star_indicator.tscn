@@ -1,28 +1,43 @@
-[gd_scene load_steps=2 format=3 uid="uid://n5lh4im16tme"]
+[gd_scene load_steps=3 format=3 uid="uid://n5lh4im16tme"]
 
 [ext_resource type="Script" uid="uid://d1vojpylcoudt" path="res://scripts/components/star_indicator.gd" id="1_k7va1"]
+[ext_resource type="Texture2D" uid="uid://b07w8cxpglra3" path="res://graphics/destinations/sector_stars/small_star_regular.png" id="2_h4o57"]
 
-[node name="StarIndicator" type="Control"]
-custom_minimum_size = Vector2(20, 20)
+[node name="StarIndicator" type="Control" node_paths=PackedStringArray("_button", "_texture_rect")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
+offset_right = 8.0
+offset_bottom = 8.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("1_k7va1")
+_button = NodePath("TextureRect/Button")
+_texture_rect = NodePath("TextureRect")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.5
+offset_top = -3.5
+offset_right = 3.5
+offset_bottom = 3.5
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_h4o57")
+expand_mode = 2
+stretch_mode = 3
 
-[node name="Button" type="Button" parent="."]
+[node name="Button" type="Button" parent="TextureRect"]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15

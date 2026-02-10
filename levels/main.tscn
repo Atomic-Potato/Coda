@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=40 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://bvcbndqiwr4rv" path="res://scripts/visuals/hide_children.gd" id="1_w23s1"]
@@ -26,6 +26,7 @@
 [ext_resource type="Script" uid="uid://bpd7275v1b3si" path="res://scripts/components/tabs/tab_button.gd" id="20_3yxmn"]
 [ext_resource type="PackedScene" uid="uid://dbcghowjel1y" path="res://components/sector.tscn" id="21_3yxmn"]
 [ext_resource type="Script" uid="uid://cd0vpho4i0j3j" path="res://scripts/systems/map_sectors.gd" id="21_iivgo"]
+[ext_resource type="PackedScene" uid="uid://n5lh4im16tme" path="res://components/star_indicator.tscn" id="23_o6dmv"]
 [ext_resource type="Texture2D" uid="uid://b07w8cxpglra3" path="res://graphics/destinations/sector_stars/small_star_regular.png" id="24_o6dmv"]
 
 [sub_resource type="Animation" id="Animation_1fput"]
@@ -661,6 +662,7 @@ mouse_filter = 2
 script = ExtResource("21_iivgo")
 _sectors_grid = NodePath("SectorsContainer")
 _sector_scene = ExtResource("21_3yxmn")
+_star_indicator_scene = ExtResource("23_o6dmv")
 _texture_random_star = ExtResource("24_o6dmv")
 _check_view_switcher = NodePath("HBoxContainer/ViewSwitch")
 _anim_player = NodePath("SectorsAnimator")
@@ -728,6 +730,9 @@ stretch_mode = 2
 
 [node name="Sector" parent="Ship/Map/ColorRect/TabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
+
+[node name="StarIndicator" parent="Ship/Map/ColorRect/TabsManager/Sectors/SectorsContainer/Sector" instance=ExtResource("23_o6dmv")]
+layout_mode = 1
 
 [node name="Sector2" parent="Ship/Map/ColorRect/TabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
