@@ -1,8 +1,14 @@
 #class_name Events
 extends Node
 
+var global_info: GlobalInfoEvents = GlobalInfoEvents.new()
 var map: MapEvents = MapEvents.new()
 var energy_dashboard: EnergyDashboardEvents = EnergyDashboardEvents.new()
+
+class GlobalInfoEvents:
+	signal energy_count_changed
+	signal energy_cores_changed
+	signal galaxy_changed
 
 class MapEvents:
 	signal ready() # called when the script is ready

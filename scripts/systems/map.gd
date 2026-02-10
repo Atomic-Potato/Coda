@@ -21,10 +21,6 @@ var _selected_galaxy_index: int = 0
 @export var _button_prev_galaxy: Button
 @export var _button_select: Button
 @export var _resource_galaxies: Array[Galaxy]
-@export_category("Sectors Tab")
-@export var _button_tab_sectors: Button
-@export_category("Star Tab")
-@export var _button_tab_star: Button
 
 
 var _is_open: bool
@@ -79,6 +75,7 @@ func _set_player_galaxy(index: int):
 	var galaxy: Galaxy = get_player_galaxy()
 	_station = galaxy.station_sprite.instantiate()
 	_station_parent.add_child(_station)
+	GlobalInfo.galaxy = galaxy
 	Events.map.set_player_galaxy.emit(galaxy)
 
 func _unselect_galaxy():

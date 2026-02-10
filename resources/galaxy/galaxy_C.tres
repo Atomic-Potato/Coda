@@ -9,6 +9,6 @@ script = ExtResource("1_5sflm")
 name = &"aboudi"
 texture = ExtResource("2_5sflm")
 station_sprite = ExtResource("2_w2g5x")
-sectors = 0
+sectors = 20
 required_cores = 2
 metadata/_custom_type_script = "uid://deej4mfjjdgtb"

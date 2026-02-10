@@ -9,6 +9,6 @@ script = ExtResource("1_hm8vx")
 name = &"jaffar"
 texture = ExtResource("2_hm8vx")
 station_sprite = ExtResource("2_5e6o7")
-sectors = 0
+sectors = 8
 required_cores = 1
 metadata/_custom_type_script = "uid://deej4mfjjdgtb"

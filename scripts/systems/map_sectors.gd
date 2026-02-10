@@ -1,0 +1,86 @@
+class_name MapSectors extends Node
+
+const ANIM_VIEW_FLASH = 'view_flash'
+
+@export var _content_margin: Vector2i = Vector2i(10, 20)
+@export var _sectors_grid: GridContainer
+@export var _sector_scene: PackedScene
+@export var _texture_random_star: CompressedTexture2D
+@export var _check_view_switcher: CheckButton
+@export var _anim_player: AnimationPlayer
+
+var _sectors: Array[Array]
+var _row_sectors: Array[Sector]
+
+func _ready():
+	Events.global_info.galaxy_changed.connect(_load_sectors)
+	_check_view_switcher.toggled.connect(_switch_view)
+
+func _load_sectors()-> void:
+	## Deleting old sectors
+	_sectors.clear()
+	_row_sectors.clear()
+	for child: Node in _sectors_grid.get_children(): child.queue_free()
+	
+	## Setting up
+	var sect_count = GlobalInfo.galaxy.sectors
+	_sectors_grid.columns = sect_count
+	var sector_size: Vector2i = Vector2i(
+		(self.size.x - sect_count - _content_margin.x)  / sect_count, 
+		(self.size.y - sect_count - _content_margin.y) / sect_count
+	)
+	
+	## adding new sectors
+	for i: int in range(0, sect_count*sect_count):
+		var sector: Sector = _sector_scene.instantiate()
+		sector.custom_minimum_size = sector_size
+		sector.on_reveal.connect(_flash_view_button)
+		_row_sectors.append(sector)
+	var offset: int = 0
+	
+	## Create random stars
+	for i: int in range(0, GlobalInfo.galaxy.dead_stars_count):
+		_row_sectors[(i) % _row_sectors.size()]\
+			.stars.append(_forge_random_star())
+		offset += 1
+	## Append custom stars
+	for i: int in range(0, GlobalInfo.galaxy.custom_stars.size()):
+		_row_sectors[(i + offset) % _row_sectors.size()]\
+			.stars.append(GlobalInfo.galaxy.custom_stars[i])
+	
+	## building the grid
+	_row_sectors.shuffle()
+	for i: int in range(0, _row_sectors.size(), sect_count):
+		_sectors.append(_row_sectors.slice(i, i + sect_count))
+	for sect: Sector in _row_sectors: _sectors_grid.add_child(sect)
+	
+	## Finding the sectors neighbors count
+	for i: int in range(0, sect_count):
+		for j: int in range(0, sect_count):
+			# imma go ooga booga for this one
+			# top row
+			if i-1 >= 0 and j-1 >= 0 and _sectors[i-1][j-1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+			if i-1 >= 0 and _sectors[i-1][j].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+			if i-1 >= 0 and j+1 < sect_count and _sectors[i-1][j+1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+			# mid row
+			if j-1 >= 0 and _sectors[i][j-1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+			if j+1 < sect_count and _sectors[i][j+1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+			# bottom
+			if i+1 < sect_count and j-1 >= 0 and _sectors[i+1][j-1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+			if i+1 < sect_count and _sectors[i+1][j].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+			if i+1 < sect_count and j+1 < sect_count and _sectors[i+1][j+1].stars.size() > 0: _sectors[i][j].neighbors_count += 1
+
+func _forge_random_star()-> Star:
+	var star: Star = Star.new()
+	star.texture_small_variant = _texture_random_star
+	return star
+
+func _switch_view(toggle_on: bool)-> void:
+	for sector: Sector in _row_sectors:
+		sector.is_toggle_on_reveal = toggle_on
+		sector.toggle_neighbors_view(toggle_on)
+
+func _flash_view_button(neighbors: int)-> void:
+	if neighbors <= 0 or _check_view_switcher.button_pressed: return
+	_anim_player.stop()
+	_anim_player.play(ANIM_VIEW_FLASH)
