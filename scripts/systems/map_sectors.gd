@@ -6,9 +6,12 @@ const ANIM_VIEW_FLASH = 'view_flash'
 @export var _sectors_grid: GridContainer
 @export var _sector_scene: PackedScene
 @export var _star_indicator_scene: PackedScene
-@export var _texture_random_star: CompressedTexture2D
+@export var _random_star: Star
 @export var _check_view_switcher: CheckButton
 @export var _anim_player: AnimationPlayer
+@export var _button_tab_star: TabButton
+@export var _map_star: MapStar
+
 
 var _sectors: Array[Array]
 var _row_sectors: Array[Sector]
@@ -48,6 +51,7 @@ func _load_sectors()-> void:
 	for i: int in range(0, GlobalInfo.galaxy.custom_stars.size()):
 		var indicator: StarIndicator = _star_indicator_scene.instantiate()
 		indicator.star = GlobalInfo.galaxy.custom_stars[i]
+		indicator.selected_star.connect(_select_star)
 		_row_sectors[(i + offset) % _row_sectors.size()]\
 			.star_indicators.append(indicator)
 	
@@ -74,10 +78,9 @@ func _load_sectors()-> void:
 			if i+1 < sect_count and j+1 < sect_count and _sectors[i+1][j+1].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
 
 func _forge_random_star()-> StarIndicator:
-	var star: Star = Star.new()
-	star.texture_small_variant = _texture_random_star
 	var indicator: StarIndicator = _star_indicator_scene.instantiate()
-	indicator.star = star
+	indicator.star = _random_star
+	indicator.selected_star.connect(_select_star)
 	return indicator
 
 func _switch_view(toggle_on: bool)-> void:
@@ -89,3 +92,8 @@ func _flash_view_button(neighbors: int)-> void:
 	if neighbors <= 0 or _check_view_switcher.button_pressed: return
 	_anim_player.stop()
 	_anim_player.play(ANIM_VIEW_FLASH)
+
+func _select_star(star: Star)-> void:
+	_map_star.star = star
+	_button_tab_star.button_down.emit()
+	_button_tab_star.button_up.emit()

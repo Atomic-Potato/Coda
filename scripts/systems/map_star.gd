@@ -3,10 +3,34 @@ class_name MapStar extends Control
 const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 
 @export var _anim_player: AnimationPlayer
+@export var _texture_rect: TextureRect
+@export var _label_info: Label
+@export var _label_luminosity: Label
+@export var _label_signal_echo: Label
+@export var _label_time_dialation: Label
+
+signal _star_changed
+var star: Star:
+	set(v):
+		star = v
+		_star_changed.emit()
 
 func _ready():
+	_set_star_texture()
+	_star_changed.connect(_set_star_texture)
+	Events.energy_dashboard.launch_ended.connect(func(): star = null)
 	_toggle_properties_visbility(false)
 	visibility_changed.connect(func(): _toggle_properties_visbility(visible))
+
+func _set_star_texture()-> void:
+	if not star: 
+		_label_info.text = "NO STAR\nSELECTED"
+		_label_luminosity.text = "-"
+		_label_signal_echo.text = "-"
+		_label_time_dialation.text = "-"
+	else:
+		_label_info.text = "" 
+		_texture_rect.texture = star.texture_medium_variant
 
 func _toggle_properties_visbility(toggle_on: bool)-> void:
 	if _anim_player.is_playing(): await _anim_player.animation_finished
