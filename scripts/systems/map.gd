@@ -14,8 +14,8 @@ var _selected_galaxy_index: int = 0
 @export var _button_open: Button
 @export var _button_close: Button
 @export var _station_parent: Node2D
+@export var _tabs_manager: TabsManager
 @export_category("Galaxy Tab")
-@export var _button_tab_galaxy: Button
 @export var _galaxies_display_parent: Node
 @export var _button_next_galaxy: Button
 @export var _button_prev_galaxy: Button
@@ -36,11 +36,19 @@ func _ready():
 
 func _ready_deffered():
 	play_close(true)
+	
 	_button_open.pressed.connect(play_open)
+	_button_open.pressed.connect(
+		func(): _tabs_manager.toggle_buttons_activity(true))
 	_button_close.pressed.connect(play_close)
+	_button_close.pressed.connect(
+		func(): _tabs_manager.toggle_buttons_activity(false))
+	
 	_button_next_galaxy.pressed.connect(_display_next_galaxy)
 	_button_prev_galaxy.pressed.connect(_display_prev_galaxy)
+	
 	_button_select.pressed.connect(_select_currently_displayed_galaxy)
+	
 	_create_galaxies()
 	_set_player_galaxy(0)
 	_display_galaxy(0)
@@ -48,11 +56,16 @@ func _ready_deffered():
 
 func play_open(force: bool = false):
 	if force or (not _is_open and not _anim_player.is_playing()):
+		if _anim_player.is_playing(): await _anim_player.animation_finished
 		_anim_player.play(ANIM_OPEN)
+		_tabs_manager.current_active_tab.show()
 func play_close(force: bool = false):
 	if force or (_is_open and not _anim_player.is_playing()):
+		if _anim_player.is_playing(): await _anim_player.animation_finished
 		_anim_player.play(ANIM_CLOSE)
-
+		if _anim_player.is_playing(): await _anim_player.animation_finished
+		_tabs_manager.current_active_tab.hide()
+ 
 func open():
 	_is_open = true
 	Events.map.opened.emit(_is_open)

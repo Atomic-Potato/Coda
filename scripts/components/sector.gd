@@ -23,7 +23,6 @@ func _ready():
 func _reveal()-> void:
 	if not _is_can_reveal():
 		return
-	print("TODO: Randomize stars positions")
 	_is_revealed = true
 	_button.hide()
 	GlobalInfo.energy_count -= GlobalInfo.COST.SECTOR
