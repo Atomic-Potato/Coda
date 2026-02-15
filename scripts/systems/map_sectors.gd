@@ -79,8 +79,11 @@ func _load_sectors()-> void:
 
 func _forge_random_star()-> StarIndicator:
 	var indicator: StarIndicator = _star_indicator_scene.instantiate()
-	indicator.star = _random_star
+	indicator.star = _random_star.duplicate(true)
 	indicator.selected_star.connect(_select_star)
+	## Creating random name
+	indicator.star.name = char(randi_range(65, 90)) + '-'
+	indicator.star.name += str(randi_range(100, 999))
 	return indicator
 
 func _switch_view(toggle_on: bool)-> void:

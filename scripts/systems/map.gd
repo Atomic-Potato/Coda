@@ -37,6 +37,8 @@ func _ready():
 func _ready_deffered():
 	play_close(true)
 	
+	_tabs_manager.toggle_buttons_activity(false)
+	
 	_button_open.pressed.connect(play_open)
 	_button_open.pressed.connect(
 		func(): _tabs_manager.toggle_buttons_activity(true))

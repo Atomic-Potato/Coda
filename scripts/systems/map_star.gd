@@ -4,6 +4,7 @@ const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 
 @export var _anim_player: AnimationPlayer
 @export var _texture_rect: TextureRect
+@export var _label_name: Label
 @export var _label_info: Label
 @export var _label_luminosity: Label
 @export var _label_signal_echo: Label
@@ -19,6 +20,7 @@ func _ready():
 	_set_star_texture()
 	_star_changed.connect(_set_star_texture)
 	Events.energy_dashboard.launch_ended.connect(func(): star = null)
+	_toggle_properties_visbility(false)
 	visibility_changed.connect(func(): _toggle_properties_visbility(visible))
 
 func _set_star_texture()-> void:
@@ -28,6 +30,8 @@ func _set_star_texture()-> void:
 		_label_signal_echo.text = "-"
 		_label_time_dialation.text = "-"
 	else:
+		print("TODO: Dont show name unless explored")
+		_label_name.text = star.name
 		_label_info.text = "" 
 		_texture_rect.texture = star.texture_medium_variant
 		_label_luminosity.text = str(star.luminosity)

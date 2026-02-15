@@ -697,7 +697,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Sectors" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_button_tab_star", "_map_star")]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -714,6 +713,27 @@ _check_view_switcher = NodePath("HBoxContainer/ViewSwitch")
 _anim_player = NodePath("SectorsAnimator")
 _button_tab_star = NodePath("../TabsButtons/star_button")
 _map_star = NodePath("../Star")
+
+[node name="SectorsAnimator" type="AnimationPlayer" parent="Ship/Map/Screen/TabsManager/Sectors"]
+libraries = {
+&"": SubResource("AnimationLibrary_o6dmv")
+}
+
+[node name="ColorRect" type="ColorRect" parent="Ship/Map/Screen/TabsManager/Sectors"]
+custom_minimum_size = Vector2(136, 101)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -67.5
+offset_top = -50.0
+offset_right = 68.5
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.176471, 0.0862745, 0.172549, 1)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Screen/TabsManager/Sectors"]
 layout_mode = 0
@@ -768,12 +788,8 @@ layout_mode = 1
 [node name="Sector2" parent="Ship/Map/Screen/TabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
 
-[node name="SectorsAnimator" type="AnimationPlayer" parent="Ship/Map/Screen/TabsManager/Sectors"]
-libraries = {
-&"": SubResource("AnimationLibrary_o6dmv")
-}
-
-[node name="Star" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_info", "_label_luminosity", "_label_signal_echo", "_label_time_dialation")]
+[node name="Star" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_label_luminosity", "_label_signal_echo", "_label_time_dialation")]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -783,7 +799,8 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("25_wk3pi")
 _anim_player = NodePath("AnimationPlayer")
-_texture_rect = NodePath("Texture/TextureRect")
+_texture_rect = NodePath("Texture/StarTexture")
+_label_name = NodePath("Name")
 _label_info = NodePath("Texture/STAR")
 _label_luminosity = NodePath("../../../Properties/Luminosity/HBoxContainer/Lumin")
 _label_signal_echo = NodePath("../../../Properties/SignalEcho/HBoxContainer/Signal")
@@ -806,11 +823,21 @@ offset_right = 92.0
 offset_bottom = 50.0
 grow_vertical = 2
 
-[node name="TextureRect" type="TextureRect" parent="Ship/Map/Screen/TabsManager/Star/Texture"]
+[node name="ColorRect" type="ColorRect" parent="Ship/Map/Screen/TabsManager/Star/Texture"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.176471, 0.0862745, 0.172549, 1)
+
+[node name="StarTexture" type="TextureRect" parent="Ship/Map/Screen/TabsManager/Star/Texture"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 16.0
 grow_horizontal = 2
 grow_vertical = 2
 stretch_mode = 3
@@ -833,6 +860,20 @@ text = "STAR"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Name" type="Label" parent="Ship/Map/Screen/TabsManager/Star"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 9.0
+offset_top = -50.0
+offset_right = 92.0
+offset_bottom = -34.0
+grow_vertical = 2
+theme = ExtResource("12_c7dyn")
+text = "###"
+horizontal_alignment = 1
+
 [node name="VBoxContainer" type="VBoxContainer" parent="Ship/Map/Screen/TabsManager/Star"]
 layout_mode = 1
 anchors_preset = 6
@@ -840,9 +881,9 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -51.0
+offset_left = -47.0
 offset_top = -22.0
-offset_right = -11.0
+offset_right = -7.0
 offset_bottom = 22.0
 grow_horizontal = 0
 grow_vertical = 2
@@ -869,13 +910,15 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -60.0
-offset_top = -47.38
-offset_bottom = -24.38
+offset_left = -52.0
+offset_top = -47.0
+offset_right = 1.0
+offset_bottom = -24.0
 grow_horizontal = 0
 grow_vertical = 2
 theme = ExtResource("12_c7dyn")
-text = "OPERATIONS"
+text = "FUNCS"
+horizontal_alignment = 1
 
 [node name="close" type="Button" parent="Ship/Map/Screen"]
 layout_mode = 1

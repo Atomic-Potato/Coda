@@ -14,7 +14,9 @@ var star_indicators: Array[StarIndicator]
 var neighbors_count: int:
 	set(value):
 		neighbors_count = value
-		_label_neighbors_count.text = str(value)
+		_label_neighbors_count.text = \
+			str(value) + '*' if star_indicators.size() > 0 \
+			else str(value)
 
 func _ready():
 	_button.button_up.connect(_reveal)
@@ -27,15 +29,16 @@ func _reveal()-> void:
 	_button.hide()
 	GlobalInfo.energy_count -= GlobalInfo.COST.SECTOR
 	if neighbors_count > 0:
-		_label_flash.text = str(neighbors_count)
+		_label_flash.text = \
+			str(neighbors_count) + '*' if star_indicators.size() > 0 \
+			else str(neighbors_count)
 		_anim_player.play(ANIM_SECTOR_NEIGHBOR_FLASH)
 	on_reveal.emit(neighbors_count)
+	for indicator: StarIndicator in star_indicators:
+		indicator.position += _get_rand_offset()
+		add_child(indicator)
 	if is_toggle_on_reveal:
 		toggle_neighbors_view(true)
-	else:
-		for indicator: StarIndicator in star_indicators:
-			indicator.position += _get_rand_offset()
-			add_child(indicator)
 
 func _is_can_reveal()-> bool:
 	return GlobalInfo.energy_count > 0 \
@@ -52,8 +55,8 @@ func toggle_neighbors_view(toggle_on: bool)-> void:
 
 func _get_rand_offset()-> Vector2:
 	return Vector2(
-		randi_range(-_button.size.x/2, _button.size.x/2),
-		randi_range(-_button.size.y/2, _button.size.y/2),
+		randi_range(-_button.size.x/2 + 4, _button.size.x/2 - 4),
+		randi_range(-_button.size.y/2 + 4, _button.size.y/2 - 4),
 	)
 	
 	

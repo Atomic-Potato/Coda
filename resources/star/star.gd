@@ -8,6 +8,8 @@ enum Type{
 	DEAD_PLANET, # Randomized
 }
 
+@export var name: String
+
 @export_category("Properties")
 @export var luminosity: int
 @export var signal_echo: int
@@ -18,3 +20,5 @@ enum Type{
 @export var texture_large_variant: CompressedTexture2D
 @export var texture_medium_variant: CompressedTexture2D
 @export var texture_small_variant: CompressedTexture2D
+
+var is_explored: bool

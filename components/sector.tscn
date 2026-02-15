@@ -1,9 +1,8 @@
-[gd_scene load_steps=8 format=3 uid="uid://dbcghowjel1y"]
+[gd_scene load_steps=7 format=3 uid="uid://dbcghowjel1y"]
 
 [ext_resource type="Script" uid="uid://dxubsyeobgiks" path="res://scripts/components/sector.gd" id="1_256yh"]
 [ext_resource type="Theme" uid="uid://c5axv1gdblnxv" path="res://graphics/ui_themes/sector_theme.tres" id="1_ehd1k"]
 [ext_resource type="Theme" uid="uid://bfi7647d1sw1h" path="res://graphics/ui_themes/main_theme.tres" id="2_0jbkt"]
-[ext_resource type="LabelSettings" uid="uid://d2gr4fn5sohen" path="res://graphics/ui_themes/label_13px.tres" id="3_2g14m"]
 
 [sub_resource type="Animation" id="Animation_ke5dv"]
 length = 0.001
@@ -96,7 +95,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_0jbkt")
-label_settings = ExtResource("3_2g14m")
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -109,8 +107,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_0jbkt")
-text = "1"
-label_settings = ExtResource("3_2g14m")
 horizontal_alignment = 1
 vertical_alignment = 1
 
