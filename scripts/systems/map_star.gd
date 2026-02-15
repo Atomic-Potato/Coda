@@ -19,7 +19,6 @@ func _ready():
 	_set_star_texture()
 	_star_changed.connect(_set_star_texture)
 	Events.energy_dashboard.launch_ended.connect(func(): star = null)
-	_toggle_properties_visbility(false)
 	visibility_changed.connect(func(): _toggle_properties_visbility(visible))
 
 func _set_star_texture()-> void:

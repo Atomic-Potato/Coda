@@ -13,6 +13,7 @@ func _ready():
 	if not _tab_buttons.is_empty(): switch_to_tab(_tab_buttons[0].tab)
 
 func switch_to_tab(tab: Control)-> void:
+	if tab == current_active_tab: return
 	if current_active_tab: current_active_tab.hide()
 	current_active_tab = tab
 	tab.show()
