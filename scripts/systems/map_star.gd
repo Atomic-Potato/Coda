@@ -31,6 +31,9 @@ func _set_star_texture()-> void:
 	else:
 		_label_info.text = "" 
 		_texture_rect.texture = star.texture_medium_variant
+		_label_luminosity.text = str(star.luminosity)
+		_label_signal_echo.text = str(star.signal_echo)
+		_label_time_dialation.text = str(star.time_modulation)
 
 func _toggle_properties_visbility(toggle_on: bool)-> void:
 	if _anim_player.is_playing(): await _anim_player.animation_finished
