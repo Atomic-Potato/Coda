@@ -6,10 +6,12 @@
 
 [resource]
 script = ExtResource("1_vkd63")
+name = ""
 luminosity = 0
 signal_echo = 0
 time_modulation = 0
 energy = 0
+texture_large_variant = ExtResource("2_q3yn7")
 texture_medium_variant = ExtResource("2_q3yn7")
 texture_small_variant = ExtResource("3_cvpj6")
 metadata/_custom_type_script = "uid://bgspwlhrghvgi"

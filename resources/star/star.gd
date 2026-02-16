@@ -22,3 +22,6 @@ enum Type{
 @export var texture_small_variant: CompressedTexture2D
 
 var is_explored: bool
+var is_luminosity_scanned: bool
+var is_signal_echo_scanned: bool
+var is_energy_scanned: bool

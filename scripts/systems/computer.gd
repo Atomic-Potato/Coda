@@ -14,6 +14,9 @@ func _ready():
 	_label_secondary.text = ""
 	Events.map.set_player_galaxy.connect(_on_map_event_set_player_galaxy, 1)
 	Events.map.selected_galaxy.connect(_on_map_event_selected_galaxy, 1)
+	
+	Events.global_info.star_changed.connect(_on_star_changed)
+	Events.map.selected_star.connect(_on_star_selected)
 	_blink()
 
 func _on_map_event_set_player_galaxy(galaxy: Galaxy):
@@ -24,6 +27,17 @@ func _on_map_event_selected_galaxy(galaxy: Galaxy):
 		_label_main, 
 		"Dest:\n" + galaxy.name + "\nCores: " + str(galaxy.required_cores) \
 		if galaxy else ""
+	)
+
+func _on_star_changed():
+	_write_text(_label_secondary, GlobalInfo.star.name, false)
+
+func _on_star_selected(star: Star):
+	var _name: String = star.name if star.is_explored else "unknown"
+	_write_text(
+		_label_main, 
+		"Dest:\n" + _name + "\nEnergy: " + str(GlobalInfo.COST.STAR_LAUNCH) \
+		if star else ""
 	)
 
 func _write_text(label: Label, text: String, is_stop_blink: bool = true)-> void:

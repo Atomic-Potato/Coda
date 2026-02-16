@@ -89,6 +89,7 @@ func _set_player_galaxy(index: int):
 	if _station: _station.queue_free()
 	var galaxy: Galaxy = get_player_galaxy()
 	_station = galaxy.station_sprite.instantiate()
+	for child: Node in _station_parent.get_children(): child.queue_free()
 	_station_parent.add_child(_station)
 	GlobalInfo.galaxy = galaxy
 	Events.map.set_player_galaxy.emit(galaxy)

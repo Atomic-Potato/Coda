@@ -788,7 +788,7 @@ layout_mode = 1
 [node name="Sector2" parent="Ship/Map/Screen/TabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
 
-[node name="Star" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_label_luminosity", "_label_signal_echo", "_label_time_dialation")]
+[node name="Star" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_label_luminosity", "_label_signal_echo", "_label_time_dialation", "_star_display_parent")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -805,6 +805,7 @@ _label_info = NodePath("Texture/STAR")
 _label_luminosity = NodePath("../../../Properties/Luminosity/HBoxContainer/Lumin")
 _label_signal_echo = NodePath("../../../Properties/SignalEcho/HBoxContainer/Signal")
 _label_time_dialation = NodePath("../../../Properties/TimeDialation/HBoxContainer/Time")
+_star_display_parent = NodePath("../../../../Destinations/SpritePosition")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map/Screen/TabsManager/Star"]
 libraries = {
