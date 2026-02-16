@@ -13,11 +13,23 @@ var galaxy: Galaxy:
 	set(v):
 		galaxy = v
 		Events.global_info.galaxy_changed.emit()
-
+var destination_galaxy: Galaxy:
+	set(v):
+		destination_galaxy = v
+		if v != null: destination_star = null
+		Events.global_info.destination_galaxy_changed.emit()
+		Events.global_info.destination_changed.emit()
+		
 var star: Star:
 	set(v):
 		star = v
 		Events.global_info.star_changed.emit()
+var destination_star: Star:
+	set(v):
+		destination_star = v
+		if v != null: destination_galaxy = null
+		Events.global_info.destination_star_changed.emit()
+		Events.global_info.destination_changed.emit()
 
 @export var energy_count: int = 99:
 	set(v):
@@ -27,3 +39,7 @@ var star: Star:
 	set(v):
 		energy_cores = v
 		Events.global_info.energy_cores_changed.emit()
+
+func clear_destination()-> void:
+	destination_star = null
+	destination_galaxy = null

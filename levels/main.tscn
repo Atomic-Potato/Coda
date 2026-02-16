@@ -1,6 +1,7 @@
-[gd_scene load_steps=44 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=45 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
+[ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
 [ext_resource type="Script" uid="uid://bvcbndqiwr4rv" path="res://scripts/visuals/hide_children.gd" id="1_w23s1"]
 [ext_resource type="Texture2D" uid="uid://doo225wbvy430" path="res://graphics/ship/manual.png" id="2_wdj6m"]
 [ext_resource type="PackedScene" uid="uid://rp403x3rsouj" path="res://components/switch.tscn" id="3_ifaiv"]
@@ -312,13 +313,24 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Destinations" type="Control" parent="Ship"]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="SpaceRenderer" type="Control" parent="Ship" node_paths=PackedStringArray("_texture_rect")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_m6gxc")
+_texture_rect = NodePath("TextureRect")
 
-[node name="SpritePosition" type="Marker2D" parent="Ship/Destinations"]
-position = Vector2(128, 96)
+[node name="TextureRect" type="TextureRect" parent="Ship/SpaceRenderer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch_mode = 3
 
 [node name="SpaceAnimations" type="Control" parent="Ship"]
 layout_mode = 1
@@ -538,7 +550,7 @@ grow_vertical = 0
 texture = ExtResource("11_xdh4e")
 stretch_mode = 2
 
-[node name="Map" type="Control" parent="Ship" node_paths=PackedStringArray("_label_galaxy_name", "_anim_player", "_button_open", "_button_close", "_station_parent", "_tabs_manager", "_galaxies_display_parent", "_button_next_galaxy", "_button_prev_galaxy", "_button_select")]
+[node name="Map" type="Control" parent="Ship" node_paths=PackedStringArray("_label_galaxy_name", "_anim_player", "_button_open", "_button_close", "_tabs_manager", "_galaxies_display_parent", "_button_next_galaxy", "_button_prev_galaxy", "_button_select")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -550,7 +562,6 @@ _label_galaxy_name = NodePath("Screen/TabsManager/Galaxies/Label")
 _anim_player = NodePath("AnimationPlayer")
 _button_open = NodePath("Screen/open")
 _button_close = NodePath("Screen/close")
-_station_parent = NodePath("../Destinations/SpritePosition")
 _tabs_manager = NodePath("Screen/TabsManager")
 _galaxies_display_parent = NodePath("Screen/TabsManager/Galaxies/CenterContainer")
 _button_next_galaxy = NodePath("Screen/TabsManager/Galaxies/Next")
@@ -697,6 +708,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Sectors" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_button_tab_star", "_map_star")]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -788,8 +800,7 @@ layout_mode = 1
 [node name="Sector2" parent="Ship/Map/Screen/TabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
 
-[node name="Star" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_label_luminosity", "_label_signal_echo", "_label_time_dialation", "_star_display_parent")]
-visible = false
+[node name="Star" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_label_luminosity", "_label_signal_echo", "_label_time_dialation", "_button_select")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -805,7 +816,7 @@ _label_info = NodePath("Texture/STAR")
 _label_luminosity = NodePath("../../../Properties/Luminosity/HBoxContainer/Lumin")
 _label_signal_echo = NodePath("../../../Properties/SignalEcho/HBoxContainer/Signal")
 _label_time_dialation = NodePath("../../../Properties/TimeDialation/HBoxContainer/Time")
-_star_display_parent = NodePath("../../../../Destinations/SpritePosition")
+_button_select = NodePath("Select")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map/Screen/TabsManager/Star"]
 libraries = {
@@ -903,6 +914,15 @@ text = "SIGNAL"
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
 text = "TIME"
+
+[node name="Select" type="Button" parent="Ship/Map/Screen/TabsManager/Star"]
+layout_mode = 2
+offset_left = 98.0
+offset_top = 96.15
+offset_right = 138.0
+offset_bottom = 108.15
+theme = ExtResource("12_c7dyn")
+text = "SELECT"
 
 [node name="Label" type="Label" parent="Ship/Map/Screen/TabsManager/Star"]
 layout_mode = 1

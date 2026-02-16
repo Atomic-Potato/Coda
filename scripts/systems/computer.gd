@@ -12,17 +12,16 @@ var _is_blink: bool = true
 func _ready():
 	_label_main.text = ""
 	_label_secondary.text = ""
-	Events.map.set_player_galaxy.connect(_on_map_event_set_player_galaxy, 1)
-	Events.map.selected_galaxy.connect(_on_map_event_selected_galaxy, 1)
+	Events.global_info.galaxy_changed.connect(_on_galaxy_changed)
+	Events.global_info.destination_galaxy_changed.connect(_on_destination_galaxy_changed)
 	
 	Events.global_info.star_changed.connect(_on_star_changed)
-	Events.map.selected_star.connect(_on_star_selected)
+	Events.global_info.destination_star_changed.connect(_on_destination_star_changed)
 	_blink()
 
-func _on_map_event_set_player_galaxy(galaxy: Galaxy):
-	_write_text(_label_secondary, galaxy.name, false)
-
-func _on_map_event_selected_galaxy(galaxy: Galaxy):
+func _on_galaxy_changed():
+	_write_text(_label_secondary, GlobalInfo.galaxy.name, false)
+func _on_destination_galaxy_changed(galaxy: Galaxy):
 	_write_text(
 		_label_main, 
 		"Dest:\n" + galaxy.name + "\nCores: " + str(galaxy.required_cores) \
@@ -31,8 +30,7 @@ func _on_map_event_selected_galaxy(galaxy: Galaxy):
 
 func _on_star_changed():
 	_write_text(_label_secondary, GlobalInfo.star.name, false)
-
-func _on_star_selected(star: Star):
+func _on_destination_star_changed(star: Star):
 	var _name: String = star.name if star.is_explored else "unknown"
 	_write_text(
 		_label_main, 
@@ -69,9 +67,3 @@ func _blink()->void:
 		if _label_main.text.ends_with("|"):
 			_label_main.text = _label_main.text.trim_suffix("|")
 			await get_tree().create_timer(_caret_delay).timeout
-	
-	
-	
-	
-	
-	

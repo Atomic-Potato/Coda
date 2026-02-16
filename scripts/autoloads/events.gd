@@ -10,19 +10,15 @@ class GlobalInfoEvents:
 	signal energy_cores_changed
 	signal galaxy_changed
 	signal star_changed
+	signal destination_changed
+	signal destination_galaxy_changed
+	signal destination_star_changed
 
 class MapEvents:
 	signal ready() # called when the script is ready
 	signal opened(is_opened: bool)
-	signal selected_galaxy(galaxy: Galaxy)
-	signal set_player_galaxy(galaxy: Galaxy)
-	signal selected_star(star: Star)
 
 class EnergyDashboardEvents:
 	signal launched()
 	signal launch_covered_screen()
-	signal launch_covered_screen_galaxy()
-	signal launch_covered_screen_star()
 	signal launch_ended()
-	signal launch_ended_galaxy()
-	signal launch_ended_star()

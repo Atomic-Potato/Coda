@@ -9,21 +9,26 @@ const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 @export var _label_luminosity: Label
 @export var _label_signal_echo: Label
 @export var _label_time_dialation: Label
-@export var _star_display_parent: Node2D
+@export var _button_select: Button
 
 signal _star_changed
 var star: Star:
 	set(v):
 		star = v
-		if v: Events.map.selected_star.emit(v)
 		_star_changed.emit()
 
 func _ready():
 	_set_star_texture()
 	_star_changed.connect(_set_star_texture)
-	Events.energy_dashboard.launch_ended_star.connect(_on_star_reached)
+	Events.energy_dashboard.launch_ended.connect(_on_star_reached)
 	_toggle_properties_visbility(false)
 	visibility_changed.connect(func(): _toggle_properties_visbility(visible))
+	
+	_button_select.button_down.connect(_set_destination)
+	
+	# select button visibility
+	_star_changed.connect(_update_select_visibility)
+	Events.global_info.destination_star_changed.connect(_update_select_visibility)
 
 func _set_star_texture()-> void:
 	if not star: 
@@ -45,12 +50,15 @@ func _toggle_properties_visbility(toggle_on: bool)-> void:
 	if toggle_on: _anim_player.play(ANIM_OPEN_PROPERTIES)
 	else: _anim_player.play(ANIM_OPEN_PROPERTIES, -1.0, -1.0, true)
 
-func _on_star_reached()-> void:
-	GlobalInfo.star = star
-	star = null
+func _update_select_visibility()-> void:
+	if GlobalInfo.star == star or GlobalInfo.destination_star == star or star == null:
+		_button_select.hide()
+	else: _button_select.show()
 
-func _on_star_load()-> void:
-	var sprite: Sprite2D = Sprite2D.new()
-	sprite.texture = star.texture_large_variant
-	for child: Node in _star_display_parent.get_children(): child.queue_free()
-	_star_display_parent.add_child(sprite)
+func _set_destination()-> void:
+	if star: GlobalInfo.destination_star = star
+
+func _on_star_reached()-> void:
+	if GlobalInfo.destination_star:
+		GlobalInfo.star = GlobalInfo.destination_star
+		GlobalInfo.clear_destination()
