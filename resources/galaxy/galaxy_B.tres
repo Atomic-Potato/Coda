@@ -1,14 +1,17 @@
-[gd_resource type="Resource" script_class="Galaxy" load_steps=4 format=3 uid="uid://bfqf6h7kbi4tk"]
+[gd_resource type="Resource" script_class="Galaxy" load_steps=5 format=3 uid="uid://bfqf6h7kbi4tk"]
 
 [ext_resource type="Script" uid="uid://deej4mfjjdgtb" path="res://resources/galaxy/galaxy.gd" id="1_hm8vx"]
-[ext_resource type="PackedScene" uid="uid://qiwyhhqfes8m" path="res://graphics/destinations/stations/dest_station_b.tscn" id="2_5e6o7"]
+[ext_resource type="Script" uid="uid://bgspwlhrghvgi" path="res://resources/star/star.gd" id="1_qmwyg"]
 [ext_resource type="Texture2D" uid="uid://brgpnylin5aoq" path="res://graphics/galaxies/galaxy_B.png" id="2_hm8vx"]
+[ext_resource type="Texture2D" uid="uid://c6wr36u8b8oxn" path="res://graphics/destinations/stations/station_B.png" id="3_clhov"]
 
 [resource]
 script = ExtResource("1_hm8vx")
 name = &"jaffar"
-texture = ExtResource("2_hm8vx")
-station_sprite = ExtResource("2_5e6o7")
+texture_medium = ExtResource("2_hm8vx")
+texture_large = ExtResource("3_clhov")
 sectors = 8
 required_cores = 1
+dead_stars_count = 0
+custom_stars = Array[ExtResource("1_qmwyg")]([])
 metadata/_custom_type_script = "uid://deej4mfjjdgtb"
