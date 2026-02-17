@@ -46,8 +46,9 @@ func _ready_deffered():
 	
 	_button_next_galaxy.pressed.connect(_display_next_galaxy)
 	_button_prev_galaxy.pressed.connect(_display_prev_galaxy)
-	
-	Events.global_info.destination_galaxy_changed.connect(_on_galaxy_deselect)
+
+	Events.global_info.destination_galaxy_changed.connect(_update_select_button)
+	Events.global_info.galaxy_changed.connect(_update_select_button)
 	
 	_button_select.pressed.connect(_select_currently_displayed_galaxy)
 	
@@ -91,17 +92,13 @@ func _unselect_galaxy():
 func _select_currently_displayed_galaxy():
 	_selected_galaxy_index = _current_displayed_galaxy_index
 	GlobalInfo.destination_galaxy = get_selected_galaxy()
-	_button_select.hide()
 
 func _display_galaxy(index: int):
 	_texture_rects_galaxies[_current_displayed_galaxy_index].hide()
 	_label_galaxy_name.text = _resource_galaxies[index].name
 	_texture_rects_galaxies[index].show()
 	_current_displayed_galaxy_index = index
-	if index == _player_galaxy_index or index == _selected_galaxy_index:
-		_button_select.hide()
-	else:
-		_button_select.show()
+	_update_select_button()
 
 func _display_next_galaxy():
 	if _current_displayed_galaxy_index + 1 < _resource_galaxies.size():
@@ -117,7 +114,17 @@ func _on_galaxy_reached()-> void:
 		_player_galaxy_index = _selected_galaxy_index
 		_unselect_galaxy()
 
-func _on_galaxy_deselect()-> void:
-	if not GlobalInfo.destination_galaxy:
-		if _player_galaxy_index != _current_displayed_galaxy_index:
-			_button_select.show()
+
+func _update_select_button()-> void:
+	var displayed_galaxy: Galaxy = _resource_galaxies[_current_displayed_galaxy_index]
+	if displayed_galaxy \
+	and displayed_galaxy != GlobalInfo.destination_galaxy \
+	and displayed_galaxy != GlobalInfo.galaxy:
+		_button_select.show()
+	else:
+		_button_select.hide() 
+	
+	
+	
+	
+	
