@@ -22,7 +22,6 @@ var star: Star:
 func _ready():
 	# Initialization
 	_update_select_visibility()
-	_toggle_properties_visbility(false)
 	
 	# Events
 	Events.energy_dashboard.launch_ended.connect(_on_star_reached)
@@ -39,8 +38,7 @@ func _set_star_texture()-> void:
 		_label_signal_echo.text = "-"
 		_label_time_dialation.text = "-"
 	else:
-		print("TODO: Dont show name unless explored")
-		_label_name.text = star.name
+		if star.is_explored: _label_name.text = star.name
 		_label_info.text = "" 
 		_texture_rect.texture = star.texture_medium_variant
 		_label_luminosity.text = str(star.luminosity)
@@ -64,6 +62,7 @@ func _on_star_reached()-> void:
 	# Set new star
 	if GlobalInfo.destination_star:
 		GlobalInfo.star = GlobalInfo.destination_star
+		GlobalInfo.star.is_explored = true
 		GlobalInfo.clear_destination()
 	# Clear map
 	star = null
