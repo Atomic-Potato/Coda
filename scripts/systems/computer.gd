@@ -17,7 +17,13 @@ func _ready():
     
     Events.global_info.star_changed.connect(_on_star_changed)
     Events.global_info.destination_star_changed.connect(_on_destination_star_changed)
+    
+    Events.energy_dashboard.launch_ended.connect(_clear_main)
+    
     _blink()
+
+func _clear_main()-> void: _write_text(_label_main, "", false)
+func _clear_secondary()-> void: _write_text(_label_secondary, "", false)
 
 func _on_galaxy_changed():
     _write_text(_label_secondary, GlobalInfo.galaxy.name, false)
