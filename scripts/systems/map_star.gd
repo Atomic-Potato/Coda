@@ -16,23 +16,25 @@ var star: Star:
 	set(v):
 		star = v
 		_star_changed.emit()
+		_set_star_texture()
+		_update_select_visibility()
 
 func _ready():
-	_set_star_texture()
-	_star_changed.connect(_set_star_texture)
-	Events.energy_dashboard.launch_ended.connect(_on_star_reached)
+	# Initialization
+	_update_select_visibility()
 	_toggle_properties_visbility(false)
+	
+	# Events
+	Events.energy_dashboard.launch_ended.connect(_on_star_reached)
 	visibility_changed.connect(func(): _toggle_properties_visbility(visible))
-	
 	_button_select.button_down.connect(_set_destination)
-	
-	# select button visibility
-	_star_changed.connect(_update_select_visibility)
 	Events.global_info.destination_star_changed.connect(_update_select_visibility)
 
 func _set_star_texture()-> void:
 	if not star: 
+		_label_name.text = "#####"
 		_label_info.text = "NO STAR\nSELECTED"
+		_texture_rect.texture = null
 		_label_luminosity.text = "-"
 		_label_signal_echo.text = "-"
 		_label_time_dialation.text = "-"
@@ -59,6 +61,11 @@ func _set_destination()-> void:
 	if star: GlobalInfo.destination_star = star
 
 func _on_star_reached()-> void:
+	# Set new star
 	if GlobalInfo.destination_star:
 		GlobalInfo.star = GlobalInfo.destination_star
 		GlobalInfo.clear_destination()
+	# Clear map
+	star = null
+	_set_star_texture()
+	_update_select_visibility()
