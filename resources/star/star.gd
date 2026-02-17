@@ -8,12 +8,20 @@ enum Type{
 	DEAD_PLANET, # Randomized
 }
 
+enum Luminosity{
+	NONE, LOW, MEDIUM, HIGH
+}
+
+enum TimeDialation{
+	NONE, LOW, MEDIUM, HIGH
+}
+
 @export var name: String
 
 @export_category("Properties")
-@export var luminosity: int
-@export var signal_echo: int
-@export var time_modulation: int
+@export var lumin: Luminosity
+@export var signal_sfx: AudioStream
+@export var time_dialation: TimeDialation
 @export var energy: int
 
 @export_category("Textures")

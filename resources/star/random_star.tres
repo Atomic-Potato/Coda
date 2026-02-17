@@ -1,15 +1,16 @@
-[gd_resource type="Resource" script_class="Star" load_steps=4 format=3 uid="uid://byjv4q4nn0yab"]
+[gd_resource type="Resource" script_class="Star" load_steps=5 format=3 uid="uid://byjv4q4nn0yab"]
 
 [ext_resource type="Script" uid="uid://bgspwlhrghvgi" path="res://resources/star/star.gd" id="1_vkd63"]
+[ext_resource type="AudioStream" uid="uid://dhe6bfb75pmjc" path="res://audio/sfx/static.mp3" id="2_cvpj6"]
 [ext_resource type="Texture2D" uid="uid://suachow3f4hx" path="res://graphics/destinations/sector_stars/medium_star_regular.png" id="2_q3yn7"]
 [ext_resource type="Texture2D" uid="uid://b07w8cxpglra3" path="res://graphics/destinations/sector_stars/small_star_regular.png" id="3_cvpj6"]
 
 [resource]
 script = ExtResource("1_vkd63")
 name = ""
-luminosity = 0
-signal_echo = 0
-time_modulation = 0
+lumin = 0
+signal_sfx = ExtResource("2_cvpj6")
+time_dialation = 0
 energy = 0
 texture_large_variant = ExtResource("2_q3yn7")
 texture_medium_variant = ExtResource("2_q3yn7")
