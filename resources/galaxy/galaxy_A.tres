@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("1_7klus")
-name = &"sus galaxy"
+name = &"sus gxy"
 texture_medium = ExtResource("2_xro0h")
 texture_large = ExtResource("3_fdxhb")
 sectors = 5

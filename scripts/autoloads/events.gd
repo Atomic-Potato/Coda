@@ -5,6 +5,9 @@ var global_info: GlobalInfoEvents = GlobalInfoEvents.new()
 var map: MapEvents = MapEvents.new()
 var energy_dashboard: EnergyDashboardEvents = EnergyDashboardEvents.new()
 
+signal panic
+signal panic_stop
+
 class GlobalInfoEvents:
 	signal energy_count_changed
 	signal energy_cores_changed

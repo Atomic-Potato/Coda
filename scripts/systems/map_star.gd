@@ -10,11 +10,14 @@ const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 @export var _label_signal_echo: Label
 @export var _label_time_dialation: Label
 @export var _button_select: Button
+@export_category('Devices')
+@export var lumin_meter: LuminosityMeter
 
 signal _star_changed
 var star: Star:
 	set(v):
 		star = v
+		lumin_meter.star = v
 		_star_changed.emit()
 		_set_star_texture()
 		_update_select_visibility()
