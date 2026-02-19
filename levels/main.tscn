@@ -57,7 +57,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Properties/Luminosity:position")
+tracks/1/path = NodePath("Properties_DEPRECATED/Luminosity:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -69,7 +69,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Properties/SignalEcho:position")
+tracks/2/path = NodePath("Properties_DEPRECATED/SignalEcho:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -81,7 +81,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("Properties/TimeDialation:position")
+tracks/3/path = NodePath("Properties_DEPRECATED/TimeDialation:position")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -802,7 +802,7 @@ layout_mode = 1
 [node name="Sector2" parent="Ship/Map/Screen/TabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
 
-[node name="Star" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_label_luminosity", "_label_signal_echo", "_label_time_dialation", "_button_select")]
+[node name="Star" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_button_select", "lumin_meter")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -815,10 +815,8 @@ _anim_player = NodePath("AnimationPlayer")
 _texture_rect = NodePath("Texture/StarTexture")
 _label_name = NodePath("Name")
 _label_info = NodePath("Texture/STAR")
-_label_luminosity = NodePath("../../../Properties/Luminosity/HBoxContainer/Lumin")
-_label_signal_echo = NodePath("../../../Properties/SignalEcho/HBoxContainer/Signal")
-_label_time_dialation = NodePath("../../../Properties/TimeDialation/HBoxContainer/Time")
 _button_select = NodePath("Select")
+lumin_meter = NodePath("../../../../LuminIndicator")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map/Screen/TabsManager/Star"]
 libraries = {
@@ -970,7 +968,8 @@ grow_vertical = 0
 theme = ExtResource("12_c7dyn")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_1fput")
 
-[node name="Properties" type="Control" parent="Ship/Map"]
+[node name="Properties_DEPRECATED" type="Control" parent="Ship/Map"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -979,7 +978,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Luminosity" type="ColorRect" parent="Ship/Map/Properties"]
+[node name="Luminosity" type="ColorRect" parent="Ship/Map/Properties_DEPRECATED"]
 custom_minimum_size = Vector2(28, 12)
 layout_mode = 1
 anchors_preset = 6
@@ -994,7 +993,7 @@ grow_horizontal = 0
 grow_vertical = 2
 color = Color(0.254902, 0.152941, 0.321569, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Properties/Luminosity"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Properties_DEPRECATED/Luminosity"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1005,17 +1004,17 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
 
-[node name="Lumin" type="Label" parent="Ship/Map/Properties/Luminosity/HBoxContainer"]
+[node name="Lumin" type="Label" parent="Ship/Map/Properties_DEPRECATED/Luminosity/HBoxContainer"]
 layout_mode = 2
 text = "-"
 label_settings = ExtResource("17_iwo8l")
 
-[node name="right" type="Label" parent="Ship/Map/Properties/Luminosity/HBoxContainer"]
+[node name="right" type="Label" parent="Ship/Map/Properties_DEPRECATED/Luminosity/HBoxContainer"]
 layout_mode = 2
 text = ":L"
 label_settings = ExtResource("17_iwo8l")
 
-[node name="SignalEcho" type="ColorRect" parent="Ship/Map/Properties"]
+[node name="SignalEcho" type="ColorRect" parent="Ship/Map/Properties_DEPRECATED"]
 custom_minimum_size = Vector2(28, 12)
 layout_mode = 1
 anchors_preset = 6
@@ -1030,7 +1029,7 @@ grow_horizontal = 0
 grow_vertical = 2
 color = Color(0.254902, 0.152941, 0.321569, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Properties/SignalEcho"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Properties_DEPRECATED/SignalEcho"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1041,17 +1040,17 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
 
-[node name="Signal" type="Label" parent="Ship/Map/Properties/SignalEcho/HBoxContainer"]
+[node name="Signal" type="Label" parent="Ship/Map/Properties_DEPRECATED/SignalEcho/HBoxContainer"]
 layout_mode = 2
 text = "-"
 label_settings = ExtResource("17_iwo8l")
 
-[node name="right" type="Label" parent="Ship/Map/Properties/SignalEcho/HBoxContainer"]
+[node name="right" type="Label" parent="Ship/Map/Properties_DEPRECATED/SignalEcho/HBoxContainer"]
 layout_mode = 2
 text = ":SE"
 label_settings = ExtResource("17_iwo8l")
 
-[node name="TimeDialation" type="ColorRect" parent="Ship/Map/Properties"]
+[node name="TimeDialation" type="ColorRect" parent="Ship/Map/Properties_DEPRECATED"]
 custom_minimum_size = Vector2(28, 12)
 layout_mode = 1
 anchors_preset = 6
@@ -1066,7 +1065,7 @@ grow_horizontal = 0
 grow_vertical = 2
 color = Color(0.254902, 0.152941, 0.321569, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Properties/TimeDialation"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Properties_DEPRECATED/TimeDialation"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1077,12 +1076,12 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
 
-[node name="Time" type="Label" parent="Ship/Map/Properties/TimeDialation/HBoxContainer"]
+[node name="Time" type="Label" parent="Ship/Map/Properties_DEPRECATED/TimeDialation/HBoxContainer"]
 layout_mode = 2
 text = "-"
 label_settings = ExtResource("17_iwo8l")
 
-[node name="right" type="Label" parent="Ship/Map/Properties/TimeDialation/HBoxContainer"]
+[node name="right" type="Label" parent="Ship/Map/Properties_DEPRECATED/TimeDialation/HBoxContainer"]
 layout_mode = 2
 text = ":TM"
 label_settings = ExtResource("17_iwo8l")
@@ -1207,7 +1206,7 @@ label_settings = SubResource("LabelSettings_egc1g")
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="LuminIndicator" type="Control" parent="Ship"]
+[node name="LuminIndicator" type="Control" parent="Ship" node_paths=PackedStringArray("_small_light", "_big_light", "_button")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -1217,6 +1216,9 @@ offset_bottom = 40.0
 grow_horizontal = 0
 mouse_filter = 2
 script = ExtResource("33_mig3l")
+_small_light = NodePath("SmolLight")
+_big_light = NodePath("bigLight")
+_button = NodePath("Button")
 
 [node name="Underlay" type="TextureRect" parent="Ship/LuminIndicator"]
 layout_mode = 1

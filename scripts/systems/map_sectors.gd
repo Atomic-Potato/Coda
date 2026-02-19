@@ -84,7 +84,7 @@ func _forge_random_star()-> StarIndicator:
 	## Creating random name
 	indicator.star.name = char(randi_range(65, 90)) + '-'
 	indicator.star.name += str(randi_range(100, 999))
-	indicator.star.lumin = randi_range(0, 4)
+	indicator.star.lumin = randi_range(0, 1)
 	return indicator
 
 func _switch_view(toggle_on: bool)-> void:

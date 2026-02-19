@@ -6,9 +6,6 @@ const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 @export var _texture_rect: TextureRect
 @export var _label_name: Label
 @export var _label_info: Label
-@export var _label_luminosity: Label
-@export var _label_signal_echo: Label
-@export var _label_time_dialation: Label
 @export var _button_select: Button
 @export_category('Devices')
 @export var lumin_meter: LuminosityMeter
@@ -37,16 +34,10 @@ func _set_star_texture()-> void:
 		_label_name.text = "#####"
 		_label_info.text = "NO STAR\nSELECTED"
 		_texture_rect.texture = null
-		_label_luminosity.text = "-"
-		_label_signal_echo.text = "-"
-		_label_time_dialation.text = "-"
 	else:
 		if star.is_explored: _label_name.text = star.name
 		_label_info.text = "" 
 		_texture_rect.texture = star.texture_medium_variant
-		_label_luminosity.text = str(star.luminosity)
-		_label_signal_echo.text = str(star.signal_echo)
-		_label_time_dialation.text = str(star.time_modulation)
 
 func _toggle_properties_visbility(toggle_on: bool)-> void:
 	if _anim_player.is_playing(): await _anim_player.animation_finished

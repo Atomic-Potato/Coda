@@ -7,6 +7,9 @@ const MAX_ENERGY_COUNT: int = 25
 enum COST {
 	SECTOR = 1,
 	STAR_LAUNCH = 1,
+	SCAN_LUMIN = 1,
+	SCAN_ECHO = 1,
+	SCAN_TIME = 1,
 }
 
 var galaxy: Galaxy:
