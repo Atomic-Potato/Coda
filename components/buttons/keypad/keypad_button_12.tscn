@@ -1,0 +1,24 @@
+[gd_scene load_steps=7 format=3 uid="uid://gvph8th54n4e"]
+
+[ext_resource type="Texture2D" uid="uid://cstc5wa43bxca" path="res://graphics/ship/coms/keypad/number_button_pressed12.png" id="1_ou47h"]
+[ext_resource type="Texture2D" uid="uid://b3ryekgrpi101" path="res://graphics/ship/coms/keypad/number_button12.png" id="2_o78v5"]
+[ext_resource type="Script" uid="uid://c57jwpma85l3u" path="res://scripts/components/ship_button.gd" id="3_o78v5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bb4ew"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lloda"]
+texture = ExtResource("1_ou47h")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8jebq"]
+texture = ExtResource("2_o78v5")
+
+[node name="Button" type="Button"]
+custom_minimum_size = Vector2(7, 9)
+offset_right = 7.0
+offset_bottom = 6.0
+theme_override_styles/focus = SubResource("StyleBoxEmpty_bb4ew")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_lloda")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8jebq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lloda")
+theme_override_styles/normal = SubResource("StyleBoxTexture_8jebq")
+script = ExtResource("3_o78v5")

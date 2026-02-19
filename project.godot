@@ -37,6 +37,7 @@ window/stretch/scale_mode="integer"
 
 folder_colors={
 "res://audio/": "purple",
+"res://components/": "orange",
 "res://graphics/": "green",
 "res://resources/": "yellow",
 "res://scripts/": "red"

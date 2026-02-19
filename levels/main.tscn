@@ -1,14 +1,11 @@
-[gd_scene load_steps=53 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=64 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
 [ext_resource type="Script" uid="uid://bvcbndqiwr4rv" path="res://scripts/visuals/hide_children.gd" id="1_w23s1"]
 [ext_resource type="Texture2D" uid="uid://doo225wbvy430" path="res://graphics/ship/manual.png" id="2_wdj6m"]
 [ext_resource type="PackedScene" uid="uid://rp403x3rsouj" path="res://components/switch.tscn" id="3_ifaiv"]
-[ext_resource type="Texture2D" uid="uid://dctqso5u24pex" path="res://graphics/ship/coms.png" id="3_m1504"]
-[ext_resource type="Texture2D" uid="uid://cfp7e5uwifd2j" path="res://graphics/ship/circular_light.png" id="4_5k4jt"]
 [ext_resource type="Texture2D" uid="uid://buhur6c2667hg" path="res://graphics/ship/computer.png" id="6_qy63d"]
-[ext_resource type="Texture2D" uid="uid://ke4tl5pqwhlo" path="res://graphics/ship/coordinates.png" id="7_6et1j"]
 [ext_resource type="Texture2D" uid="uid://bc5dogag57qni" path="res://graphics/ship/main_console.png" id="9_etqu2"]
 [ext_resource type="PackedScene" uid="uid://ccvv0h2i3kblx" path="res://components/vertical_light.tscn" id="10_jw1n3"]
 [ext_resource type="Texture2D" uid="uid://bqofikkyna20f" path="res://graphics/ship/launch_button.png" id="11_xdh4e"]
@@ -37,8 +34,22 @@
 [ext_resource type="Texture2D" uid="uid://cpbumr4c87th1" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_front.png" id="32_f1mgo"]
 [ext_resource type="Texture2D" uid="uid://d6pwgh0k6fih" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_underlay.png" id="33_05fi1"]
 [ext_resource type="Script" uid="uid://o4t3dwrogpgg" path="res://scripts/systems/luminosity_meter.gd" id="33_mig3l"]
-[ext_resource type="PackedScene" uid="uid://cox56tmwpjmwt" path="res://components/button.tscn" id="34_egc1g"]
+[ext_resource type="PackedScene" uid="uid://cox56tmwpjmwt" path="res://components/buttons/button.tscn" id="34_egc1g"]
 [ext_resource type="PackedScene" uid="uid://cre6k68chekb1" path="res://components/light.tscn" id="34_y60h0"]
+[ext_resource type="Texture2D" uid="uid://ce512sjua18hn" path="res://graphics/ship/coms/phone_docked.png" id="36_gutiw"]
+[ext_resource type="Texture2D" uid="uid://dkrq5er7etygu" path="res://graphics/ship/coms/coms.png" id="36_y60h0"]
+[ext_resource type="PackedScene" uid="uid://bpurv2v7yx5hj" path="res://components/buttons/keypad/keypad_button_1.tscn" id="37_eoee5"]
+[ext_resource type="PackedScene" uid="uid://kngd2p2gh6d3" path="res://components/buttons/keypad/keypad_button_2.tscn" id="38_gutiw"]
+[ext_resource type="PackedScene" uid="uid://c7r2674ujl1lp" path="res://components/buttons/keypad/keypad_button_3.tscn" id="39_xlu2f"]
+[ext_resource type="PackedScene" uid="uid://bbka0hq8w0b37" path="res://components/buttons/keypad/keypad_button_4.tscn" id="40_map8x"]
+[ext_resource type="PackedScene" uid="uid://dl5kg5u7jd1y7" path="res://components/buttons/keypad/keypad_button_5.tscn" id="41_r708q"]
+[ext_resource type="PackedScene" uid="uid://bhvq8hpka6ust" path="res://components/buttons/keypad/keypad_button_6.tscn" id="42_2m3c7"]
+[ext_resource type="PackedScene" uid="uid://bvkcsyxkwhife" path="res://components/buttons/keypad/keypad_button_7.tscn" id="43_g5y6o"]
+[ext_resource type="PackedScene" uid="uid://b5osq67p52pop" path="res://components/buttons/keypad/keypad_button_8.tscn" id="44_raj2e"]
+[ext_resource type="PackedScene" uid="uid://l2tb2o2037u7" path="res://components/buttons/keypad/keypad_button_9.tscn" id="45_m7o5q"]
+[ext_resource type="PackedScene" uid="uid://rseehutfkprm" path="res://components/buttons/keypad/keypad_button_10.tscn" id="46_66hhv"]
+[ext_resource type="PackedScene" uid="uid://mvthrf6t6ka7" path="res://components/buttons/keypad/keypad_button_11.tscn" id="47_vg6jq"]
+[ext_resource type="PackedScene" uid="uid://gvph8th54n4e" path="res://components/buttons/keypad/keypad_button_12.tscn" id="48_tbigj"]
 
 [sub_resource type="Animation" id="Animation_1fput"]
 length = 0.001
@@ -370,43 +381,6 @@ grow_vertical = 0
 texture = ExtResource("2_wdj6m")
 stretch_mode = 2
 
-[node name="coms" type="Control" parent="Ship"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="coms" type="TextureRect" parent="Ship/coms"]
-layout_mode = 1
-offset_right = 50.0
-offset_bottom = 48.0
-texture = ExtResource("3_m1504")
-
-[node name="switch" parent="Ship/coms" instance=ExtResource("3_ifaiv")]
-layout_mode = 0
-anchors_preset = 0
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-offset_left = 3.0
-offset_top = 30.0
-offset_right = 13.0
-offset_bottom = 41.0
-grow_horizontal = 1
-grow_vertical = 1
-
-[node name="circular_light" type="TextureRect" parent="Ship/coms"]
-layout_mode = 1
-offset_left = 31.0
-offset_top = 3.0
-offset_right = 38.0
-offset_bottom = 10.0
-texture = ExtResource("4_5k4jt")
-stretch_mode = 2
-
 [node name="computer" type="TextureRect" parent="Ship"]
 layout_mode = 1
 anchors_preset = 3
@@ -419,14 +393,6 @@ offset_top = -52.0
 grow_horizontal = 0
 grow_vertical = 0
 texture = ExtResource("6_qy63d")
-stretch_mode = 2
-
-[node name="coordinates" type="TextureRect" parent="Ship"]
-layout_mode = 1
-offset_top = 41.0
-offset_right = 40.0
-offset_bottom = 89.0
-texture = ExtResource("7_6et1j")
 stretch_mode = 2
 
 [node name="Console" type="Control" parent="Ship"]
@@ -1276,6 +1242,100 @@ offset_top = 33.0
 offset_right = -2.0
 offset_bottom = 39.0
 grow_horizontal = 0
+
+[node name="FoneDown" type="Control" parent="Ship"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="Fone" type="Control" parent="Ship/FoneDown"]
+custom_minimum_size = Vector2(12, 42)
+anchors_preset = 0
+offset_left = 29.0
+offset_top = 12.0
+offset_right = 41.0
+offset_bottom = 54.0
+pivot_offset = Vector2(6, 21)
+
+[node name="TextureRect" type="TextureRect" parent="Ship/FoneDown/Fone"]
+custom_minimum_size = Vector2(12, 42)
+layout_mode = 1
+offset_right = 12.0
+offset_bottom = 42.0
+pivot_offset = Vector2(6, 21)
+texture = ExtResource("36_gutiw")
+stretch_mode = 4
+
+[node name="FoneDock" type="Control" parent="Ship"]
+layout_mode = 1
+anchors_preset = 0
+
+[node name="Light" parent="Ship/FoneDock" instance=ExtResource("34_y60h0")]
+position = Vector2(31, 5)
+scale = Vector2(4, 4)
+scale_range = Vector2(0, 4)
+border_radius = 0.5
+
+[node name="Dock" type="TextureRect" parent="Ship/FoneDock"]
+layout_mode = 1
+offset_right = 40.0
+offset_bottom = 61.0
+texture = ExtResource("36_y60h0")
+stretch_mode = 2
+
+[node name="Keypad" type="GridContainer" parent="Ship/FoneDock"]
+layout_mode = 1
+offset_left = 4.0
+offset_top = 3.0
+offset_right = 25.0
+offset_bottom = 39.0
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+columns = 3
+
+[node name="Button" parent="Ship/FoneDock/Keypad" instance=ExtResource("37_eoee5")]
+layout_mode = 2
+
+[node name="Button2" parent="Ship/FoneDock/Keypad" instance=ExtResource("38_gutiw")]
+layout_mode = 2
+
+[node name="Button3" parent="Ship/FoneDock/Keypad" instance=ExtResource("39_xlu2f")]
+layout_mode = 2
+
+[node name="Button4" parent="Ship/FoneDock/Keypad" instance=ExtResource("40_map8x")]
+layout_mode = 2
+
+[node name="Button5" parent="Ship/FoneDock/Keypad" instance=ExtResource("41_r708q")]
+layout_mode = 2
+
+[node name="Button6" parent="Ship/FoneDock/Keypad" instance=ExtResource("42_2m3c7")]
+layout_mode = 2
+
+[node name="Button7" parent="Ship/FoneDock/Keypad" instance=ExtResource("43_g5y6o")]
+layout_mode = 2
+
+[node name="Button8" parent="Ship/FoneDock/Keypad" instance=ExtResource("44_raj2e")]
+layout_mode = 2
+
+[node name="Button9" parent="Ship/FoneDock/Keypad" instance=ExtResource("45_m7o5q")]
+layout_mode = 2
+
+[node name="Button10" parent="Ship/FoneDock/Keypad" instance=ExtResource("46_66hhv")]
+layout_mode = 2
+
+[node name="Button11" parent="Ship/FoneDock/Keypad" instance=ExtResource("47_vg6jq")]
+layout_mode = 2
+
+[node name="Button12" parent="Ship/FoneDock/Keypad" instance=ExtResource("48_tbigj")]
+layout_mode = 2
+
+[node name="FoneUp" type="Control" parent="Ship"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
 
 [node name="border" type="TextureRect" parent="Ship"]
 layout_mode = 1
