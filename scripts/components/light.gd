@@ -21,6 +21,8 @@ const ANIM_BLINK_FAST: StringName = 'blink_fast'
 		border_radius = v
 		_outer_mesh.scale = Vector2(1.0 + v, 1.0 + v)
 @export var can_panic: bool = true
+var is_panicing: bool
+
 @export_category("No touching!")
 @export var _anim_player: AnimationPlayer
 @export var _outer_mesh: MeshInstance2D
@@ -32,13 +34,15 @@ func _ready():
 	brightness = brightness # makes sure to apply the scale
 	_anim_player.play(ANIM_BLINK)
 	Events.panic.connect(_panic)
-	Events.panic_stop.connect(_panic_stop)
 
 func blink():
+	if is_panicing: return
 	_anim_player.play(ANIM_BLINK)
 
 ## Sets the brightness value and stops any animations
 func set_brightness(value: float, interpolate: bool = true, time: float = .25)-> void:
+	if is_panicing: return
+	
 	if _anim_player.is_playing(): _anim_player.pause()
 	if not interpolate:
 		brightness = value
@@ -52,17 +56,13 @@ func set_brightness(value: float, interpolate: bool = true, time: float = .25)->
 			brightness = lerp(value_initial, value, t)
 			await get_tree().process_frame
 
-func _panic():
+func _panic(toggled_on: bool):
 	if not can_panic: return
-	_brightness_before_panic = brightness
-	_visibility_before_panic = visible
-	await get_tree().create_timer(randf_range(0, .5)).timeout
-	show()
-	_anim_player.play(ANIM_PANIC)
-
-func _panic_stop():
-	if not can_panic: return
-	await get_tree().create_timer(randf_range(0, .5)).timeout
-	_anim_player.stop()
-	brightness = _brightness_before_panic
-	visible = _visibility_before_panic
+	is_panicing = toggled_on
+	if toggled_on:
+		await get_tree().create_timer(randf_range(0, .5)).timeout
+		_anim_player.play(ANIM_PANIC)
+	else:
+		if not can_panic: return
+		set_brightness(0, false)
+		#await get_tree().create_timer(randf_range(0, .5)).timeout

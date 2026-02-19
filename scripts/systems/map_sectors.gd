@@ -2,6 +2,8 @@ class_name MapSectors extends Node
 
 const ANIM_VIEW_FLASH = 'view_flash'
 
+@export_range(0, 4, 1) 
+var _random_stars_lumin_range: int = 1
 @export var _content_margin: Vector2i = Vector2i(10, 20)
 @export var _sectors_grid: GridContainer
 @export var _sector_scene: PackedScene
@@ -84,7 +86,7 @@ func _forge_random_star()-> StarIndicator:
 	## Creating random name
 	indicator.star.name = char(randi_range(65, 90)) + '-'
 	indicator.star.name += str(randi_range(100, 999))
-	indicator.star.lumin = randi_range(0, 1)
+	indicator.star.lumin = randi_range(0, _random_stars_lumin_range)
 	return indicator
 
 func _switch_view(toggle_on: bool)-> void:
