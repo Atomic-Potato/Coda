@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://wyq3gt7qwu4x" path="res://graphics/ship/coms/keypad/number_button_pressed4.png" id="1_iylv0"]
 [ext_resource type="Texture2D" uid="uid://t2pbh05s4vfk" path="res://graphics/ship/coms/keypad/number_button4.png" id="2_j512t"]
-[ext_resource type="Script" uid="uid://c57jwpma85l3u" path="res://scripts/components/ship_button.gd" id="3_j512t"]
+[ext_resource type="Script" uid="uid://c1lanthuaodtf" path="res://scripts/components/keypad_button.gd" id="3_j512t"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bb4ew"]
 
@@ -22,3 +22,4 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8jebq")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_lloda")
 theme_override_styles/normal = SubResource("StyleBoxTexture_8jebq")
 script = ExtResource("3_j512t")
+value = 4

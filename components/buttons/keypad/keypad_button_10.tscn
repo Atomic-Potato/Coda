@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://pa4y0cehgd5p" path="res://graphics/ship/coms/keypad/number_button_pressed10.png" id="1_ikgwa"]
 [ext_resource type="Texture2D" uid="uid://da8aabny04lik" path="res://graphics/ship/coms/keypad/number_button10.png" id="2_mrh0q"]
-[ext_resource type="Script" uid="uid://c57jwpma85l3u" path="res://scripts/components/ship_button.gd" id="3_mrh0q"]
+[ext_resource type="Script" uid="uid://c1lanthuaodtf" path="res://scripts/components/keypad_button.gd" id="3_mrh0q"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bb4ew"]
 

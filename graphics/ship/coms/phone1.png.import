@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ce512sjua18hn"
-path="res://.godot/imported/phone_docked.png-4ba1b2f574d3d9cfded3fdfc01f67eac.ctex"
+uid="uid://bdrtijwg58jsi"
+path="res://.godot/imported/phone1.png-21ff71cdd14f4c36e88fd472fd6a77a8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/ship/coms/phone_docked.png"
-dest_files=["res://.godot/imported/phone_docked.png-4ba1b2f574d3d9cfded3fdfc01f67eac.ctex"]
+source_file="res://graphics/ship/coms/phone1.png"
+dest_files=["res://.godot/imported/phone1.png-21ff71cdd14f4c36e88fd472fd6a77a8.ctex"]
 
 [params]
 

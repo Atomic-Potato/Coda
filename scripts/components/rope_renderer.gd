@@ -12,44 +12,38 @@ class VerletNode:
 @export_range(1, 100) var _rope_stiffness: int = 1
 @export_category('Componenets')
 @export var _line_renderer: Line2D
-@export var start_point: Node2D
-@export var end_point: Node2D
+@export var has_startpoint: bool = true
+@export var start_point: Control
+@export var has_endpoint: bool = true
+@export var end_point: Control
 
 var _nodes: Array[VerletNode]
 
 func _ready():
 	for i in range(_nodes_count):
 		var postion: Vector2 = Vector2(
-			lerp(start_point.position.x, end_point.position.x, float(i)/float(_nodes_count-1)),
-			lerp(start_point.position.y, end_point.position.y, float(i)/float(_nodes_count-1))
+			lerp(start_point.global_position.x, end_point.global_position.x, float(i)/float(_nodes_count-1)),
+			lerp(start_point.global_position.y, end_point.global_position.y, float(i)/float(_nodes_count-1))
 		)
 		var node: VerletNode = VerletNode.new()
 		node.pos = postion
 		node.pos_prev = postion
 		_nodes.append(node)
 
-func _process(delta):
-	end_point.position = get_viewport().get_mouse_position()
-	pass
 
 func _physics_process(delta: float):
 	_update_nodes_positions(delta)
 	for i in range(_rope_stiffness):
 		_fix_nodes_positions()
-		_nodes[0].pos = start_point.position
-		_nodes[_nodes.size()-1].pos = end_point.position
+		if has_startpoint: _nodes[0].pos = start_point.global_position
+		if has_endpoint: _nodes[_nodes.size()-1].pos = end_point.global_position
 	_render()
-	#var string: String
-	#for node: VerletNode in _nodes:
-		#string += str(node.pos) + ' '
-	#print(string)
-	pass
 
 func _update_nodes_positions(delta: float) -> void:
 	## x_n+1 = 2x_n - x_n-1 + acceleration(x_n) * delta_t^2
 	var gravity := Vector2.DOWN * _gravit_scale
 
-	for i in range(0, _nodes.size() - 1):
+	for i in range(0, _nodes.size()):
 		var current := _nodes[i].pos
 		var velocity := (current - _nodes[i].pos_prev) * 0.999
 
@@ -75,8 +69,14 @@ func _render()-> void:
 		for i in range(_nodes.size()):
 			_line_renderer.set_point_position(i, _nodes[i].pos)
 
+func get_end_point_position()-> Vector2:
+	if _nodes.is_empty(): 
+		push_warning('Rope renderer is empty')
+		return Vector2.ZERO
+	return _nodes[_nodes.size()-1].pos
 
-
-
-
-func dummy():pass
+func get_end_point_direction()-> Vector2:
+	if _nodes.size() < 2: 
+		push_warning('Rope too small')
+		return Vector2.ZERO
+	return (_nodes[_nodes.size() - 1].pos - _nodes[_nodes.size() - 2].pos).normalized()
