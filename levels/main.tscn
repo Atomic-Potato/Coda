@@ -1249,12 +1249,14 @@ grow_horizontal = 0
 
 [node name="FoneDock" type="Control" parent="Ship" node_paths=PackedStringArray("_label", "_keypad_grid")]
 anchors_preset = 0
+mouse_filter = 2
 script = ExtResource("36_map8x")
 _label = NodePath("KeypadLabel")
 _keypad_grid = NodePath("Keypad")
 
 [node name="FoneDown" type="Control" parent="Ship/FoneDock"]
 anchors_preset = 0
+mouse_filter = 2
 
 [node name="DockedPosition" type="Control" parent="Ship/FoneDock/FoneDown"]
 layout_mode = 1
@@ -1264,13 +1266,15 @@ offset_top = 33.0
 offset_right = 33.0
 offset_bottom = 33.0
 scale = Vector2(1.65088, 2.63401)
+mouse_filter = 2
 
-[node name="Fone" type="Control" parent="Ship/FoneDock/FoneDown" node_paths=PackedStringArray("_hitbox", "_docked_parent", "_undocked_parent", "_docked_position", "_rope_renderer", "_rotation_parent", "_texture_rect")]
+[node name="Fone" type="Control" parent="Ship/FoneDock/FoneDown" node_paths=PackedStringArray("_hitbox", "_docked_parent", "_undocked_parent", "_docked_position", "_rope_renderer", "_rotation_parent", "_texture_rect", "_keypad")]
 anchors_preset = 0
 offset_left = 33.0
 offset_top = 33.0
 offset_right = 33.0
 offset_bottom = 33.0
+mouse_filter = 2
 script = ExtResource("37_r708q")
 _hitbox = NodePath("Rotator/HitBox")
 _docked_parent = NodePath("..")
@@ -1281,11 +1285,14 @@ _rotation_parent = NodePath("Rotator")
 _texture_rect = NodePath("Rotator/TextureRect")
 _texture_docked = ExtResource("39_2m3c7")
 _texture_undocked = ExtResource("39_g5y6o")
+_keypad = NodePath("../../Keypad")
+_keypad_hover_offset = Vector2(21, -10)
 
 [node name="Rotator" type="Control" parent="Ship/FoneDock/FoneDown/Fone"]
 anchors_preset = 0
 offset_top = 21.0
 offset_bottom = 21.0
+mouse_filter = 2
 
 [node name="HitBox" type="Control" parent="Ship/FoneDock/FoneDown/Fone/Rotator"]
 anchors_preset = 0
@@ -1293,6 +1300,7 @@ offset_left = -6.0
 offset_top = -44.0
 offset_right = 6.0
 offset_bottom = 2.0
+mouse_filter = 1
 
 [node name="TextureRect" type="TextureRect" parent="Ship/FoneDock/FoneDown/Fone/Rotator"]
 layout_mode = 0
@@ -1314,6 +1322,7 @@ offset_left = -1.0
 offset_right = -1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Light" parent="Ship/FoneDock" instance=ExtResource("34_y60h0")]
 position = Vector2(31, 5)
@@ -1335,7 +1344,6 @@ offset_left = 4.0
 offset_top = 3.0
 offset_right = 25.0
 offset_bottom = 39.0
-mouse_filter = 2
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
 columns = 3
@@ -1393,10 +1401,12 @@ offset_left = 14.0
 offset_top = 57.0
 offset_right = 14.0
 offset_bottom = 57.0
+mouse_filter = 2
 
 [node name="PhoneLine" type="Control" parent="Ship/FoneDock"]
 layout_mode = 3
 anchors_preset = 0
+mouse_filter = 2
 
 [node name="RopeRenderer" type="Node" parent="Ship/FoneDock/PhoneLine" node_paths=PackedStringArray("_line_renderer", "start_point", "end_point")]
 script = ExtResource("1_xlu2f")
