@@ -1,7 +1,7 @@
 [gd_scene load_steps=69 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
-[ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
+[ext_resource type="Script" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
 [ext_resource type="Script" uid="uid://bvcbndqiwr4rv" path="res://scripts/visuals/hide_children.gd" id="1_w23s1"]
 [ext_resource type="Script" uid="uid://bsgrl2ktmrtro" path="res://scripts/components/rope_renderer.gd" id="1_xlu2f"]
 [ext_resource type="Texture2D" uid="uid://doo225wbvy430" path="res://graphics/ship/manual.png" id="2_wdj6m"]
@@ -23,18 +23,18 @@
 [ext_resource type="Texture2D" uid="uid://ccrtfxi6xpc5k" path="res://graphics/effects/effect_launch.png" id="18_nljbn"]
 [ext_resource type="Script" uid="uid://bpd7275v1b3si" path="res://scripts/components/tabs/tab_button.gd" id="20_3yxmn"]
 [ext_resource type="PackedScene" uid="uid://dbcghowjel1y" path="res://components/sector.tscn" id="21_3yxmn"]
-[ext_resource type="Script" uid="uid://cd0vpho4i0j3j" path="res://scripts/systems/map_sectors.gd" id="21_iivgo"]
+[ext_resource type="Script" path="res://scripts/systems/map_sectors.gd" id="21_iivgo"]
 [ext_resource type="PackedScene" uid="uid://n5lh4im16tme" path="res://components/star_indicator.tscn" id="23_o6dmv"]
 [ext_resource type="Resource" uid="uid://byjv4q4nn0yab" path="res://resources/star/random_star.tres" id="24_i3naf"]
 [ext_resource type="Texture2D" uid="uid://b07w8cxpglra3" path="res://graphics/destinations/sector_stars/small_star_regular.png" id="24_o6dmv"]
-[ext_resource type="Script" uid="uid://h51jjlvgllxi" path="res://scripts/systems/map_star.gd" id="25_wk3pi"]
+[ext_resource type="Script" path="res://scripts/systems/map_star.gd" id="25_wk3pi"]
 [ext_resource type="Animation" uid="uid://b2yoo5eaamgni" path="res://graphics/animations/open_properties.anim" id="26_vpyym"]
 [ext_resource type="Texture2D" uid="uid://o7b2y13eop3i" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_back.png" id="31_8a5tp"]
 [ext_resource type="Texture2D" uid="uid://3lweqh06h6m6" path="res://graphics/ship/orbit_display/orbit_display.png" id="31_f1mgo"]
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="32_duofn"]
 [ext_resource type="Texture2D" uid="uid://cpbumr4c87th1" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_front.png" id="32_f1mgo"]
 [ext_resource type="Texture2D" uid="uid://d6pwgh0k6fih" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_underlay.png" id="33_05fi1"]
-[ext_resource type="Script" uid="uid://o4t3dwrogpgg" path="res://scripts/systems/luminosity_meter.gd" id="33_mig3l"]
+[ext_resource type="Script" path="res://scripts/systems/luminosity_meter.gd" id="33_mig3l"]
 [ext_resource type="PackedScene" uid="uid://cox56tmwpjmwt" path="res://components/buttons/button.tscn" id="34_egc1g"]
 [ext_resource type="PackedScene" uid="uid://cre6k68chekb1" path="res://components/light.tscn" id="34_y60h0"]
 [ext_resource type="Script" uid="uid://cwa6yu7dx654v" path="res://scripts/systems/fone_dock.gd" id="36_map8x"]
@@ -54,6 +54,7 @@
 [ext_resource type="PackedScene" uid="uid://rseehutfkprm" path="res://components/buttons/keypad/keypad_button_10.tscn" id="46_66hhv"]
 [ext_resource type="PackedScene" uid="uid://mvthrf6t6ka7" path="res://components/buttons/keypad/keypad_button_11.tscn" id="47_vg6jq"]
 [ext_resource type="PackedScene" uid="uid://gvph8th54n4e" path="res://components/buttons/keypad/keypad_button_12.tscn" id="48_tbigj"]
+[ext_resource type="Texture2D" uid="uid://chh4rxstodyba" path="res://graphics/textures/texture_rope_1.png" id="54_g5y6o"]
 
 [sub_resource type="Animation" id="Animation_1fput"]
 length = 0.001
@@ -325,12 +326,6 @@ _data = {
 &"RESET": SubResource("Animation_nljbn"),
 &"effect_launch": SubResource("Animation_m080e")
 }
-
-[sub_resource type="Gradient" id="Gradient_2m3c7"]
-interpolation_mode = 1
-interpolation_color_space = 1
-offsets = PackedFloat32Array(0, 0.192308, 0.74359)
-colors = PackedColorArray(0.368627, 0.203922, 0.368627, 1, 0.254902, 0.152941, 0.321569, 1, 0.407843, 0.227451, 0.407843, 1)
 
 [node name="main" type="Node"]
 
@@ -1434,8 +1429,8 @@ metadata/_custom_type_script = "uid://bsgrl2ktmrtro"
 
 [node name="Rope" type="Line2D" parent="Ship/FoneDock/PhoneLine"]
 width = 1.0
-default_color = Color(0.254902, 0.152941, 0.321569, 1)
-gradient = SubResource("Gradient_2m3c7")
+texture = ExtResource("54_g5y6o")
+texture_mode = 2
 
 [node name="FoneUp" type="Control" parent="Ship/FoneDock"]
 anchors_preset = 0
