@@ -15,6 +15,9 @@ class_name Fone extends Control
 @export var _texture_rect: TextureRect
 @export var _texture_docked: CompressedTexture2D
 @export var _texture_undocked: CompressedTexture2D
+@export_category('Keypad Hovering')
+@export var _keypad: Control
+@export var _keypad_hover_offset: Vector2 = Vector2(0, 6)
 
 var _is_mouse_hovering: bool 
 var _is_grabbed: bool

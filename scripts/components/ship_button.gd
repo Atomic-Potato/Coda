@@ -14,9 +14,11 @@ func _panic(toggled_on: bool) -> void:
 	
 	_is_panicing = toggled_on
 	if toggled_on:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
 		toggle_mode = true
 		_run_panic_loop()
 	else:
+		mouse_filter = Control.MOUSE_FILTER_STOP
 		toggle_mode = false
 		set_pressed_no_signal(false)
 
@@ -29,3 +31,12 @@ func _run_panic_loop() -> void:
 		await get_tree().create_timer(randf_range(0, 0.75)).timeout
 		if not _is_panicing: break
 		set_pressed_no_signal(false)
+
+func _gui_input(event):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			toggle_mode = true
+			button_pressed = true
+			pressed.emit()
+		else:
+			toggle_mode = false
