@@ -45,7 +45,7 @@ func _select_state()-> void:
 			_state = State.GRABBED
 		elif _state == State.GRABBED or _state == State.GRABBED_OVER_KEYPAD:
 			if Input.is_action_just_released("tap"):
-				if _dock_hitbox and _is_mouse_over(_dock_hitbox):
+				if _is_mouse_over(_dock_hitbox):
 					_state = State.DOCKED
 				else:
 					_state = State.JUST_RELEASED
@@ -61,9 +61,19 @@ func _execute_state_logic()-> void:
 	## The moment fone is grabbed
 	match _state:
 		State.DOCKED:
-			if Input.is_action_just_released("tap"):
-				#dock
-				pass
+			if not (Input.is_action_just_released("tap") 
+				or get_parent() == _docked_parent):
+				return
+			# reparrenting
+			get_parent().remove_child(self)
+			_docked_parent.add_child(self)
+			# positioning
+			global_position = _docked_position.global_position
+			# fixing rope
+			_rope_renderer.has_endpoint = true
+			_rotation_parent.rotation = 0
+			# texture
+			_texture_rect.texture = _texture_docked
 		State.JUST_GRABED:
 			# reparrenting
 			get_parent().remove_child(self)
@@ -78,6 +88,10 @@ func _execute_state_logic()-> void:
 		State.GRABBED:
 			self.global_position = get_global_mouse_position()
 			_rotation_parent.rotation_degrees = 0
+			# setting texture
+			var texture: CompressedTexture2D = \
+				_texture_docked if _is_mouse_over(_dock_hitbox) else _texture_undocked
+			if _texture_rect.texture != texture: _texture_rect.texture = texture
 		State.RELEASED:
 			_rope_renderer.has_endpoint = false
 			global_position = _rope_renderer.get_end_point_position() \

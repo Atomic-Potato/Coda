@@ -1274,7 +1274,7 @@ offset_bottom = 33.0
 scale = Vector2(1.65088, 2.63401)
 mouse_filter = 2
 
-[node name="Fone" type="Control" parent="Ship/FoneDock/FoneDown" node_paths=PackedStringArray("_hitbox", "_docked_parent", "_undocked_parent", "_docked_position", "_rope_renderer", "_rotation_parent", "_texture_rect", "_keypad")]
+[node name="Fone" type="Control" parent="Ship/FoneDock/FoneDown" node_paths=PackedStringArray("_hitbox", "_dock_hitbox", "_docked_parent", "_undocked_parent", "_docked_position", "_rope_renderer", "_rotation_parent", "_texture_rect", "_keypad")]
 anchors_preset = 0
 offset_left = 33.0
 offset_top = 33.0
@@ -1283,6 +1283,7 @@ offset_bottom = 33.0
 mouse_filter = 2
 script = ExtResource("37_r708q")
 _hitbox = NodePath("Rotator/HitBox")
+_dock_hitbox = NodePath("../../DockingHitBox")
 _docked_parent = NodePath("..")
 _undocked_parent = NodePath("../../FoneUp")
 _docked_position = NodePath("../DockedPosition")
@@ -1336,7 +1337,15 @@ scale = Vector2(4, 4)
 scale_range = Vector2(0, 4)
 border_radius = 0.5
 
-[node name="Dock" type="TextureRect" parent="Ship/FoneDock"]
+[node name="DockingHitBox" type="Control" parent="Ship/FoneDock"]
+anchors_preset = 0
+offset_left = 26.0
+offset_top = 8.0
+offset_right = 40.0
+offset_bottom = 56.0
+mouse_filter = 1
+
+[node name="DockTexture" type="TextureRect" parent="Ship/FoneDock"]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 61.0
