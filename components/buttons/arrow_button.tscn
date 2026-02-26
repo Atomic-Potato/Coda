@@ -17,14 +17,13 @@ texture = ExtResource("1_q3igl")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nwjhx"]
 texture = ExtResource("2_nwjhx")
 
-[node name="ArrowButton" type="Control" node_paths=PackedStringArray("_button", "_light")]
+[node name="ArrowButton" type="Control" node_paths=PackedStringArray("_light")]
 custom_minimum_size = Vector2(11, 18)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 11.0
 offset_bottom = 18.0
 script = ExtResource("3_58ihj")
-_button = NodePath("Button")
 _light = NodePath("Light")
 
 [node name="ColorRect" type="ColorRect" parent="."]

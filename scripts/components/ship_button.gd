@@ -3,12 +3,17 @@ class_name ShipButton extends Control
 @export var can_panic: bool = true
 
 @export_category('No touchy!')
-@export var _button: Button
+@export var button: Button
 @export var _light: Light
 
 var _is_panicing: bool
 
 func _ready():
+	if not button:
+		for child: Node in get_children():
+			if child is Button: 
+				button = child
+				break
 	Events.panic.connect(_panic)
 	pass
 
@@ -19,34 +24,35 @@ func _panic(toggled_on: bool) -> void:
 	_is_panicing = toggled_on
 	if toggled_on:
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_button.toggle_mode = true
+		button.toggle_mode = true
 		_run_panic_loop()
 	else:
 		mouse_filter = Control.MOUSE_FILTER_STOP
-		_button.toggle_mode = false
-		_button.set_pressed_no_signal(false)
+		button.toggle_mode = false
+		button.set_pressed_no_signal(false)
 
 func _run_panic_loop() -> void:
 	while _is_panicing:
 		await get_tree().create_timer(randf_range(0, 0.75)).timeout
 		if not _is_panicing: break
-		_button.set_pressed_no_signal(true)
+		button.set_pressed_no_signal(true)
 
 		await get_tree().create_timer(randf_range(0, 0.75)).timeout
 		if not _is_panicing: break
-		_button.set_pressed_no_signal(false)
+		button.set_pressed_no_signal(false)
 
 func _gui_input(event):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-			_button.toggle_mode = true
-			_button.button_pressed = true
-			_button.pressed.emit()
+			button.toggle_mode = true
+			button.button_pressed = true
+			button.pressed.emit()
 		else:
-			_button.toggle_mode = false
+			print(name)
+			button.toggle_mode = false
 
 func toggle_disabled(toggled_on: bool)-> void:
-	_button.disabled = toggled_on
+	button.disabled = toggled_on
 	if toggled_on:
 		if _light:
 			_light.set_brightness(0)

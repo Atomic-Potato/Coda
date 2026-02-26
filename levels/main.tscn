@@ -605,9 +605,9 @@ _button_close = NodePath("Screen/close")
 _tabs_manager = NodePath("Screen/TabsManager")
 _super_computer_sprite = NodePath("Screen/Computer")
 _galaxies_display_parent = NodePath("Screen/TabsManager/Galaxies/CenterContainer")
-_button_next_galaxy = NodePath("Screen/TabsManager/Galaxies/Next")
-_button_prev_galaxy = NodePath("Screen/TabsManager/Galaxies/Prev")
-_button_select = NodePath("Screen/TabsManager/Galaxies/select")
+_button_next_galaxy = NodePath("Screen/Computer/RightArrowButton2")
+_button_prev_galaxy = NodePath("Screen/Computer/LeftArrowButton")
+_button_select = NodePath("Screen/Computer/SelectButton")
 _resource_galaxies = Array[ExtResource("12_4fc0e")]([ExtResource("13_21ko3"), ExtResource("14_iwo8l"), ExtResource("15_j7211")])
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map_SuperComputer"]
@@ -729,49 +729,6 @@ grow_horizontal = 2
 theme = ExtResource("12_c7dyn")
 text = "Galaxy A "
 horizontal_alignment = 1
-
-[node name="Next" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/Galaxies"]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -8.0
-offset_top = -6.0
-offset_bottom = 6.0
-grow_horizontal = 0
-grow_vertical = 2
-theme = ExtResource("12_c7dyn")
-text = ">"
-
-[node name="Prev" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/Galaxies"]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -6.0
-offset_right = 8.0
-offset_bottom = 6.0
-grow_vertical = 2
-theme = ExtResource("12_c7dyn")
-text = "<"
-
-[node name="select" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/Galaxies"]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -14.0
-offset_top = -22.085
-offset_right = 14.0
-offset_bottom = -10.085
-grow_horizontal = 2
-grow_vertical = 0
-theme = ExtResource("12_c7dyn")
-text = "select"
 
 [node name="CenterContainer" type="CenterContainer" parent="Ship/Map_SuperComputer/Screen/TabsManager/Galaxies"]
 layout_mode = 1
@@ -1036,8 +993,8 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
+offset_left = -28.0
 offset_top = -21.0
-offset_right = 28.0
 offset_bottom = -9.0
 grow_horizontal = 0
 grow_vertical = 2
@@ -1072,8 +1029,8 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
+offset_left = -28.0
 offset_top = -6.0
-offset_right = 28.0
 offset_bottom = 6.0
 grow_horizontal = 0
 grow_vertical = 2
@@ -1108,8 +1065,8 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
+offset_left = -28.0
 offset_top = 9.0
-offset_right = 28.0
 offset_bottom = 21.0
 grow_horizontal = 0
 grow_vertical = 2

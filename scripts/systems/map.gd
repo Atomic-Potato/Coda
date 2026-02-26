@@ -17,9 +17,9 @@ var _selected_galaxy_index: int = 0
 @export var _super_computer_sprite: AnimatedSprite2D
 @export_category("Galaxy Tab")
 @export var _galaxies_display_parent: Node
-@export var _button_next_galaxy: Button
-@export var _button_prev_galaxy: Button
-@export var _button_select: Button
+@export var _button_next_galaxy: ShipButton
+@export var _button_prev_galaxy: ShipButton
+@export var _button_select: ShipButton
 @export var _resource_galaxies: Array[Galaxy]
 
 
@@ -34,6 +34,8 @@ func _ready():
 	Events.energy_dashboard.launched.connect(play_close)
 	
 	_super_computer_sprite.play('default')
+	_button_next_galaxy.toggle_disabled(false)
+	_button_prev_galaxy.toggle_disabled(false)
 
 func _ready_deffered():
 	play_close(true)
@@ -47,13 +49,13 @@ func _ready_deffered():
 	_button_close.pressed.connect(
 		func(): _tabs_manager.toggle_buttons_activity(false))
 	
-	_button_next_galaxy.pressed.connect(_display_next_galaxy)
-	_button_prev_galaxy.pressed.connect(_display_prev_galaxy)
+	_button_next_galaxy.button.pressed.connect(_display_next_galaxy)
+	_button_prev_galaxy.button.pressed.connect(_display_prev_galaxy)
 
 	Events.global_info.destination_galaxy_changed.connect(_update_select_button)
 	Events.global_info.galaxy_changed.connect(_update_select_button)
 	
-	_button_select.pressed.connect(_select_currently_displayed_galaxy)
+	_button_select.button.pressed.connect(_select_currently_displayed_galaxy)
 	
 	_create_galaxies()
 	_player_galaxy_index = 0
@@ -123,9 +125,9 @@ func _update_select_button()-> void:
 	if displayed_galaxy \
 	and displayed_galaxy != GlobalInfo.destination_galaxy \
 	and displayed_galaxy != GlobalInfo.galaxy:
-		_button_select.show()
+		_button_select.toggle_disabled(false)
 	else:
-		_button_select.hide() 
+		_button_select.toggle_disabled(true) 
 	
 	
 	

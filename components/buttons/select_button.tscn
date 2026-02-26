@@ -17,14 +17,13 @@ texture = ExtResource("1_8rjyc")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nwjhx"]
 texture = ExtResource("2_dx250")
 
-[node name="SelectButton" type="Control" node_paths=PackedStringArray("_button", "_light")]
+[node name="SelectButton" type="Control" node_paths=PackedStringArray("_light")]
 custom_minimum_size = Vector2(11, 18)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 11.0
 offset_bottom = 39.0
 script = ExtResource("3_jqfi8")
-_button = NodePath("Button")
 _light = NodePath("Light")
 
 [node name="ColorRect" type="ColorRect" parent="."]
