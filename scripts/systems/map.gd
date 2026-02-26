@@ -14,6 +14,7 @@ var _selected_galaxy_index: int = 0
 @export var _button_open: Button
 @export var _button_close: Button
 @export var _tabs_manager: TabsManager
+@export var _super_computer_sprite: AnimatedSprite2D
 @export_category("Galaxy Tab")
 @export var _galaxies_display_parent: Node
 @export var _button_next_galaxy: Button
@@ -31,6 +32,8 @@ func _ready():
 	call_deferred("_ready_deffered")
 	Events.energy_dashboard.launch_ended.connect(_on_galaxy_reached)
 	Events.energy_dashboard.launched.connect(play_close)
+	
+	_super_computer_sprite.play('default')
 
 func _ready_deffered():
 	play_close(true)

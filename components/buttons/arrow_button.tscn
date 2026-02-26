@@ -1,0 +1,56 @@
+[gd_scene load_steps=10 format=3 uid="uid://dcwltfsakaj7a"]
+
+[ext_resource type="Texture2D" uid="uid://c338tqbx6fmae" path="res://graphics/ship/super_computer/arrow_button2.png" id="1_q3igl"]
+[ext_resource type="PackedScene" uid="uid://cre6k68chekb1" path="res://components/light.tscn" id="2_58ihj"]
+[ext_resource type="Texture2D" uid="uid://cvxypqu5lq8oi" path="res://graphics/ship/super_computer/arrow_button1.png" id="2_nwjhx"]
+[ext_resource type="Script" uid="uid://c57jwpma85l3u" path="res://scripts/components/ship_button.gd" id="3_58ihj"]
+[ext_resource type="Texture2D" uid="uid://dbwcwnajwrxuu" path="res://graphics/ship/super_computer/arrow_button3.png" id="3_dlaga"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_q3igl"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sb331"]
+texture = ExtResource("3_dlaga")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q3igl"]
+texture = ExtResource("1_q3igl")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nwjhx"]
+texture = ExtResource("2_nwjhx")
+
+[node name="ArrowButton" type="Control" node_paths=PackedStringArray("_button", "_light")]
+custom_minimum_size = Vector2(11, 18)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 11.0
+offset_bottom = 18.0
+script = ExtResource("3_58ihj")
+_button = NodePath("Button")
+_light = NodePath("Light")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 40.0
+offset_bottom = 41.0
+scale = Vector2(0.225439, 0.164161)
+color = Color(0.176471, 0.0862745, 0.172549, 1)
+
+[node name="Light" parent="." instance=ExtResource("2_58ihj")]
+position = Vector2(5, 4)
+scale = Vector2(5.325, 5.325)
+scale_range = Vector2(0, 5.325)
+is_blink_on_ready = true
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_q3igl")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_sb331")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_q3igl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nwjhx")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_q3igl")
+theme_override_styles/normal = SubResource("StyleBoxTexture_nwjhx")

@@ -6,4 +6,4 @@ signal key_pressed(KeypadButton)
 
 func _ready():
 	super._ready()
-	pressed.connect(func(): key_pressed.emit(self))
+	_button.pressed.connect(func(): key_pressed.emit(self))

@@ -23,6 +23,11 @@ const ANIM_BLINK_FAST: StringName = 'blink_fast'
 @export var can_panic: bool = true
 var is_panicing: bool
 
+@export var is_blink_on_ready: bool = true:
+	set (v):
+		is_blink_on_ready = v
+		if not v: _anim_player.stop()
+
 @export_category("No touching!")
 @export var _anim_player: AnimationPlayer
 @export var _outer_mesh: MeshInstance2D
@@ -32,8 +37,10 @@ var _visibility_before_panic: float
 
 func _ready():
 	brightness = brightness # makes sure to apply the scale
-	_anim_player.play(ANIM_BLINK)
-	Events.panic.connect(_panic)
+	if is_blink_on_ready:
+		_anim_player.play(ANIM_BLINK)
+	if not Engine.is_editor_hint():
+		Events.panic.connect(_panic)
 
 func blink():
 	if is_panicing: return

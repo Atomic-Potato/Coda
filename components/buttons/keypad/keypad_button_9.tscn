@@ -12,7 +12,7 @@ texture = ExtResource("1_72atg")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8jebq"]
 texture = ExtResource("2_y3fay")
 
-[node name="Button" type="Button"]
+[node name="Button" type="Button" node_paths=PackedStringArray("_button")]
 custom_minimum_size = Vector2(7, 9)
 offset_right = 7.0
 offset_bottom = 6.0
@@ -24,3 +24,4 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_lloda")
 theme_override_styles/normal = SubResource("StyleBoxTexture_8jebq")
 script = ExtResource("3_y3fay")
 value = 9
+_button = NodePath(".")

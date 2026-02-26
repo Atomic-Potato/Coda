@@ -1,7 +1,7 @@
-[gd_scene load_steps=69 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=81 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
-[ext_resource type="Script" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
+[ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
 [ext_resource type="Script" uid="uid://bvcbndqiwr4rv" path="res://scripts/visuals/hide_children.gd" id="1_w23s1"]
 [ext_resource type="Script" uid="uid://bsgrl2ktmrtro" path="res://scripts/components/rope_renderer.gd" id="1_xlu2f"]
 [ext_resource type="Texture2D" uid="uid://doo225wbvy430" path="res://graphics/ship/manual.png" id="2_wdj6m"]
@@ -16,6 +16,9 @@
 [ext_resource type="Resource" uid="uid://x6f1fdx6cgwk" path="res://resources/galaxy/galaxy_A.tres" id="13_21ko3"]
 [ext_resource type="Resource" uid="uid://bfqf6h7kbi4tk" path="res://resources/galaxy/galaxy_B.tres" id="14_iwo8l"]
 [ext_resource type="Resource" uid="uid://br8toj666oult" path="res://resources/galaxy/galaxy_C.tres" id="15_j7211"]
+[ext_resource type="Texture2D" uid="uid://c0703t8kgw7na" path="res://graphics/ship/super_computer/super_computer.png" id="15_raj2e"]
+[ext_resource type="PackedScene" uid="uid://dcwltfsakaj7a" path="res://components/buttons/arrow_button.tscn" id="16_m7o5q"]
+[ext_resource type="PackedScene" uid="uid://c6pw6lddsb8p2" path="res://components/buttons/select_button.tscn" id="17_66hhv"]
 [ext_resource type="Script" uid="uid://hk5a2x7b4qsv" path="res://scripts/systems/computer.gd" id="17_fd7wu"]
 [ext_resource type="LabelSettings" uid="uid://d2gr4fn5sohen" path="res://graphics/ui_themes/label_13px.tres" id="17_iwo8l"]
 [ext_resource type="Script" uid="uid://bn4376eoss18r" path="res://scripts/systems/energy_dashboard.gd" id="17_m080e"]
@@ -23,18 +26,18 @@
 [ext_resource type="Texture2D" uid="uid://ccrtfxi6xpc5k" path="res://graphics/effects/effect_launch.png" id="18_nljbn"]
 [ext_resource type="Script" uid="uid://bpd7275v1b3si" path="res://scripts/components/tabs/tab_button.gd" id="20_3yxmn"]
 [ext_resource type="PackedScene" uid="uid://dbcghowjel1y" path="res://components/sector.tscn" id="21_3yxmn"]
-[ext_resource type="Script" path="res://scripts/systems/map_sectors.gd" id="21_iivgo"]
+[ext_resource type="Script" uid="uid://cd0vpho4i0j3j" path="res://scripts/systems/map_sectors.gd" id="21_iivgo"]
 [ext_resource type="PackedScene" uid="uid://n5lh4im16tme" path="res://components/star_indicator.tscn" id="23_o6dmv"]
 [ext_resource type="Resource" uid="uid://byjv4q4nn0yab" path="res://resources/star/random_star.tres" id="24_i3naf"]
 [ext_resource type="Texture2D" uid="uid://b07w8cxpglra3" path="res://graphics/destinations/sector_stars/small_star_regular.png" id="24_o6dmv"]
-[ext_resource type="Script" path="res://scripts/systems/map_star.gd" id="25_wk3pi"]
+[ext_resource type="Script" uid="uid://h51jjlvgllxi" path="res://scripts/systems/map_star.gd" id="25_wk3pi"]
 [ext_resource type="Animation" uid="uid://b2yoo5eaamgni" path="res://graphics/animations/open_properties.anim" id="26_vpyym"]
 [ext_resource type="Texture2D" uid="uid://o7b2y13eop3i" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_back.png" id="31_8a5tp"]
 [ext_resource type="Texture2D" uid="uid://3lweqh06h6m6" path="res://graphics/ship/orbit_display/orbit_display.png" id="31_f1mgo"]
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="32_duofn"]
 [ext_resource type="Texture2D" uid="uid://cpbumr4c87th1" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_front.png" id="32_f1mgo"]
 [ext_resource type="Texture2D" uid="uid://d6pwgh0k6fih" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_underlay.png" id="33_05fi1"]
-[ext_resource type="Script" path="res://scripts/systems/luminosity_meter.gd" id="33_mig3l"]
+[ext_resource type="Script" uid="uid://o4t3dwrogpgg" path="res://scripts/systems/luminosity_meter.gd" id="33_mig3l"]
 [ext_resource type="PackedScene" uid="uid://cox56tmwpjmwt" path="res://components/buttons/button.tscn" id="34_egc1g"]
 [ext_resource type="PackedScene" uid="uid://cre6k68chekb1" path="res://components/light.tscn" id="34_y60h0"]
 [ext_resource type="Script" uid="uid://cwa6yu7dx654v" path="res://scripts/systems/fone_dock.gd" id="36_map8x"]
@@ -68,7 +71,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(55.5, -110)]
+"values": [Vector2(0, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -120,7 +123,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.6),
 "transitions": PackedFloat32Array(0.4, 1),
 "update": 0,
-"values": [Vector2(55.5, 9), Vector2(55.5, -110)]
+"values": [Vector2(0, 0), Vector2(0, -121)]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -150,7 +153,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.6),
 "transitions": PackedFloat32Array(0.4, 1),
 "update": 0,
-"values": [Vector2(55.5, -110), Vector2(55.5, 9)]
+"values": [Vector2(0, -121), Vector2(0, 0)]
 }
 tracks/1/type = "method"
 tracks/1/imported = false
@@ -173,6 +176,70 @@ _data = {
 &"close_map": SubResource("Animation_c7dyn"),
 &"open_map": SubResource("Animation_6yxbg")
 }
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m7o5q"]
+atlas = ExtResource("15_raj2e")
+region = Rect2(0, 0, 200, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_66hhv"]
+atlas = ExtResource("15_raj2e")
+region = Rect2(200, 0, 200, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vg6jq"]
+atlas = ExtResource("15_raj2e")
+region = Rect2(400, 0, 200, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbigj"]
+atlas = ExtResource("15_raj2e")
+region = Rect2(600, 0, 200, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nfkfq"]
+atlas = ExtResource("15_raj2e")
+region = Rect2(0, 150, 200, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42es5"]
+atlas = ExtResource("15_raj2e")
+region = Rect2(200, 150, 200, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t11aa"]
+atlas = ExtResource("15_raj2e")
+region = Rect2(400, 150, 200, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgd10"]
+atlas = ExtResource("15_raj2e")
+region = Rect2(600, 150, 200, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kgj6e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m7o5q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_66hhv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vg6jq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbigj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nfkfq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42es5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t11aa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgd10")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
 
 [sub_resource type="Animation" id="Animation_o6dmv"]
 length = 0.001
@@ -523,7 +590,7 @@ grow_vertical = 0
 texture = ExtResource("11_xdh4e")
 stretch_mode = 2
 
-[node name="Map" type="Control" parent="Ship" node_paths=PackedStringArray("_label_galaxy_name", "_anim_player", "_button_open", "_button_close", "_tabs_manager", "_galaxies_display_parent", "_button_next_galaxy", "_button_prev_galaxy", "_button_select")]
+[node name="Map_SuperComputer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_galaxy_name", "_anim_player", "_button_open", "_button_close", "_tabs_manager", "_super_computer_sprite", "_galaxies_display_parent", "_button_next_galaxy", "_button_prev_galaxy", "_button_select")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -536,53 +603,80 @@ _anim_player = NodePath("AnimationPlayer")
 _button_open = NodePath("Screen/open")
 _button_close = NodePath("Screen/close")
 _tabs_manager = NodePath("Screen/TabsManager")
+_super_computer_sprite = NodePath("Screen/Computer")
 _galaxies_display_parent = NodePath("Screen/TabsManager/Galaxies/CenterContainer")
 _button_next_galaxy = NodePath("Screen/TabsManager/Galaxies/Next")
 _button_prev_galaxy = NodePath("Screen/TabsManager/Galaxies/Prev")
 _button_select = NodePath("Screen/TabsManager/Galaxies/select")
 _resource_galaxies = Array[ExtResource("12_4fc0e")]([ExtResource("13_21ko3"), ExtResource("14_iwo8l"), ExtResource("15_j7211")])
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map_SuperComputer"]
 libraries = {
 &"": SubResource("AnimationLibrary_1fput")
 }
 
-[node name="Screen" type="ColorRect" parent="Ship/Map"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -72.5
-offset_top = -206.0
-offset_right = 72.5
-offset_bottom = -86.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.254902, 0.152941, 0.321569, 1)
-
-[node name="TabsManager" type="Control" parent="Ship/Map/Screen" node_paths=PackedStringArray("_tab_buttons_parent")]
+[node name="Screen" type="ColorRect" parent="Ship/Map_SuperComputer"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Computer" type="AnimatedSprite2D" parent="Ship/Map_SuperComputer/Screen"]
+position = Vector2(128, 75)
+sprite_frames = SubResource("SpriteFrames_kgj6e")
+frame = 7
+frame_progress = 1.0
+
+[node name="LeftArrowButton" parent="Ship/Map_SuperComputer/Screen/Computer" instance=ExtResource("16_m7o5q")]
+offset_left = -79.0
+offset_top = -44.0
+offset_right = -68.0
+offset_bottom = -26.0
+can_panic = false
+
+[node name="RightArrowButton2" parent="Ship/Map_SuperComputer/Screen/Computer" instance=ExtResource("16_m7o5q")]
+offset_left = 79.0
+offset_top = -44.0
+offset_right = 90.0
+offset_bottom = -26.0
+scale = Vector2(-1, 1)
+can_panic = false
+
+[node name="SelectButton" parent="Ship/Map_SuperComputer/Screen/Computer" instance=ExtResource("17_66hhv")]
+offset_left = 68.0
+offset_top = -5.0
+offset_right = 79.0
+offset_bottom = 34.0
+can_panic = false
+
+[node name="TabsManager" type="Control" parent="Ship/Map_SuperComputer/Screen" node_paths=PackedStringArray("_tab_buttons_parent")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("18_n1xy8")
 _tab_buttons_parent = NodePath("TabsButtons")
 metadata/_custom_type_script = "uid://bl762utf7vufx"
 
-[node name="TabsButtons" type="HBoxContainer" parent="Ship/Map/Screen/TabsManager"]
+[node name="TabsButtons" type="HBoxContainer" parent="Ship/Map_SuperComputer/Screen/TabsManager"]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_right = 43.0
-offset_bottom = 12.0
+offset_left = 68.0
+offset_top = -67.0
+offset_right = 111.0
+offset_bottom = -55.0
 grow_vertical = 0
+mouse_filter = 2
 
-[node name="gax_button" type="Button" parent="Ship/Map/Screen/TabsManager/TabsButtons" node_paths=PackedStringArray("tab")]
+[node name="gax_button" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/TabsButtons" node_paths=PackedStringArray("tab")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -591,7 +685,7 @@ text = "(o)"
 script = ExtResource("20_3yxmn")
 tab = NodePath("../../Galaxies")
 
-[node name="sect_button" type="Button" parent="Ship/Map/Screen/TabsManager/TabsButtons" node_paths=PackedStringArray("tab")]
+[node name="sect_button" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/TabsButtons" node_paths=PackedStringArray("tab")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -600,7 +694,7 @@ text = "<o>"
 script = ExtResource("20_3yxmn")
 tab = NodePath("../../Sectors")
 
-[node name="star_button" type="Button" parent="Ship/Map/Screen/TabsManager/TabsButtons" node_paths=PackedStringArray("tab")]
+[node name="star_button" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/TabsButtons" node_paths=PackedStringArray("tab")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -609,16 +703,24 @@ text = "+"
 script = ExtResource("20_3yxmn")
 tab = NodePath("../../Star")
 
-[node name="Galaxies" type="Control" parent="Ship/Map/Screen/TabsManager"]
+[node name="Galaxies" type="Control" parent="Ship/Map_SuperComputer/Screen/TabsManager"]
 visible = false
+custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -71.0
+offset_right = 63.0
+offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
-[node name="Label" type="Label" parent="Ship/Map/Screen/TabsManager/Galaxies"]
+[node name="Label" type="Label" parent="Ship/Map_SuperComputer/Screen/TabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -628,7 +730,7 @@ theme = ExtResource("12_c7dyn")
 text = "Galaxy A "
 horizontal_alignment = 1
 
-[node name="Next" type="Button" parent="Ship/Map/Screen/TabsManager/Galaxies"]
+[node name="Next" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
@@ -643,7 +745,7 @@ grow_vertical = 2
 theme = ExtResource("12_c7dyn")
 text = ">"
 
-[node name="Prev" type="Button" parent="Ship/Map/Screen/TabsManager/Galaxies"]
+[node name="Prev" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -655,7 +757,7 @@ grow_vertical = 2
 theme = ExtResource("12_c7dyn")
 text = "<"
 
-[node name="select" type="Button" parent="Ship/Map/Screen/TabsManager/Galaxies"]
+[node name="select" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -671,7 +773,7 @@ grow_vertical = 0
 theme = ExtResource("12_c7dyn")
 text = "select"
 
-[node name="CenterContainer" type="CenterContainer" parent="Ship/Map/Screen/TabsManager/Galaxies"]
+[node name="CenterContainer" type="CenterContainer" parent="Ship/Map_SuperComputer/Screen/TabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -680,12 +782,19 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Sectors" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_button_tab_star", "_map_star")]
+[node name="Sectors" type="Control" parent="Ship/Map_SuperComputer/Screen/TabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_button_tab_star", "_map_star")]
 visible = false
+custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -63.0
+offset_top = -71.0
+offset_right = 63.0
+offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -700,45 +809,29 @@ _anim_player = NodePath("SectorsAnimator")
 _button_tab_star = NodePath("../TabsButtons/star_button")
 _map_star = NodePath("../Star")
 
-[node name="SectorsAnimator" type="AnimationPlayer" parent="Ship/Map/Screen/TabsManager/Sectors"]
+[node name="SectorsAnimator" type="AnimationPlayer" parent="Ship/Map_SuperComputer/Screen/TabsManager/Sectors"]
 libraries = {
 &"": SubResource("AnimationLibrary_o6dmv")
 }
 
-[node name="ColorRect" type="ColorRect" parent="Ship/Map/Screen/TabsManager/Sectors"]
-custom_minimum_size = Vector2(136, 101)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -67.5
-offset_top = -50.0
-offset_right = 68.5
-offset_bottom = 51.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.176471, 0.0862745, 0.172549, 1)
-
-[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Screen/TabsManager/Sectors"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map_SuperComputer/Screen/TabsManager/Sectors"]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(0.385, 0.385)
 
-[node name="ViewSwitch" type="CheckButton" parent="Ship/Map/Screen/TabsManager/Sectors/HBoxContainer"]
+[node name="ViewSwitch" type="CheckButton" parent="Ship/Map_SuperComputer/Screen/TabsManager/Sectors/HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 
-[node name="Flash Label" type="Label" parent="Ship/Map/Screen/TabsManager/Sectors/HBoxContainer"]
+[node name="Flash Label" type="Label" parent="Ship/Map_SuperComputer/Screen/TabsManager/Sectors/HBoxContainer"]
 visible = false
 layout_mode = 2
 size_flags_vertical = 0
 text = "#"
 
-[node name="SectorsContainer" type="GridContainer" parent="Ship/Map/Screen/TabsManager/Sectors"]
+[node name="SectorsContainer" type="GridContainer" parent="Ship/Map_SuperComputer/Screen/TabsManager/Sectors"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -755,26 +848,26 @@ theme_override_constants/h_separation = 1
 theme_override_constants/v_separation = 1
 columns = 5
 
-[node name="TextureRect" type="TextureRect" parent="Ship/Map/Screen/TabsManager/Sectors/SectorsContainer"]
+[node name="TextureRect" type="TextureRect" parent="Ship/Map_SuperComputer/Screen/TabsManager/Sectors/SectorsContainer"]
 layout_mode = 2
 texture = ExtResource("24_o6dmv")
 stretch_mode = 2
 
-[node name="TextureRect2" type="TextureRect" parent="Ship/Map/Screen/TabsManager/Sectors/SectorsContainer"]
+[node name="TextureRect2" type="TextureRect" parent="Ship/Map_SuperComputer/Screen/TabsManager/Sectors/SectorsContainer"]
 layout_mode = 2
 texture = ExtResource("24_o6dmv")
 stretch_mode = 2
 
-[node name="Sector" parent="Ship/Map/Screen/TabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
+[node name="Sector" parent="Ship/Map_SuperComputer/Screen/TabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
 
-[node name="StarIndicator" parent="Ship/Map/Screen/TabsManager/Sectors/SectorsContainer/Sector" instance=ExtResource("23_o6dmv")]
+[node name="StarIndicator" parent="Ship/Map_SuperComputer/Screen/TabsManager/Sectors/SectorsContainer/Sector" instance=ExtResource("23_o6dmv")]
 layout_mode = 1
 
-[node name="Sector2" parent="Ship/Map/Screen/TabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
+[node name="Sector2" parent="Ship/Map_SuperComputer/Screen/TabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
 
-[node name="Star" type="Control" parent="Ship/Map/Screen/TabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_button_select", "lumin_meter")]
+[node name="Star" type="Control" parent="Ship/Map_SuperComputer/Screen/TabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_button_select", "lumin_meter")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -785,38 +878,38 @@ mouse_filter = 2
 script = ExtResource("25_wk3pi")
 _anim_player = NodePath("AnimationPlayer")
 _texture_rect = NodePath("Texture/StarTexture")
-_label_name = NodePath("Name")
+_label_name = NodePath("Texture/Name")
 _label_info = NodePath("Texture/STAR")
 _button_select = NodePath("Select")
 lumin_meter = NodePath("../../../../LuminIndicator")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map/Screen/TabsManager/Star"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star"]
 libraries = {
 &"MapStar": SubResource("AnimationLibrary_i3naf")
 }
 
-[node name="Texture" type="Control" parent="Ship/Map/Screen/TabsManager/Star"]
-custom_minimum_size = Vector2(84, 100)
+[node name="Texture" type="Control" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star"]
+custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 8.0
-offset_top = -50.0
-offset_right = 92.0
-offset_bottom = 50.0
+offset_left = 65.0
+offset_top = -71.0
+offset_right = 191.0
+offset_bottom = 24.0
 grow_vertical = 2
 
-[node name="ColorRect" type="ColorRect" parent="Ship/Map/Screen/TabsManager/Star/Texture"]
+[node name="ColorRect" type="ColorRect" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star/Texture"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.176471, 0.0862745, 0.172549, 1)
+color = Color(0.176471, 0.0862745, 0.172549, 0)
 
-[node name="StarTexture" type="TextureRect" parent="Ship/Map/Screen/TabsManager/Star/Texture"]
+[node name="StarTexture" type="TextureRect" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star/Texture"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -826,7 +919,7 @@ grow_horizontal = 2
 grow_vertical = 2
 stretch_mode = 3
 
-[node name="STAR" type="Label" parent="Ship/Map/Screen/TabsManager/Star/Texture"]
+[node name="STAR" type="Label" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star/Texture"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -844,21 +937,17 @@ text = "STAR"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Name" type="Label" parent="Ship/Map/Screen/TabsManager/Star"]
+[node name="Name" type="Label" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star/Texture"]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 9.0
-offset_top = -50.0
-offset_right = 92.0
-offset_bottom = -34.0
-grow_vertical = 2
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 13.0
+grow_horizontal = 2
 theme = ExtResource("12_c7dyn")
 text = "###"
 horizontal_alignment = 1
 
-[node name="DEPRECATED" type="VBoxContainer" parent="Ship/Map/Screen/TabsManager/Star"]
+[node name="DEPRECATED" type="VBoxContainer" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star"]
 visible = false
 layout_mode = 1
 anchors_preset = 6
@@ -873,75 +962,63 @@ offset_bottom = 22.0
 grow_horizontal = 0
 grow_vertical = 2
 
-[node name="Lumin" type="Button" parent="Ship/Map/Screen/TabsManager/Star/DEPRECATED"]
+[node name="Lumin" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star/DEPRECATED"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
 text = "LUMIN"
 
-[node name="Signal" type="Button" parent="Ship/Map/Screen/TabsManager/Star/DEPRECATED"]
+[node name="Signal" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star/DEPRECATED"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
 text = "SIGNAL"
 
-[node name="Time" type="Button" parent="Ship/Map/Screen/TabsManager/Star/DEPRECATED"]
+[node name="Time" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star/DEPRECATED"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
 text = "TIME"
 
-[node name="Select" type="Button" parent="Ship/Map/Screen/TabsManager/Star"]
+[node name="Select" type="Button" parent="Ship/Map_SuperComputer/Screen/TabsManager/Star"]
 layout_mode = 2
 offset_left = 98.0
 offset_top = 96.15
 offset_right = 138.0
 offset_bottom = 108.15
 theme = ExtResource("12_c7dyn")
-text = "SELECT"
+text = "DEPRECATED"
 
-[node name="Label" type="Label" parent="Ship/Map/Screen/TabsManager/Star"]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -52.0
-offset_top = -47.0
-offset_right = 1.0
-offset_bottom = -24.0
-grow_horizontal = 0
-grow_vertical = 2
-theme = ExtResource("12_c7dyn")
-text = "FUNCS"
-horizontal_alignment = 1
-
-[node name="close" type="Button" parent="Ship/Map/Screen"]
+[node name="close" type="Button" parent="Ship/Map_SuperComputer/Screen"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -7.5
-offset_right = 0.5
-offset_bottom = 12.0
+offset_left = -51.0
+offset_top = -69.0
+offset_right = -43.0
+offset_bottom = -57.0
 grow_horizontal = 0
 grow_vertical = 0
 theme = ExtResource("12_c7dyn")
 text = "x"
 
-[node name="open" type="Button" parent="Ship/Map/Screen"]
+[node name="open" type="Button" parent="Ship/Map_SuperComputer/Screen"]
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -8.0
+offset_left = 111.0
+offset_top = -70.0
+offset_right = 111.0
+offset_bottom = -62.0
 grow_horizontal = 2
 grow_vertical = 0
+scale = Vector2(0.360524, 2.34584)
 theme = ExtResource("12_c7dyn")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_1fput")
 
-[node name="Properties_DEPRECATED" type="Control" parent="Ship/Map"]
+[node name="Properties_DEPRECATED" type="Control" parent="Ship/Map_SuperComputer"]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -951,7 +1028,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Luminosity" type="ColorRect" parent="Ship/Map/Properties_DEPRECATED"]
+[node name="Luminosity" type="ColorRect" parent="Ship/Map_SuperComputer/Properties_DEPRECATED"]
 custom_minimum_size = Vector2(28, 12)
 layout_mode = 1
 anchors_preset = 6
@@ -959,14 +1036,14 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -28.0
 offset_top = -21.0
+offset_right = 28.0
 offset_bottom = -9.0
 grow_horizontal = 0
 grow_vertical = 2
 color = Color(0.254902, 0.152941, 0.321569, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Properties_DEPRECATED/Luminosity"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map_SuperComputer/Properties_DEPRECATED/Luminosity"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -977,17 +1054,17 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
 
-[node name="Lumin" type="Label" parent="Ship/Map/Properties_DEPRECATED/Luminosity/HBoxContainer"]
+[node name="Lumin" type="Label" parent="Ship/Map_SuperComputer/Properties_DEPRECATED/Luminosity/HBoxContainer"]
 layout_mode = 2
 text = "-"
 label_settings = ExtResource("17_iwo8l")
 
-[node name="right" type="Label" parent="Ship/Map/Properties_DEPRECATED/Luminosity/HBoxContainer"]
+[node name="right" type="Label" parent="Ship/Map_SuperComputer/Properties_DEPRECATED/Luminosity/HBoxContainer"]
 layout_mode = 2
 text = ":L"
 label_settings = ExtResource("17_iwo8l")
 
-[node name="SignalEcho" type="ColorRect" parent="Ship/Map/Properties_DEPRECATED"]
+[node name="SignalEcho" type="ColorRect" parent="Ship/Map_SuperComputer/Properties_DEPRECATED"]
 custom_minimum_size = Vector2(28, 12)
 layout_mode = 1
 anchors_preset = 6
@@ -995,14 +1072,14 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -28.0
 offset_top = -6.0
+offset_right = 28.0
 offset_bottom = 6.0
 grow_horizontal = 0
 grow_vertical = 2
 color = Color(0.254902, 0.152941, 0.321569, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Properties_DEPRECATED/SignalEcho"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map_SuperComputer/Properties_DEPRECATED/SignalEcho"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1013,17 +1090,17 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
 
-[node name="Signal" type="Label" parent="Ship/Map/Properties_DEPRECATED/SignalEcho/HBoxContainer"]
+[node name="Signal" type="Label" parent="Ship/Map_SuperComputer/Properties_DEPRECATED/SignalEcho/HBoxContainer"]
 layout_mode = 2
 text = "-"
 label_settings = ExtResource("17_iwo8l")
 
-[node name="right" type="Label" parent="Ship/Map/Properties_DEPRECATED/SignalEcho/HBoxContainer"]
+[node name="right" type="Label" parent="Ship/Map_SuperComputer/Properties_DEPRECATED/SignalEcho/HBoxContainer"]
 layout_mode = 2
 text = ":SE"
 label_settings = ExtResource("17_iwo8l")
 
-[node name="TimeDialation" type="ColorRect" parent="Ship/Map/Properties_DEPRECATED"]
+[node name="TimeDialation" type="ColorRect" parent="Ship/Map_SuperComputer/Properties_DEPRECATED"]
 custom_minimum_size = Vector2(28, 12)
 layout_mode = 1
 anchors_preset = 6
@@ -1031,14 +1108,14 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -28.0
 offset_top = 9.0
+offset_right = 28.0
 offset_bottom = 21.0
 grow_horizontal = 0
 grow_vertical = 2
 color = Color(0.254902, 0.152941, 0.321569, 1)
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map/Properties_DEPRECATED/TimeDialation"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Ship/Map_SuperComputer/Properties_DEPRECATED/TimeDialation"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1049,12 +1126,12 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
 
-[node name="Time" type="Label" parent="Ship/Map/Properties_DEPRECATED/TimeDialation/HBoxContainer"]
+[node name="Time" type="Label" parent="Ship/Map_SuperComputer/Properties_DEPRECATED/TimeDialation/HBoxContainer"]
 layout_mode = 2
 text = "-"
 label_settings = ExtResource("17_iwo8l")
 
-[node name="right" type="Label" parent="Ship/Map/Properties_DEPRECATED/TimeDialation/HBoxContainer"]
+[node name="right" type="Label" parent="Ship/Map_SuperComputer/Properties_DEPRECATED/TimeDialation/HBoxContainer"]
 layout_mode = 2
 text = ":TM"
 label_settings = ExtResource("17_iwo8l")
@@ -1208,12 +1285,14 @@ stretch_mode = 3
 position = Vector2(23.5, 21.5)
 scale = Vector2(23, 23)
 scale_range = Vector2(0, 23)
+is_blink_on_ready = true
 
 [node name="SmolLight" parent="Ship/LuminIndicator" instance=ExtResource("34_y60h0")]
 position = Vector2(8, 9)
 scale = Vector2(4, 4)
 scale_range = Vector2(0, 4)
 border_radius = 0.5
+is_blink_on_ready = true
 
 [node name="Back" type="TextureRect" parent="Ship/LuminIndicator"]
 layout_mode = 1
@@ -1331,6 +1410,7 @@ position = Vector2(31, 5)
 scale = Vector2(4, 4)
 scale_range = Vector2(0, 4)
 border_radius = 0.5
+is_blink_on_ready = true
 
 [node name="DockingHitBox" type="Control" parent="Ship/FoneDock"]
 anchors_preset = 0
