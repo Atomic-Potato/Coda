@@ -38,7 +38,6 @@ color = Color(0.176471, 0.0862745, 0.172549, 1)
 position = Vector2(5, 4)
 scale = Vector2(5.325, 5.325)
 scale_range = Vector2(0, 5.325)
-is_blink_on_ready = true
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 1

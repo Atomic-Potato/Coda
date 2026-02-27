@@ -11,7 +11,7 @@ var _random_stars_lumin_range: int = 1
 @export var _random_star: Star
 @export var _check_view_switcher: CheckButton
 @export var _anim_player: AnimationPlayer
-@export var _button_tab_star: TabButton
+@export var _button_tab_star: TabCable
 @export var _map_star: MapStar
 
 

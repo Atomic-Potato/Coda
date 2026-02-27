@@ -1,19 +1,20 @@
 class_name TabsManager extends Control
 
-## Creates an array from the TabButton children. The first button is the default tab.
-@export var _tab_buttons_parent: Control
+## Creates an array from the TabButton children. The first cable is the default tab.
+@export var _tab_cables_parent: Control
+@export var _cable_input_hitbox: Control
 var current_active_tab: Control
-var _tab_buttons: Array[TabButton]
+var _tab_cables: Array[TabCable]
 
 func _ready():
-	if not _tab_buttons_parent:
+	if not _tab_cables_parent:
 		print('TODO: Fix tabs manager')
 		return
-	for tab_button: TabButton in _tab_buttons_parent.get_children():
-		tab_button.tab.hide()
-		tab_button.tabs_manager = self
-		_tab_buttons.append(tab_button)
-	if not _tab_buttons.is_empty(): switch_to_tab(_tab_buttons[0].tab)
+	for tab_cable: TabCable in _tab_cables_parent.get_children():
+		tab_cable.tab.hide()
+		tab_cable.tabs_manager = self
+		_tab_cables.append(tab_cable)
+	if not _tab_cables.is_empty(): switch_to_tab(_tab_cables[0].tab)
 
 func switch_to_tab(tab: Control)-> void:
 	if tab == current_active_tab: return
@@ -22,9 +23,9 @@ func switch_to_tab(tab: Control)-> void:
 	tab.show()
 
 func toggle_buttons_activity(toggle_on: bool)-> void:
-	for button: TabButton in _tab_buttons:
-		button.disabled = not toggle_on
+	for cable: TabCable in _tab_cables:
+		cable.disabled = not toggle_on
 
 func toggle_tabs_visibility(visible_on: bool)-> void:
-	for button: TabButton in _tab_buttons:
-		button.tab.visible = visible_on
+	for cable: TabCable in _tab_cables:
+		cable.tab.visible = visible_on

@@ -16,6 +16,10 @@ class VerletNode:
 @export var start_point: Control
 @export var has_endpoint: bool = true
 @export var end_point: Control
+@export_category('Endpoint Texture')
+@export var _end_point_texture_rotator_parent: Control # gosh wtf is this name
+@export var _end_point_texture_rotator: Control
+@export var _end_point_texture: TextureRect
 
 var _nodes: Array[VerletNode]
 
@@ -33,6 +37,8 @@ func _ready():
 		node.pos_prev = postion
 		_nodes.append(node)
 
+func _process(_delta):
+	_update_end_point_texture()
 
 func _physics_process(delta: float):
 	_update_nodes_positions(delta)
@@ -83,3 +89,11 @@ func get_end_point_direction()-> Vector2:
 		push_warning('Rope too small')
 		return Vector2.ZERO
 	return (_nodes[_nodes.size() - 1].pos - _nodes[_nodes.size() - 2].pos).normalized()
+
+func _update_end_point_texture()-> void:
+	if not _end_point_texture: return
+	var end_position: Vector2 = get_end_point_position() \
+		+ get_end_point_direction() * (_end_point_texture.size.y - 1)
+	if end_position.distance_squared_to(_end_point_texture_rotator.global_position) > 2:
+		_end_point_texture_rotator_parent.global_position = end_position
+	_end_point_texture_rotator.rotation = get_end_point_direction().angle() + deg_to_rad(90)

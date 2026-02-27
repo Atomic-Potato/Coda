@@ -1,4 +1,4 @@
-[gd_scene load_steps=79 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=80 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -31,6 +31,7 @@
 [ext_resource type="Texture2D" uid="uid://b07w8cxpglra3" path="res://graphics/destinations/sector_stars/small_star_regular.png" id="24_o6dmv"]
 [ext_resource type="Script" uid="uid://h51jjlvgllxi" path="res://scripts/systems/map_star.gd" id="25_wk3pi"]
 [ext_resource type="Animation" uid="uid://b2yoo5eaamgni" path="res://graphics/animations/open_properties.anim" id="26_vpyym"]
+[ext_resource type="Texture2D" uid="uid://dyymfuri7rgbv" path="res://graphics/ship/super_computer/cable_endpoint.png" id="29_66hhv"]
 [ext_resource type="Texture2D" uid="uid://o7b2y13eop3i" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_back.png" id="31_8a5tp"]
 [ext_resource type="Texture2D" uid="uid://3lweqh06h6m6" path="res://graphics/ship/orbit_display/orbit_display.png" id="31_f1mgo"]
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="32_duofn"]
@@ -551,7 +552,7 @@ grow_vertical = 0
 texture = ExtResource("11_xdh4e")
 stretch_mode = 2
 
-[node name="Map_SuperComputer" type="Control" parent="Ship" node_paths=PackedStringArray("_drag_hitbox", "_label_galaxy_name", "_anim_player", "_button_open", "_button_close", "_tabs_manager", "_super_computer_parent", "_super_computer_sprite", "_galaxies_display_parent", "_button_next_galaxy", "_button_prev_galaxy", "_button_select")]
+[node name="Map_SuperComputer" type="Control" parent="Ship" node_paths=PackedStringArray("_drag_hitbox", "_label_galaxy_name", "_anim_player", "_tabs_manager", "_super_computer_parent", "_super_computer_sprite", "_galaxies_display_parent", "_button_next_galaxy", "_button_prev_galaxy", "_button_select")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -563,8 +564,6 @@ _dragging_range = Vector2(-121, 0)
 _drag_hitbox = NodePath("AnimParent/grab_hitbox")
 _label_galaxy_name = NodePath("AnimParent/TabsManager/Galaxies/Label")
 _anim_player = NodePath("AnimationPlayer")
-_button_open = NodePath("")
-_button_close = NodePath("")
 _tabs_manager = NodePath("AnimParent/TabsManager")
 _super_computer_parent = NodePath("AnimParent")
 _super_computer_sprite = NodePath("AnimParent/Computer")
@@ -615,7 +614,7 @@ offset_bottom = 131.0
 [node name="Computer" type="AnimatedSprite2D" parent="Ship/Map_SuperComputer/AnimParent"]
 position = Vector2(128, 75)
 sprite_frames = SubResource("SpriteFrames_kgj6e")
-frame_progress = 0.186224
+frame_progress = 0.432987
 
 [node name="LeftArrowButton" parent="Ship/Map_SuperComputer/AnimParent/Computer" instance=ExtResource("16_m7o5q")]
 offset_left = -79.0
@@ -646,7 +645,7 @@ offset_top = 121.0
 offset_right = 205.0
 offset_bottom = 143.0
 
-[node name="TabsManager" type="Control" parent="Ship/Map_SuperComputer/AnimParent" node_paths=PackedStringArray("_tab_buttons_parent")]
+[node name="TabsManager" type="Control" parent="Ship/Map_SuperComputer/AnimParent"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -655,7 +654,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("18_n1xy8")
-_tab_buttons_parent = NodePath("")
 metadata/_custom_type_script = "uid://bl762utf7vufx"
 
 [node name="Galaxies" type="Control" parent="Ship/Map_SuperComputer/AnimParent/TabsManager"]
@@ -694,7 +692,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Sectors" type="Control" parent="Ship/Map_SuperComputer/AnimParent/TabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_button_tab_star", "_map_star")]
+[node name="Sectors" type="Control" parent="Ship/Map_SuperComputer/AnimParent/TabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_map_star")]
 visible = false
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
@@ -718,7 +716,6 @@ _star_indicator_scene = ExtResource("23_o6dmv")
 _random_star = ExtResource("24_i3naf")
 _check_view_switcher = NodePath("HBoxContainer/ViewSwitch")
 _anim_player = NodePath("SectorsAnimator")
-_button_tab_star = NodePath("")
 _map_star = NodePath("../Star")
 
 [node name="SectorsAnimator" type="AnimationPlayer" parent="Ship/Map_SuperComputer/AnimParent/TabsManager/Sectors"]
@@ -903,16 +900,19 @@ layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="RopeRenderer" type="Node" parent="Ship/Map_SuperComputer/GalaxyOutput" node_paths=PackedStringArray("_line_renderer", "start_point", "end_point")]
+[node name="RopeRenderer" type="Node" parent="Ship/Map_SuperComputer/GalaxyOutput" node_paths=PackedStringArray("_line_renderer", "start_point", "end_point", "_end_point_texture_rotator_parent", "_end_point_texture_rotator", "_end_point_texture")]
 script = ExtResource("1_xlu2f")
 _nodes_count = 8
 _distance_between_nodes = 2
-_gravit_scale = 1000.0
+_gravit_scale = 800.0
 _rope_stiffness = 5
 _line_renderer = NodePath("../Rope")
 start_point = NodePath("../../AnimParent/GalaxyOutputStart")
 has_endpoint = false
 end_point = NodePath("../..")
+_end_point_texture_rotator_parent = NodePath("../CableEndpoint")
+_end_point_texture_rotator = NodePath("../CableEndpoint/Rotator")
+_end_point_texture = NodePath("../CableEndpoint/Rotator/TextureRect")
 metadata/_custom_type_script = "uid://bsgrl2ktmrtro"
 
 [node name="Rope" type="Line2D" parent="Ship/Map_SuperComputer/GalaxyOutput"]
@@ -920,12 +920,58 @@ width = 1.0
 texture = ExtResource("54_g5y6o")
 texture_mode = 2
 
+[node name="CableEndpoint" type="Control" parent="Ship/Map_SuperComputer/GalaxyOutput"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 83.5
+offset_top = 138.0
+offset_right = 83.5
+offset_bottom = 138.0
+mouse_filter = 2
+
+[node name="Rotator" type="Control" parent="Ship/Map_SuperComputer/GalaxyOutput/CableEndpoint"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HitBox" type="Control" parent="Ship/Map_SuperComputer/GalaxyOutput/CableEndpoint/Rotator"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -2.5
+offset_top = -1.0
+offset_right = 4.5
+offset_bottom = 8.0
+grow_horizontal = 2
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="Ship/Map_SuperComputer/GalaxyOutput/CableEndpoint/Rotator"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1.5
+offset_right = 1.5
+offset_bottom = 5.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("29_66hhv")
+stretch_mode = 2
+flip_v = true
+
 [node name="SectorsOutput" type="Control" parent="Ship/Map_SuperComputer"]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="RopeRenderer" type="Node" parent="Ship/Map_SuperComputer/SectorsOutput" node_paths=PackedStringArray("_line_renderer", "start_point", "end_point")]
+[node name="RopeRenderer" type="Node" parent="Ship/Map_SuperComputer/SectorsOutput" node_paths=PackedStringArray("_line_renderer", "start_point", "end_point", "_end_point_texture_rotator_parent", "_end_point_texture_rotator", "_end_point_texture")]
 script = ExtResource("1_xlu2f")
 _nodes_count = 9
 _distance_between_nodes = 2
@@ -935,6 +981,9 @@ _line_renderer = NodePath("../Rope")
 start_point = NodePath("../../AnimParent/SectorOutputStart")
 has_endpoint = false
 end_point = NodePath("../..")
+_end_point_texture_rotator_parent = NodePath("../CableEndpoint")
+_end_point_texture_rotator = NodePath("../CableEndpoint/Rotator")
+_end_point_texture = NodePath("../CableEndpoint/Rotator/TextureRect")
 metadata/_custom_type_script = "uid://bsgrl2ktmrtro"
 
 [node name="Rope" type="Line2D" parent="Ship/Map_SuperComputer/SectorsOutput"]
@@ -942,12 +991,58 @@ width = 1.0
 texture = ExtResource("54_g5y6o")
 texture_mode = 2
 
+[node name="CableEndpoint" type="Control" parent="Ship/Map_SuperComputer/SectorsOutput"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 93.0
+offset_top = 138.0
+offset_right = 93.0
+offset_bottom = 138.0
+mouse_filter = 2
+
+[node name="Rotator" type="Control" parent="Ship/Map_SuperComputer/SectorsOutput/CableEndpoint"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HitBox" type="Control" parent="Ship/Map_SuperComputer/SectorsOutput/CableEndpoint/Rotator"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -2.5
+offset_top = -1.0
+offset_right = 4.5
+offset_bottom = 8.0
+grow_horizontal = 2
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="Ship/Map_SuperComputer/SectorsOutput/CableEndpoint/Rotator"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1.5
+offset_right = 1.5
+offset_bottom = 5.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("29_66hhv")
+stretch_mode = 2
+flip_v = true
+
 [node name="StarOutput" type="Control" parent="Ship/Map_SuperComputer"]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 
-[node name="RopeRenderer" type="Node" parent="Ship/Map_SuperComputer/StarOutput" node_paths=PackedStringArray("_line_renderer", "start_point", "end_point")]
+[node name="RopeRenderer" type="Node" parent="Ship/Map_SuperComputer/StarOutput" node_paths=PackedStringArray("_line_renderer", "start_point", "end_point", "_end_point_texture_rotator_parent", "_end_point_texture_rotator", "_end_point_texture")]
 script = ExtResource("1_xlu2f")
 _nodes_count = 10
 _distance_between_nodes = 2
@@ -957,12 +1052,61 @@ _line_renderer = NodePath("../Rope")
 start_point = NodePath("../../AnimParent/StarOutputStart")
 has_endpoint = false
 end_point = NodePath("../..")
+_end_point_texture_rotator_parent = NodePath("../CableEndpoint")
+_end_point_texture_rotator = NodePath("../CableEndpoint/Rotator")
+_end_point_texture = NodePath("../CableEndpoint/Rotator/TextureRect")
 metadata/_custom_type_script = "uid://bsgrl2ktmrtro"
 
 [node name="Rope" type="Line2D" parent="Ship/Map_SuperComputer/StarOutput"]
 width = 1.0
 texture = ExtResource("54_g5y6o")
 texture_mode = 2
+
+[node name="CableEndpoint" type="Control" parent="Ship/Map_SuperComputer/StarOutput"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 103.0
+offset_top = 138.0
+offset_right = 103.0
+offset_bottom = 138.0
+mouse_filter = 2
+
+[node name="Rotator" type="Control" parent="Ship/Map_SuperComputer/StarOutput/CableEndpoint"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HitBox" type="Control" parent="Ship/Map_SuperComputer/StarOutput/CableEndpoint/Rotator"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -2.5
+offset_top = -1.0
+offset_right = 4.5
+offset_bottom = 8.0
+grow_horizontal = 2
+mouse_filter = 1
+
+[node name="TextureRect" type="TextureRect" parent="Ship/Map_SuperComputer/StarOutput/CableEndpoint/Rotator"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -1.5
+offset_right = 1.5
+offset_bottom = 5.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("29_66hhv")
+stretch_mode = 2
+flip_v = true
 
 [node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary")]
 layout_mode = 1
@@ -1113,14 +1257,12 @@ stretch_mode = 3
 position = Vector2(23.5, 21.5)
 scale = Vector2(23, 23)
 scale_range = Vector2(0, 23)
-is_blink_on_ready = true
 
 [node name="SmolLight" parent="Ship/LuminIndicator" instance=ExtResource("34_y60h0")]
 position = Vector2(8, 9)
 scale = Vector2(4, 4)
 scale_range = Vector2(0, 4)
 border_radius = 0.5
-is_blink_on_ready = true
 
 [node name="Back" type="TextureRect" parent="Ship/LuminIndicator"]
 layout_mode = 1
@@ -1238,7 +1380,6 @@ position = Vector2(31, 5)
 scale = Vector2(4, 4)
 scale_range = Vector2(0, 4)
 border_radius = 0.5
-is_blink_on_ready = true
 
 [node name="DockingHitBox" type="Control" parent="Ship/FoneDock"]
 anchors_preset = 0
@@ -1336,25 +1477,6 @@ end_point = NodePath("../../FoneDown/Fone/Rotator/LineMarker")
 metadata/_custom_type_script = "uid://bsgrl2ktmrtro"
 
 [node name="Rope" type="Line2D" parent="Ship/FoneDock/PhoneLine"]
-width = 1.0
-texture = ExtResource("54_g5y6o")
-texture_mode = 2
-
-[node name="PhoneLine2" type="Control" parent="Ship/FoneDock"]
-layout_mode = 3
-anchors_preset = 0
-mouse_filter = 2
-
-[node name="RopeRenderer" type="Node" parent="Ship/FoneDock/PhoneLine2" node_paths=PackedStringArray("_line_renderer", "start_point")]
-script = ExtResource("1_xlu2f")
-_gravit_scale = 200.0
-_rope_stiffness = 5
-_line_renderer = NodePath("../Rope")
-start_point = NodePath("../../LineStart")
-has_endpoint = false
-metadata/_custom_type_script = "uid://bsgrl2ktmrtro"
-
-[node name="Rope" type="Line2D" parent="Ship/FoneDock/PhoneLine2"]
 width = 1.0
 texture = ExtResource("54_g5y6o")
 texture_mode = 2
