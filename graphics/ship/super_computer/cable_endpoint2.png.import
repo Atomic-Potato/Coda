@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyymfuri7rgbv"
-path="res://.godot/imported/cable_endpoint.png-ca0520437d34112d24212928817e8199.ctex"
+uid="uid://dtiu1cx0v0hdu"
+path="res://.godot/imported/cable_endpoint2.png-68c9d650af47f2accc1cf17259479657.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/ship/super_computer/cable_endpoint.png"
-dest_files=["res://.godot/imported/cable_endpoint.png-ca0520437d34112d24212928817e8199.ctex"]
+source_file="res://graphics/ship/super_computer/cable_endpoint2.png"
+dest_files=["res://.godot/imported/cable_endpoint2.png-68c9d650af47f2accc1cf17259479657.ctex"]
 
 [params]
 

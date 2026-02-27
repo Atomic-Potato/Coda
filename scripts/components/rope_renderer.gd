@@ -7,7 +7,7 @@ class VerletNode:
 	var pos_prev: Vector2
 
 @export var _nodes_count: int = 20
-@export var _distance_between_nodes: int = 4
+@export var _distance_between_nodes: float = 4
 @export var _gravit_scale: float = 9.8
 @export_range(1, 100) var _rope_stiffness: int = 1
 @export_category('Componenets')
@@ -17,11 +17,14 @@ class VerletNode:
 @export var has_endpoint: bool = true
 @export var end_point: Control
 @export_category('Endpoint Texture')
-@export var _end_point_texture_rotator_parent: Control # gosh wtf is this name
-@export var _end_point_texture_rotator: Control
-@export var _end_point_texture: TextureRect
+@export var end_point_texture_rotator_parent: Control # gosh wtf is this name
+@export var end_point_texture_rotator: Control
+@export var end_point_texture: TextureRect
 
 var _nodes: Array[VerletNode]
+var extra_node_distance: float:
+	set(v):
+		extra_node_distance = 0 if v < 0 else v 
 
 func _ready():
 	var end_position: Vector2 = end_point.global_position if end_point \
@@ -64,7 +67,7 @@ func _fix_nodes_positions()-> void:
 		var d1: Vector2 = _nodes[i+1].pos - _nodes[i].pos
 		var d2: float = d1.length()
 		if d2 == 0.0: continue
-		var d3: float = (d2 - _distance_between_nodes) / d2
+		var d3: float = (d2 - (_distance_between_nodes + extra_node_distance)) / d2
 		
 		_nodes[i].pos += .5 * d1 * d3
 		_nodes[i+1].pos -= .5 * d1 * d3
@@ -90,10 +93,13 @@ func get_end_point_direction()-> Vector2:
 		return Vector2.ZERO
 	return (_nodes[_nodes.size() - 1].pos - _nodes[_nodes.size() - 2].pos).normalized()
 
+func get_rope_max_length()-> float:
+	return (_distance_between_nodes + extra_node_distance) * (_nodes.size() - 1)
+
 func _update_end_point_texture()-> void:
-	if not _end_point_texture: return
-	var end_position: Vector2 = get_end_point_position() \
-		+ get_end_point_direction() * (_end_point_texture.size.y - 1)
-	if end_position.distance_squared_to(_end_point_texture_rotator.global_position) > 2:
-		_end_point_texture_rotator_parent.global_position = end_position
-	_end_point_texture_rotator.rotation = get_end_point_direction().angle() + deg_to_rad(90)
+	if has_endpoint or not end_point_texture: return
+	var end_position: Vector2 = get_end_point_position() #\
+		#+ get_end_point_direction() * (end_point_texture.size.y - 1)
+	if end_position.distance_squared_to(end_point_texture_rotator.global_position) > 2:
+		end_point_texture_rotator_parent.global_position = end_position
+	end_point_texture_rotator.rotation = get_end_point_direction().angle() + deg_to_rad(90)

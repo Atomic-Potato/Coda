@@ -77,7 +77,7 @@ func _update_computer_dragging()-> void:
 				_super_computer_parent.position.y + offset, 
 				_dragging_range.x, _dragging_range.y)
 	else:
-		if _is_mouse_over_grab and Input.is_action_pressed("tap"):
+		if _is_mouse_over_grab and Input.is_action_just_pressed("tap"):
 			_is_dragging = true
 
 func play_open(force: bool = false):

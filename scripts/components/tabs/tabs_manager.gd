@@ -2,7 +2,8 @@ class_name TabsManager extends Control
 
 ## Creates an array from the TabButton children. The first cable is the default tab.
 @export var _tab_cables_parent: Control
-@export var _cable_input_hitbox: Control
+@export var cable_input_hitbox: Control
+@export var input_docking_position: Control
 var current_active_tab: Control
 var _tab_cables: Array[TabCable]
 
