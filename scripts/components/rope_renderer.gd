@@ -29,7 +29,7 @@ var extra_node_distance: float:
 func _ready():
 	var end_position: Vector2 = end_point.global_position if end_point \
 		else start_point.global_position + Vector2.DOWN * 10
-		
+	
 	for i in range(_nodes_count):
 		var postion: Vector2 = Vector2(
 			lerp(start_point.global_position.x, end_position.x, float(i)/float(_nodes_count-1)),
