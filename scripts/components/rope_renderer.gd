@@ -20,10 +20,13 @@ class VerletNode:
 var _nodes: Array[VerletNode]
 
 func _ready():
+	var end_position: Vector2 = end_point.global_position if end_point \
+		else start_point.global_position + Vector2.DOWN * 10
+		
 	for i in range(_nodes_count):
 		var postion: Vector2 = Vector2(
-			lerp(start_point.global_position.x, end_point.global_position.x, float(i)/float(_nodes_count-1)),
-			lerp(start_point.global_position.y, end_point.global_position.y, float(i)/float(_nodes_count-1))
+			lerp(start_point.global_position.x, end_position.x, float(i)/float(_nodes_count-1)),
+			lerp(start_point.global_position.y, end_position.y, float(i)/float(_nodes_count-1))
 		)
 		var node: VerletNode = VerletNode.new()
 		node.pos = postion

@@ -8,12 +8,16 @@ var _player_galaxy_index: int = 0
 var _current_displayed_galaxy_index: int = 0
 var _selected_galaxy_index: int = 0
 
+## The y position range for grabbing and dragging the computer sprite 
+@export var _dragging_range: Vector2
+@export var _drag_hitbox: Control
 @export_category("Components")
 @export var _label_galaxy_name: Label
 @export var _anim_player: AnimationPlayer
 @export var _button_open: Button
 @export var _button_close: Button
 @export var _tabs_manager: TabsManager
+@export var _super_computer_parent: Control
 @export var _super_computer_sprite: AnimatedSprite2D
 @export_category("Galaxy Tab")
 @export var _galaxies_display_parent: Node
@@ -24,6 +28,9 @@ var _selected_galaxy_index: int = 0
 
 
 var _is_open: bool
+var _previous_mouse_poisition: Vector2
+var _is_mouse_over_grab: bool
+var _is_dragging: bool
 
 func get_player_galaxy()-> Galaxy: return _resource_galaxies[_player_galaxy_index]
 func get_selected_galaxy()-> Galaxy: return _resource_galaxies[_selected_galaxy_index]
@@ -36,18 +43,12 @@ func _ready():
 	_super_computer_sprite.play('default')
 	_button_next_galaxy.toggle_disabled(false)
 	_button_prev_galaxy.toggle_disabled(false)
+	
+	_drag_hitbox.mouse_entered.connect(func(): _is_mouse_over_grab = true)
+	_drag_hitbox.mouse_exited.connect(func(): _is_mouse_over_grab = false)
 
 func _ready_deffered():
-	play_close(true)
-	
-	_tabs_manager.toggle_buttons_activity(false)
-	
-	_button_open.pressed.connect(play_open)
-	_button_open.pressed.connect(
-		func(): _tabs_manager.toggle_buttons_activity(true))
-	_button_close.pressed.connect(play_close)
-	_button_close.pressed.connect(
-		func(): _tabs_manager.toggle_buttons_activity(false))
+	print('TODO: fix open and closing map')
 	
 	_button_next_galaxy.button.pressed.connect(_display_next_galaxy)
 	_button_prev_galaxy.button.pressed.connect(_display_prev_galaxy)
@@ -61,7 +62,23 @@ func _ready_deffered():
 	_player_galaxy_index = 0
 	GlobalInfo.galaxy = get_player_galaxy()
 	_display_galaxy(0)
-	
+
+func _process(_delta):
+	_update_computer_dragging()
+	_previous_mouse_poisition = get_global_mouse_position()
+
+func _update_computer_dragging()-> void:
+	if _is_dragging:
+		if Input.is_action_just_released("tap"):
+			_is_dragging = false
+		else:
+			var offset: float = get_global_mouse_position().y - _previous_mouse_poisition.y
+			_super_computer_parent.position.y = clamp(
+				_super_computer_parent.position.y + offset, 
+				_dragging_range.x, _dragging_range.y)
+	else:
+		if _is_mouse_over_grab and Input.is_action_pressed("tap"):
+			_is_dragging = true
 
 func play_open(force: bool = false):
 	if force or (not _is_open and not _anim_player.is_playing()):
@@ -73,7 +90,8 @@ func play_close(force: bool = false):
 		if _anim_player.is_playing(): await _anim_player.animation_finished
 		_anim_player.play(ANIM_CLOSE)
 		if _anim_player.is_playing(): await _anim_player.animation_finished
-		_tabs_manager.current_active_tab.hide()
+		print('TODO: Fix hiding tab')
+		#_tabs_manager.current_active_tab.hide()
  
 func open():
 	_is_open = true

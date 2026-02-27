@@ -6,6 +6,9 @@ var current_active_tab: Control
 var _tab_buttons: Array[TabButton]
 
 func _ready():
+	if not _tab_buttons_parent:
+		print('TODO: Fix tabs manager')
+		return
 	for tab_button: TabButton in _tab_buttons_parent.get_children():
 		tab_button.tab.hide()
 		tab_button.tabs_manager = self
