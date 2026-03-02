@@ -1,5 +1,8 @@
 class_name TabsManager extends Control
 
+const ANIM_NO_SIGNAL: StringName = 'no_signal'
+const ANIM_TAB_SWITCH: StringName = 'tab_switch'
+
 ## Creates an array from the TabButton children. The first cable is the default tab.
 @export var _tab_cables_parent: Control
 @export var cable_input_hitbox: Control
@@ -17,7 +20,7 @@ func _ready():
 	
 	_activation_light.set_brightness(0)
 	_screen_sprite.show()
-	_screen_sprite.play('default')
+	_screen_sprite.play(ANIM_NO_SIGNAL)
 
 func switch_to_tab(tab: Control, tab_cable: TabCable)-> void:
 	if tab == current_active_tab: return
@@ -27,7 +30,7 @@ func switch_to_tab(tab: Control, tab_cable: TabCable)-> void:
 		for cable: TabCable in _tab_cables: cable.unplug_cable()
 		_activation_light.set_brightness(0)
 		_screen_sprite.show()
-		_screen_sprite.play('default')
+		_screen_sprite.play(ANIM_NO_SIGNAL)
 	else:
 		if current_active_tab: current_active_tab.hide()
 		current_active_tab = tab
@@ -35,7 +38,9 @@ func switch_to_tab(tab: Control, tab_cable: TabCable)-> void:
 		for cable: TabCable in _tab_cables:
 			if cable != tab_cable: cable.unplug_cable()
 		_activation_light.set_brightness(1)
-		_screen_sprite.stop()
+		_screen_sprite.show()
+		_screen_sprite.play(ANIM_TAB_SWITCH)
+		await _screen_sprite.animation_finished
 		_screen_sprite.hide()
 	
 
