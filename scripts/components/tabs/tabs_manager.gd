@@ -15,13 +15,15 @@ func _ready():
 		tab_cable.tab.hide()
 		tab_cable.tabs_manager = self
 		_tab_cables.append(tab_cable)
-	if not _tab_cables.is_empty(): switch_to_tab(_tab_cables[0].tab)
+	if not _tab_cables.is_empty(): switch_to_tab(_tab_cables[0].tab, _tab_cables[0])
 
-func switch_to_tab(tab: Control)-> void:
+func switch_to_tab(tab: Control, tab_cable: TabCable)-> void:
 	if tab == current_active_tab: return
 	if current_active_tab: current_active_tab.hide()
 	current_active_tab = tab
 	tab.show()
+	for cable: TabCable in _tab_cables:
+		if cable != tab_cable: cable.unplug_cable()
 
 func toggle_buttons_activity(toggle_on: bool)-> void:
 	for cable: TabCable in _tab_cables:

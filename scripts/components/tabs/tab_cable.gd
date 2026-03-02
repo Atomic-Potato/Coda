@@ -24,7 +24,7 @@ func _process(_delta):
 	_update_state()
 
 func _select_state():
-	if _state == State.DOCKED or _state == State.RELEASED:
+	if (_state == State.DOCKED and _is_tab_active) or _state == State.RELEASED:
 		if Funky.is_mouse_over(_hitbox) and Input.is_action_just_pressed("tap"):
 			_state = State.JUST_GRABED
 	else:
@@ -44,8 +44,10 @@ func _select_state():
 func _update_state():
 	match _state:
 		State.DOCKED:
-			#if not (Input.is_action_just_released("tap")):
-				#return
+			## NOTE: use this statement for logic at the start of the state
+			if Input.is_action_just_released("tap"):
+				_activate_tab()
+			
 			# positioning
 			_rope_renderer.end_point_texture_rotator_parent.global_position = \
 				tabs_manager.input_docking_position.global_position
@@ -59,8 +61,7 @@ func _update_state():
 			_rope_renderer.end_point_texture.texture = _released_texture
 			
 		State.JUST_RELEASED:
-			_rope_renderer.has_endpoint = false
-			_rope_renderer.end_point_texture.texture = _released_texture
+			_state_update_just_released()
 		
 		State.RELEASED:
 			if pow(_rope_renderer.get_rope_max_length(), 2) \
@@ -89,8 +90,14 @@ func _update_state():
 				_rope_renderer.extra_node_distance += 1
 
 func _activate_tab()-> void:
-	tabs_manager.switch_to_tab(tab)
+	tabs_manager.switch_to_tab(tab, self)
 	_is_tab_active = true
 
 func unplug_cable()-> void:
 	_is_tab_active = false
+	_state_update_just_released()
+
+func _state_update_just_released()-> void:
+	_rope_renderer.has_endpoint = false
+	_rope_renderer.end_point_texture.texture = _released_texture
+	
