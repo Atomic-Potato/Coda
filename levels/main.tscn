@@ -786,7 +786,7 @@ script = ExtResource("1_xlu2f")
 _nodes_count = 16
 _distance_between_nodes = 0.5
 _gravit_scale = 800.0
-_rope_stiffness = 5
+_rope_stiffness = 12
 _line_renderer = NodePath("../Rope")
 start_point = NodePath("../../../AnimParent/GalaxyOutputStart")
 has_endpoint = false
@@ -863,7 +863,7 @@ script = ExtResource("1_xlu2f")
 _nodes_count = 16
 _distance_between_nodes = 0.6
 _gravit_scale = 1000.0
-_rope_stiffness = 5
+_rope_stiffness = 12
 _line_renderer = NodePath("../Rope")
 start_point = NodePath("../../../AnimParent/SectorOutputStart")
 has_endpoint = false
@@ -940,7 +940,7 @@ script = ExtResource("1_xlu2f")
 _nodes_count = 16
 _distance_between_nodes = 0.7
 _gravit_scale = 1000.0
-_rope_stiffness = 5
+_rope_stiffness = 12
 _line_renderer = NodePath("../Rope")
 start_point = NodePath("../../../AnimParent/StarOutputStart")
 has_endpoint = false
@@ -1216,10 +1216,9 @@ grow_horizontal = 0
 
 [node name="FoneDock" type="Control" parent="Ship" node_paths=PackedStringArray("_label", "_keypad_grid")]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
+anchors_preset = 10
 anchor_right = 1.0
-grow_horizontal = 0
+grow_horizontal = 2
 mouse_filter = 2
 script = ExtResource("36_map8x")
 _label = NodePath("KeypadLabel")
@@ -1232,18 +1231,18 @@ mouse_filter = 2
 [node name="DockedPosition" type="Control" parent="Ship/FoneDock/FoneDown"]
 layout_mode = 1
 anchors_preset = 0
-offset_left = -33.0
+offset_left = 223.0
 offset_top = 33.0
-offset_right = -33.0
+offset_right = 223.0
 offset_bottom = 33.0
 scale = Vector2(1.65088, 2.63401)
 mouse_filter = 2
 
 [node name="Fone" type="Control" parent="Ship/FoneDock/FoneDown" node_paths=PackedStringArray("_hitbox", "_dock_hitbox", "_docked_parent", "_undocked_parent", "_docked_position", "_rope_renderer", "_rotation_parent", "_texture_rect", "_keypad")]
 anchors_preset = 0
-offset_left = -33.0
+offset_left = 223.0
 offset_top = 33.0
-offset_right = -33.0
+offset_right = 223.0
 offset_bottom = 33.0
 mouse_filter = 2
 script = ExtResource("37_r708q")
@@ -1298,16 +1297,16 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Light" parent="Ship/FoneDock" instance=ExtResource("34_y60h0")]
-position = Vector2(-31, 5)
+position = Vector2(225, 5)
 scale = Vector2(5, 5)
 scale_range = Vector2(0, 5)
 border_radius = 0.5
 
 [node name="DockingHitBox" type="Control" parent="Ship/FoneDock"]
 anchors_preset = 0
-offset_left = -40.0
+offset_left = 216.0
 offset_top = 8.0
-offset_right = -26.0
+offset_right = 230.0
 offset_bottom = 56.0
 mouse_filter = 1
 
@@ -1325,9 +1324,9 @@ stretch_mode = 2
 
 [node name="Keypad" type="GridContainer" parent="Ship/FoneDock"]
 layout_mode = 0
-offset_left = -25.0
+offset_left = 231.0
 offset_top = 3.0
-offset_right = -4.0
+offset_right = 252.0
 offset_bottom = 39.0
 theme_override_constants/h_separation = 0
 theme_override_constants/v_separation = 0
@@ -1371,9 +1370,9 @@ layout_mode = 2
 
 [node name="KeypadLabel" type="Label" parent="Ship/FoneDock"]
 layout_mode = 0
-offset_left = -25.0
+offset_left = 231.0
 offset_top = 42.0
-offset_right = -5.0
+offset_right = 251.0
 offset_bottom = 55.0
 theme = ExtResource("12_c7dyn")
 theme_override_font_sizes/font_size = 12
@@ -1382,9 +1381,9 @@ horizontal_alignment = 1
 
 [node name="LineStart" type="Control" parent="Ship/FoneDock"]
 anchors_preset = 0
-offset_left = -14.5
+offset_left = 241.5
 offset_top = 57.0
-offset_right = -14.5
+offset_right = 241.5
 offset_bottom = 57.0
 mouse_filter = 2
 
