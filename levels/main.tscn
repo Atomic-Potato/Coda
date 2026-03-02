@@ -1,4 +1,4 @@
-[gd_scene load_steps=79 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=78 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -29,7 +29,6 @@
 [ext_resource type="Script" uid="uid://bpd7275v1b3si" path="res://scripts/components/tabs/tab_cable.gd" id="27_vg6jq"]
 [ext_resource type="Texture2D" uid="uid://jkqvwsiikg4g" path="res://graphics/ship/small_computer/secondary_screen.png" id="29_raj2e"]
 [ext_resource type="Texture2D" uid="uid://dtiu1cx0v0hdu" path="res://graphics/ship/super_computer/cable_endpoint2.png" id="30_vg6jq"]
-[ext_resource type="Texture2D" uid="uid://o7b2y13eop3i" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_back.png" id="31_8a5tp"]
 [ext_resource type="Texture2D" uid="uid://c53llpnicb8v2" path="res://graphics/ship/super_computer/cable_endpoint1.png" id="31_tbigj"]
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="32_duofn"]
 [ext_resource type="Texture2D" uid="uid://cpbumr4c87th1" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_front.png" id="32_f1mgo"]
@@ -1161,45 +1160,26 @@ _button = NodePath("Button")
 
 [node name="Underlay" type="TextureRect" parent="Ship/LuminIndicator"]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -40.0
-offset_bottom = 40.0
-grow_horizontal = 0
+offset_right = 37.0
+offset_bottom = 49.0
 texture = ExtResource("33_05fi1")
 stretch_mode = 3
 
 [node name="bigLight" parent="Ship/LuminIndicator" instance=ExtResource("34_y60h0")]
-position = Vector2(23.5, 21.5)
+position = Vector2(16.5, 21.5)
 scale = Vector2(23, 23)
 scale_range = Vector2(0, 23)
 
 [node name="SmolLight" parent="Ship/LuminIndicator" instance=ExtResource("34_y60h0")]
-position = Vector2(8, 9)
-scale = Vector2(4, 4)
-scale_range = Vector2(0, 4)
+position = Vector2(32, 9)
+scale = Vector2(5, 5)
+scale_range = Vector2(0, 5)
 border_radius = 0.5
-
-[node name="Back" type="TextureRect" parent="Ship/LuminIndicator"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -44.0
-offset_bottom = 44.0
-grow_horizontal = 0
-texture = ExtResource("31_8a5tp")
-stretch_mode = 3
 
 [node name="Front" type="TextureRect" parent="Ship/LuminIndicator"]
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -44.0
-offset_bottom = 44.0
-grow_horizontal = 0
+offset_right = 37.0
+offset_bottom = 49.0
 texture = ExtResource("32_f1mgo")
 stretch_mode = 3
 
@@ -1208,10 +1188,10 @@ layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -9.0
-offset_top = 33.0
-offset_right = -2.0
-offset_bottom = 39.0
+offset_left = -36.0
+offset_top = 40.0
+offset_right = -29.0
+offset_bottom = 46.0
 grow_horizontal = 0
 
 [node name="FoneDock" type="Control" parent="Ship" node_paths=PackedStringArray("_label", "_keypad_grid")]
