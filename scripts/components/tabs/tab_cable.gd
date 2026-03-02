@@ -19,6 +19,9 @@ enum State{
 	RELEASED,
 }
 
+func _ready():
+	light.set_brightness(0)
+
 func _process(_delta):
 	_select_state()
 	_update_state()
@@ -57,6 +60,9 @@ func _update_state():
 			#_rope_renderer.end_point_texture_rotator.rotation_degrees = 0
 			
 		State.JUST_GRABED:
+			if _is_tab_active:
+				unplug_cable()
+				tabs_manager.switch_to_tab(null, null)
 			_rope_renderer.has_endpoint = true
 			_rope_renderer.end_point_texture.texture = _released_texture
 			
@@ -92,10 +98,12 @@ func _update_state():
 func _activate_tab()-> void:
 	tabs_manager.switch_to_tab(tab, self)
 	_is_tab_active = true
+	light.set_brightness(1)
 
 func unplug_cable()-> void:
 	_is_tab_active = false
 	_state_update_just_released()
+	light.set_brightness(0)
 
 func _state_update_just_released()-> void:
 	_rope_renderer.has_endpoint = false
