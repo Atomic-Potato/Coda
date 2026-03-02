@@ -9,7 +9,7 @@ const ANIM_TAB_SWITCH: StringName = 'tab_switch'
 @export var input_docking_position: Control
 @export var _activation_light: Light
 @export var _screen_sprite: AnimatedSprite2D
-var current_active_tab: Control
+var current_active_tab: Tab
 var _tab_cables: Array[TabCable]
 
 func _ready():
@@ -22,10 +22,12 @@ func _ready():
 	_screen_sprite.show()
 	_screen_sprite.play(ANIM_NO_SIGNAL)
 
-func switch_to_tab(tab: Control, tab_cable: TabCable)-> void:
+func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 	if tab == current_active_tab: return
 	if not tab or not tab_cable:
-		if current_active_tab: current_active_tab.hide()
+		if current_active_tab: 
+			current_active_tab.on_hide_tab()
+			current_active_tab.hide()
 		current_active_tab = null
 		for cable: TabCable in _tab_cables: cable.unplug_cable()
 		_activation_light.set_brightness(0)
@@ -35,6 +37,7 @@ func switch_to_tab(tab: Control, tab_cable: TabCable)-> void:
 		if current_active_tab: current_active_tab.hide()
 		current_active_tab = tab
 		tab.show()
+		tab.on_show_tab()
 		for cable: TabCable in _tab_cables:
 			if cable != tab_cable: cable.unplug_cable()
 		_activation_light.set_brightness(1)

@@ -1,4 +1,4 @@
-class_name MapSectors extends Node
+class_name MapSectors extends Tab
 
 const ANIM_VIEW_FLASH = 'view_flash'
 
@@ -13,7 +13,6 @@ var _random_stars_lumin_range: int = 1
 @export var _anim_player: AnimationPlayer
 @export var _button_tab_star: TabCable
 @export var _map_star: MapStar
-
 
 var _sectors: Array[Array]
 var _row_sectors: Array[Sector]
@@ -101,5 +100,4 @@ func _flash_view_button(neighbors: int)-> void:
 
 func _select_star(star: Star)-> void:
 	_map_star.star = star
-	_button_tab_star.button_down.emit()
-	_button_tab_star.button_up.emit()
+	print('TODO: show the select star on the smol computer')

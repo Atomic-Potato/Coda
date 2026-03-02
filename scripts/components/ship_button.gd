@@ -7,6 +7,7 @@ class_name ShipButton extends Control
 @export var _light: Light
 
 var _is_panicing: bool
+signal button_down
 
 func _ready():
 	if not button:
@@ -15,6 +16,7 @@ func _ready():
 				button = child
 				break
 	Events.panic.connect(_panic)
+	button.button_down.connect(button_down.emit)
 	pass
 
 func _panic(toggled_on: bool) -> void:

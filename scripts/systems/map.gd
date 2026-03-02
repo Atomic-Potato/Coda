@@ -1,4 +1,4 @@
-class_name Map extends Control
+class_name Map extends Tab
 
 const ANIM_OPEN: StringName = "open_map"
 const ANIM_CLOSE: StringName = "close_map"
@@ -14,16 +14,11 @@ var _selected_galaxy_index: int = 0
 @export_category("Components")
 @export var _label_galaxy_name: Label
 @export var _anim_player: AnimationPlayer
-@export var _button_open: Button
-@export var _button_close: Button
 @export var _tabs_manager: TabsManager
 @export var _super_computer_parent: Control
 @export var _super_computer_sprite: AnimatedSprite2D
 @export_category("Galaxy Tab")
 @export var _galaxies_display_parent: Node
-@export var _button_next_galaxy: ShipButton
-@export var _button_prev_galaxy: ShipButton
-@export var _button_select: ShipButton
 @export var _resource_galaxies: Array[Galaxy]
 
 
@@ -36,13 +31,16 @@ func get_player_galaxy()-> Galaxy: return _resource_galaxies[_player_galaxy_inde
 func get_selected_galaxy()-> Galaxy: return _resource_galaxies[_selected_galaxy_index]
 
 func _ready():
+	print('TODO: SEPARATE THE DAMN MAP FROM THE GALAXY TAB')
 	call_deferred("_ready_deffered")
 	Events.energy_dashboard.launch_ended.connect(_on_galaxy_reached)
 	Events.energy_dashboard.launched.connect(play_close)
 	
 	_super_computer_sprite.play('default')
-	_button_next_galaxy.toggle_disabled(false)
-	_button_prev_galaxy.toggle_disabled(false)
+	
+	_button_computer_left.toggle_disabled(true)
+	_button_computer_right.toggle_disabled(true)
+	_button_computer_select.toggle_disabled(true)
 	
 	_drag_hitbox.mouse_entered.connect(func(): _is_mouse_over_grab = true)
 	_drag_hitbox.mouse_exited.connect(func(): _is_mouse_over_grab = false)
@@ -50,18 +48,22 @@ func _ready():
 func _ready_deffered():
 	print('TODO: fix open and closing map')
 	
-	_button_next_galaxy.button.pressed.connect(_display_next_galaxy)
-	_button_prev_galaxy.button.pressed.connect(_display_prev_galaxy)
+	_button_computer_right.button.pressed.connect(_display_next_galaxy)
+	_button_computer_left.button.pressed.connect(_display_prev_galaxy)
 
 	Events.global_info.destination_galaxy_changed.connect(_update_select_button)
 	Events.global_info.galaxy_changed.connect(_update_select_button)
 	
-	_button_select.button.pressed.connect(_select_currently_displayed_galaxy)
+	_button_computer_select.button.pressed.connect(_select_currently_displayed_galaxy)
 	
 	_create_galaxies()
 	_player_galaxy_index = 0
 	GlobalInfo.galaxy = get_player_galaxy()
 	_display_galaxy(0)
+
+func on_show_tab()-> void:
+	_button_computer_left.toggle_disabled(false)
+	_button_computer_right.toggle_disabled(false)
 
 func _process(_delta):
 	_update_computer_dragging()
@@ -90,8 +92,6 @@ func play_close(force: bool = false):
 		if _anim_player.is_playing(): await _anim_player.animation_finished
 		_anim_player.play(ANIM_CLOSE)
 		if _anim_player.is_playing(): await _anim_player.animation_finished
-		print('TODO: Fix hiding tab')
-		#_tabs_manager.current_active_tab.hide()
  
 func open():
 	_is_open = true
@@ -143,9 +143,9 @@ func _update_select_button()-> void:
 	if displayed_galaxy \
 	and displayed_galaxy != GlobalInfo.destination_galaxy \
 	and displayed_galaxy != GlobalInfo.galaxy:
-		_button_select.toggle_disabled(false)
+		_button_computer_select.toggle_disabled(false)
 	else:
-		_button_select.toggle_disabled(true) 
+		_button_computer_select.toggle_disabled(true) 
 	
 	
 	

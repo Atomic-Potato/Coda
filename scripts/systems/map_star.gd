@@ -1,4 +1,4 @@
-class_name MapStar extends Control
+class_name MapStar extends Tab
 
 const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 
@@ -6,7 +6,6 @@ const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 @export var _texture_rect: TextureRect
 @export var _label_name: Label
 @export var _label_info: Label
-@export var _button_select: Button
 @export_category('Devices')
 @export var lumin_meter: LuminosityMeter
 
@@ -26,8 +25,13 @@ func _ready():
 	# Events
 	Events.energy_dashboard.launch_ended.connect(_on_star_reached)
 	visibility_changed.connect(func(): _toggle_properties_visbility(visible))
-	_button_select.button_down.connect(_set_destination)
+	_button_computer_select.button_down.connect(_set_destination)
 	Events.global_info.destination_star_changed.connect(_update_select_visibility)
+
+func on_show_tab()-> void:
+	print('TODO: Activate star map button based on discovered sectors stars')
+	_button_computer_left.toggle_disabled(false)
+	_button_computer_right.toggle_disabled(false)
 
 func _set_star_texture()-> void:
 	if not star: 
@@ -46,8 +50,8 @@ func _toggle_properties_visbility(toggle_on: bool)-> void:
 
 func _update_select_visibility()-> void:
 	if GlobalInfo.star == star or GlobalInfo.destination_star == star or star == null:
-		_button_select.hide()
-	else: _button_select.show()
+		_button_computer_select.toggle_disabled(true)
+	else: _button_computer_select.toggle_disabled(false)
 
 func _set_destination()-> void:
 	if star: GlobalInfo.destination_star = star

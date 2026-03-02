@@ -1,4 +1,4 @@
-[gd_scene load_steps=89 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=90 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -10,6 +10,7 @@
 [ext_resource type="Theme" uid="uid://bfi7647d1sw1h" path="res://graphics/ui_themes/main_theme.tres" id="12_c7dyn"]
 [ext_resource type="Resource" uid="uid://x6f1fdx6cgwk" path="res://resources/galaxy/galaxy_A.tres" id="13_21ko3"]
 [ext_resource type="Texture2D" uid="uid://b5ipntumj8x1f" path="res://graphics/ship/super_computer/static_effect.png" id="13_raj2e"]
+[ext_resource type="Script" uid="uid://fd4ocdb4u5po" path="res://scripts/components/tabs/actual_tabs/tab_galaxy.gd" id="14_66hhv"]
 [ext_resource type="Resource" uid="uid://bfqf6h7kbi4tk" path="res://resources/galaxy/galaxy_B.tres" id="14_iwo8l"]
 [ext_resource type="Texture2D" uid="uid://bwlu4k82ylmsn" path="res://graphics/ship/super_computer/screen_switch_effect.png" id="14_m7o5q"]
 [ext_resource type="Resource" uid="uid://br8toj666oult" path="res://resources/galaxy/galaxy_C.tres" id="15_j7211"]
@@ -475,7 +476,7 @@ position = Vector2(128, 96)
 texture = ExtResource("18_nljbn")
 hframes = 23
 
-[node name="Map_SuperComputer" type="Control" parent="Ship" node_paths=PackedStringArray("_drag_hitbox", "_label_galaxy_name", "_anim_player", "_tabs_manager", "_super_computer_parent", "_super_computer_sprite", "_galaxies_display_parent", "_button_next_galaxy", "_button_prev_galaxy", "_button_select")]
+[node name="Map_SuperComputer" type="Control" parent="Ship" node_paths=PackedStringArray("_drag_hitbox", "_label_galaxy_name", "_anim_player", "_tabs_manager", "_super_computer_parent", "_super_computer_sprite", "_galaxies_display_parent", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -491,10 +492,10 @@ _tabs_manager = NodePath("AnimParent/ScreenTabsManager")
 _super_computer_parent = NodePath("AnimParent")
 _super_computer_sprite = NodePath("AnimParent/Computer")
 _galaxies_display_parent = NodePath("AnimParent/ScreenTabsManager/Galaxies/CenterContainer")
-_button_next_galaxy = NodePath("AnimParent/Computer/RightArrowButton2")
-_button_prev_galaxy = NodePath("AnimParent/Computer/LeftArrowButton")
-_button_select = NodePath("AnimParent/Computer/SelectButton")
 _resource_galaxies = Array[ExtResource("12_4fc0e")]([ExtResource("13_21ko3"), ExtResource("14_iwo8l"), ExtResource("15_j7211")])
+_button_computer_left = NodePath("AnimParent/Computer/LeftArrowButton")
+_button_computer_right = NodePath("AnimParent/Computer/RightArrowButton2")
+_button_computer_select = NodePath("AnimParent/Computer/SelectButton")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map_SuperComputer"]
 libraries = {
@@ -636,7 +637,7 @@ offset_right = 61.0
 offset_bottom = 122.0
 mouse_filter = 1
 
-[node name="Galaxies" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager"]
+[node name="Galaxies" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_button_computer_left", "_button_computer_right", "_button_computer_select")]
 visible = false
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
@@ -652,6 +653,10 @@ offset_bottom = 24.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("14_66hhv")
+_button_computer_left = NodePath("../../Computer/LeftArrowButton")
+_button_computer_right = NodePath("../../Computer/RightArrowButton2")
+_button_computer_select = NodePath("../../Computer/SelectButton")
 
 [node name="Label" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Galaxies"]
 layout_mode = 1
@@ -672,7 +677,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Sectors" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_map_star")]
+[node name="Sectors" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_map_star", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
 visible = false
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
@@ -697,6 +702,9 @@ _random_star = ExtResource("24_i3naf")
 _check_view_switcher = NodePath("HBoxContainer/ViewSwitch")
 _anim_player = NodePath("SectorsAnimator")
 _map_star = NodePath("../Star")
+_button_computer_left = NodePath("../../Computer/LeftArrowButton")
+_button_computer_right = NodePath("../../Computer/RightArrowButton2")
+_button_computer_select = NodePath("../../Computer/SelectButton")
 
 [node name="SectorsAnimator" type="AnimationPlayer" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Sectors"]
 libraries = {
@@ -756,7 +764,7 @@ layout_mode = 1
 [node name="Sector2" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
 
-[node name="Star" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_button_select", "lumin_meter")]
+[node name="Star" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "lumin_meter", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -770,8 +778,10 @@ _anim_player = NodePath("AnimationPlayer")
 _texture_rect = NodePath("Texture/StarTexture")
 _label_name = NodePath("Texture/Name")
 _label_info = NodePath("Texture/STAR")
-_button_select = NodePath("Select")
 lumin_meter = NodePath("../../../../LuminIndicator")
+_button_computer_left = NodePath("../../Computer/LeftArrowButton")
+_button_computer_right = NodePath("../../Computer/RightArrowButton2")
+_button_computer_select = NodePath("../../Computer/SelectButton")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
 libraries = {

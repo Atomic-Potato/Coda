@@ -1,6 +1,6 @@
 class_name TabCable extends Control
 
-@export var tab: Control
+@export var tab: Tab
 @export var _hitbox: Control
 @export var _rope_renderer: RopeRenderer
 @export var _docked_texture: CompressedTexture2D
