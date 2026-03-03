@@ -6,7 +6,7 @@ const ANIM_SECTOR_NEIGHBOR_FLASH = 'sector_neighbor_flash'
 @export var _label_neighbors_count: Label
 @export var _label_flash: Label
 @export var _anim_player: AnimationPlayer
-var _is_revealed: bool;
+var is_revealed: bool;
 
 signal on_reveal(neighbors: int)
 var is_toggle_on_reveal: bool
@@ -25,7 +25,7 @@ func _ready():
 func _reveal()-> void:
 	if not _is_can_reveal():
 		return
-	_is_revealed = true
+	is_revealed = true
 	_button.hide()
 	GlobalInfo.energy_count -= GlobalInfo.COST.SECTOR
 	if neighbors_count > 0:
@@ -45,7 +45,7 @@ func _is_can_reveal()-> bool:
 		and GlobalInfo.energy_count >= GlobalInfo.COST.SECTOR
 
 func toggle_neighbors_view(toggle_on: bool)-> void:
-	if not _is_revealed: return
+	if not is_revealed: return
 	if toggle_on:
 		_label_neighbors_count.show()
 		for star: StarIndicator in star_indicators: star.hide()

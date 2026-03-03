@@ -1,0 +1,149 @@
+[gd_scene load_steps=21 format=3 uid="uid://h1nsyueybaug"]
+
+[ext_resource type="Script" uid="uid://0jgtgi0lt7u5" path="res://scripts/components/teeny_tiny_star.gd" id="1_q5y3e"]
+[ext_resource type="Texture2D" uid="uid://da8n5ybahjst3" path="res://graphics/icons/teeny_tiny_star.png" id="1_x8fsj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x8fsj"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(0, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eefdb"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(3, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stjyb"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(6, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6kaxy"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(9, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pgwg4"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(12, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3an57"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(15, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bh6j"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(18, 3, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q5y3e"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(0, 0, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajaax"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(3, 0, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3dam"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(6, 0, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fj34g"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(9, 0, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m0uy8"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(12, 0, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvmm1"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(15, 0, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jwali"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(18, 0, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tx3yl"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(21, 0, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ppxui"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(24, 0, 3, 3)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwgsf"]
+atlas = ExtResource("1_x8fsj")
+region = Rect2(27, 0, 3, 3)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_eefdb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x8fsj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eefdb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_stjyb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6kaxy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pgwg4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3an57")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3bh6j")
+}],
+"loop": false,
+"name": &"flash",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q5y3e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajaax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3dam")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fj34g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m0uy8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvmm1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jwali")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tx3yl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ppxui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwgsf")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 2.0
+}]
+
+[node name="TeenyTinyStar" type="Control" node_paths=PackedStringArray("_sprite")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_q5y3e")
+_sprite = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_eefdb")
+animation = &"flash"
+frame = 6
+frame_progress = 1.0

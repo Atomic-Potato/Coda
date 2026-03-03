@@ -19,6 +19,8 @@ class GlobalInfoEvents:
 class MapEvents:
 	signal ready() # called when the script is ready
 	signal opened(is_opened: bool)
+	signal revealed_sector(normalized_stars_positions: Array[Vector2])
+	signal tab_changed(tab: Tab)
 
 class EnergyDashboardEvents:
 	signal launched()

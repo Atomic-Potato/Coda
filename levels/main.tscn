@@ -1,4 +1,4 @@
-[gd_scene load_steps=90 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=91 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://dbcghowjel1y" path="res://components/sector.tscn" id="21_3yxmn"]
 [ext_resource type="Script" uid="uid://cd0vpho4i0j3j" path="res://scripts/systems/map_sectors.gd" id="21_iivgo"]
 [ext_resource type="PackedScene" uid="uid://n5lh4im16tme" path="res://components/star_indicator.tscn" id="23_o6dmv"]
+[ext_resource type="PackedScene" uid="uid://h1nsyueybaug" path="res://components/teeny_tiny_star.tscn" id="23_vg6jq"]
 [ext_resource type="Resource" uid="uid://byjv4q4nn0yab" path="res://resources/star/random_star.tres" id="24_i3naf"]
 [ext_resource type="Texture2D" uid="uid://b07w8cxpglra3" path="res://graphics/destinations/sector_stars/small_star_regular.png" id="24_o6dmv"]
 [ext_resource type="Script" uid="uid://h51jjlvgllxi" path="res://scripts/systems/map_star.gd" id="25_wk3pi"]
@@ -678,7 +679,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Sectors" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_map_star", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
-visible = false
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
 anchors_preset = 8
@@ -885,6 +885,25 @@ offset_right = 138.0
 offset_bottom = 108.15
 theme = ExtResource("12_c7dyn")
 text = "DEPRECATED"
+
+[node name="TeenyTinyStar" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" instance=ExtResource("23_vg6jq")]
+layout_mode = 1
+offset_left = 221.5
+offset_top = 81.5
+offset_right = 221.5
+offset_bottom = 81.5
+
+[node name="TeenyTinyStar2" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" instance=ExtResource("23_vg6jq")]
+offset_left = 229.5
+offset_top = 74.5
+offset_right = 229.5
+offset_bottom = 74.5
+
+[node name="TeenyTinyStar3" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" instance=ExtResource("23_vg6jq")]
+offset_left = 240.5
+offset_top = 101.5
+offset_right = 240.5
+offset_bottom = 101.5
 
 [node name="Screen" type="AnimatedSprite2D" parent="Ship/Map_SuperComputer/AnimParent"]
 position = Vector2(128, 72.5)
@@ -1131,7 +1150,7 @@ texture = SubResource("CompressedTexture2D_66hhv")
 stretch_mode = 2
 flip_v = true
 
-[node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary")]
+[node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary", "_screen_area")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1142,6 +1161,8 @@ mouse_filter = 2
 script = ExtResource("17_fd7wu")
 _label_main = NodePath("Main")
 _label_secondary = NodePath("Secondary2/Secondary")
+_screen_area = NodePath("Main")
+_teeny_tiny_star = ExtResource("23_vg6jq")
 
 [node name="computer" type="TextureRect" parent="Ship/Computer"]
 layout_mode = 1
@@ -1200,6 +1221,11 @@ text = "sample"
 label_settings = SubResource("LabelSettings_egc1g")
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="Control" type="Control" parent="Ship/Computer"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="EnergyDashboard" type="Control" parent="Ship" node_paths=PackedStringArray("_anim_player", "_label_energy", "_label_cores", "_button_launch")]
 layout_mode = 1

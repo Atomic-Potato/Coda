@@ -39,7 +39,7 @@ func _load_sectors()-> void:
 	for i: int in range(0, sect_count*sect_count):
 		var sector: Sector = _sector_scene.instantiate()
 		sector.custom_minimum_size = sector_size
-		sector.on_reveal.connect(_flash_view_button)
+		sector.on_reveal.connect(_on_sector_revealed)
 		_row_sectors.append(sector)
 	var offset: int = 0
 	
@@ -93,6 +93,12 @@ func _switch_view(toggle_on: bool)-> void:
 		sector.is_toggle_on_reveal = toggle_on
 		sector.toggle_neighbors_view(toggle_on)
 
+func _on_sector_revealed(neighbors: int)-> void:
+	_flash_view_button(neighbors)
+	Events.map.revealed_sector.emit(
+		get_normalized_stars_positions()
+	)
+
 func _flash_view_button(neighbors: int)-> void:
 	if neighbors <= 0 or _check_view_switcher.button_pressed: return
 	_anim_player.stop()
@@ -101,3 +107,23 @@ func _flash_view_button(neighbors: int)-> void:
 func _select_star(star: Star)-> void:
 	_map_star.star = star
 	print('TODO: show the select star on the smol computer')
+
+func get_normalized_stars_positions()-> Array[Vector2]:
+	var positions: Array[Vector2]
+	for row: Array in _sectors:
+		for sector: Sector in row:
+			if not sector.is_revealed:
+				continue
+			for indicator: StarIndicator in sector.star_indicators:
+				var pos: Vector2 = Vector2(
+					indicator.global_position.x - global_position.x, 
+					indicator.global_position.y - global_position.y, 
+				).normalized()
+				positions.append(pos)
+	return positions
+
+
+
+
+
+#

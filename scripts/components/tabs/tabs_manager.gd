@@ -45,7 +45,7 @@ func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 		_screen_sprite.play(ANIM_TAB_SWITCH)
 		await _screen_sprite.animation_finished
 		_screen_sprite.hide()
-	
+	Events.map.tab_changed.emit(tab)
 
 func toggle_buttons_activity(toggle_on: bool)-> void:
 	for cable: TabCable in _tab_cables:

@@ -6,6 +6,8 @@ class_name Computer extends Node
 @export_category("Components")
 @export var _label_main: Label
 @export var _label_secondary: Label
+@export var _screen_area: Control
+@export var _teeny_tiny_star: PackedScene
 
 var _is_blink: bool = true
 
@@ -19,7 +21,7 @@ func _ready():
 	Events.global_info.destination_star_changed.connect(_on_destination_star_changed)
 	
 	Events.energy_dashboard.launch_ended.connect(_clear_main)
-	
+	Events.map.tab_changed.connect(_on_map_tab_changed)
 	_blink()
 
 func _clear_main()-> void: _write_text(_label_main, "", false)
@@ -77,3 +79,11 @@ func _blink()->void:
 		if _label_main.text.ends_with("|"):
 			_label_main.text = _label_main.text.trim_suffix("|")
 			await get_tree().create_timer(_caret_delay).timeout
+
+func _on_map_tab_changed(tab: Tab)-> void:
+	if not tab is MapSectors: return
+	tab = tab as MapSectors
+	for point: Vector2 in tab.get_normalized_stars_positions():
+		var star: TeenyTinyStar = _teeny_tiny_star.instantiate()
+		_screen_area.add_child(star)
+		star.position = point * _screen_area.size
