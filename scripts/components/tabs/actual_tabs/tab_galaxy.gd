@@ -32,9 +32,8 @@ func _ready_deffered()-> void:
 
 
 func on_show_tab()-> void:
-	_button_computer_left.toggle_disabled(false)
-	_button_computer_right.toggle_disabled(false)
-	
+	_update_arrow_buttons()
+	_update_select_button()
 
 func _create_galaxies():
 	for galaxy: Galaxy in _resource_galaxies:
@@ -58,6 +57,7 @@ func _display_galaxy(index: int):
 	_texture_rects_galaxies[index].show()
 	_current_displayed_galaxy_index = index
 	_update_select_button()
+	_update_arrow_buttons()
 
 func _display_next_galaxy():
 	if _current_displayed_galaxy_index + 1 < _resource_galaxies.size():
@@ -73,6 +73,16 @@ func _on_galaxy_reached()-> void:
 		_player_galaxy_index = _selected_galaxy_index
 		_unselect_galaxy()
 
+func _update_arrow_buttons()-> void:
+	if _current_displayed_galaxy_index == 0:
+		_button_computer_left.toggle_disabled(true)
+	else:
+		_button_computer_left.toggle_disabled(false)
+	
+	if _current_displayed_galaxy_index >= _texture_rects_galaxies.size() - 1:
+		_button_computer_right.toggle_disabled(true)
+	else:
+		_button_computer_right.toggle_disabled(false)
 
 func _update_select_button()-> void:
 	var displayed_galaxy: Galaxy = _resource_galaxies[_current_displayed_galaxy_index]
