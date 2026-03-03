@@ -476,7 +476,7 @@ position = Vector2(128, 96)
 texture = ExtResource("18_nljbn")
 hframes = 23
 
-[node name="Map_SuperComputer" type="Control" parent="Ship" node_paths=PackedStringArray("_drag_hitbox", "_label_galaxy_name", "_anim_player", "_tabs_manager", "_super_computer_parent", "_super_computer_sprite", "_galaxies_display_parent", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
+[node name="Map_SuperComputer" type="Control" parent="Ship" node_paths=PackedStringArray("_drag_hitbox", "_anim_player", "_tabs_manager", "_super_computer_parent", "_super_computer_sprite", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -486,13 +486,10 @@ grow_vertical = 2
 script = ExtResource("12_1fput")
 _dragging_range = Vector2(-121, 0)
 _drag_hitbox = NodePath("AnimParent/grab_hitbox")
-_label_galaxy_name = NodePath("AnimParent/ScreenTabsManager/Galaxies/Label")
 _anim_player = NodePath("AnimationPlayer")
 _tabs_manager = NodePath("AnimParent/ScreenTabsManager")
 _super_computer_parent = NodePath("AnimParent")
 _super_computer_sprite = NodePath("AnimParent/Computer")
-_galaxies_display_parent = NodePath("AnimParent/ScreenTabsManager/Galaxies/CenterContainer")
-_resource_galaxies = Array[ExtResource("12_4fc0e")]([ExtResource("13_21ko3"), ExtResource("14_iwo8l"), ExtResource("15_j7211")])
 _button_computer_left = NodePath("AnimParent/Computer/LeftArrowButton")
 _button_computer_right = NodePath("AnimParent/Computer/RightArrowButton2")
 _button_computer_select = NodePath("AnimParent/Computer/SelectButton")
@@ -637,7 +634,7 @@ offset_right = 61.0
 offset_bottom = 122.0
 mouse_filter = 1
 
-[node name="Galaxies" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_button_computer_left", "_button_computer_right", "_button_computer_select")]
+[node name="Galaxies" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_label_galaxy_name", "_galaxies_display_parent", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
 visible = false
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
@@ -654,6 +651,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("14_66hhv")
+_label_galaxy_name = NodePath("Label")
+_galaxies_display_parent = NodePath("CenterContainer")
+_resource_galaxies = Array[ExtResource("12_4fc0e")]([ExtResource("13_21ko3"), ExtResource("14_iwo8l"), ExtResource("15_j7211")])
 _button_computer_left = NodePath("../../Computer/LeftArrowButton")
 _button_computer_right = NodePath("../../Computer/RightArrowButton2")
 _button_computer_select = NodePath("../../Computer/SelectButton")

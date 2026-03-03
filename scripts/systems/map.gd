@@ -1,69 +1,36 @@
-class_name Map extends Tab
+class_name Map extends Control
 
 const ANIM_OPEN: StringName = "open_map"
 const ANIM_CLOSE: StringName = "close_map"
 
-var _texture_rects_galaxies: Array[TextureRect]
-var _player_galaxy_index: int = 0
-var _current_displayed_galaxy_index: int = 0
-var _selected_galaxy_index: int = 0
-
 ## The y position range for grabbing and dragging the computer sprite 
 @export var _dragging_range: Vector2
 @export var _drag_hitbox: Control
-@export_category("Components")
-@export var _label_galaxy_name: Label
 @export var _anim_player: AnimationPlayer
 @export var _tabs_manager: TabsManager
 @export var _super_computer_parent: Control
 @export var _super_computer_sprite: AnimatedSprite2D
-@export_category("Galaxy Tab")
-@export var _galaxies_display_parent: Node
-@export var _resource_galaxies: Array[Galaxy]
-
+@export_category('Computer Buttons')
+@export var _button_computer_left: ShipButton
+@export var _button_computer_right: ShipButton
+@export var _button_computer_select: ShipButton
 
 var _is_open: bool
 var _previous_mouse_poisition: Vector2
 var _is_mouse_over_grab: bool
 var _is_dragging: bool
 
-func get_player_galaxy()-> Galaxy: return _resource_galaxies[_player_galaxy_index]
-func get_selected_galaxy()-> Galaxy: return _resource_galaxies[_selected_galaxy_index]
 
 func _ready():
-	print('TODO: SEPARATE THE DAMN MAP FROM THE GALAXY TAB')
-	call_deferred("_ready_deffered")
-	Events.energy_dashboard.launch_ended.connect(_on_galaxy_reached)
-	Events.energy_dashboard.launched.connect(play_close)
-	
 	_super_computer_sprite.play('default')
 	
 	_button_computer_left.toggle_disabled(true)
 	_button_computer_right.toggle_disabled(true)
 	_button_computer_select.toggle_disabled(true)
 	
+	Events.energy_dashboard.launched.connect(play_close)
 	_drag_hitbox.mouse_entered.connect(func(): _is_mouse_over_grab = true)
 	_drag_hitbox.mouse_exited.connect(func(): _is_mouse_over_grab = false)
-
-func _ready_deffered():
-	print('TODO: fix open and closing map')
-	
-	_button_computer_right.button.pressed.connect(_display_next_galaxy)
-	_button_computer_left.button.pressed.connect(_display_prev_galaxy)
-
-	Events.global_info.destination_galaxy_changed.connect(_update_select_button)
-	Events.global_info.galaxy_changed.connect(_update_select_button)
-	
-	_button_computer_select.button.pressed.connect(_select_currently_displayed_galaxy)
-	
-	_create_galaxies()
-	_player_galaxy_index = 0
-	GlobalInfo.galaxy = get_player_galaxy()
-	_display_galaxy(0)
-
-func on_show_tab()-> void:
-	_button_computer_left.toggle_disabled(false)
-	_button_computer_right.toggle_disabled(false)
 
 func _process(_delta):
 	_update_computer_dragging()
@@ -99,55 +66,3 @@ func open():
 func close():
 	_is_open = false
 	Events.map.opened.emit(_is_open)
-
-func _create_galaxies():
-	for galaxy: Galaxy in _resource_galaxies:
-		var texture: TextureRect = TextureRect.new()
-		texture.texture = galaxy.texture_medium
-		texture.hide()
-		texture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_galaxies_display_parent.add_child(texture)
-		_texture_rects_galaxies.append(texture)
-
-func _unselect_galaxy():
-	_selected_galaxy_index = -1
-
-func _select_currently_displayed_galaxy():
-	_selected_galaxy_index = _current_displayed_galaxy_index
-	GlobalInfo.destination_galaxy = get_selected_galaxy()
-
-func _display_galaxy(index: int):
-	_texture_rects_galaxies[_current_displayed_galaxy_index].hide()
-	_label_galaxy_name.text = _resource_galaxies[index].name
-	_texture_rects_galaxies[index].show()
-	_current_displayed_galaxy_index = index
-	_update_select_button()
-
-func _display_next_galaxy():
-	if _current_displayed_galaxy_index + 1 < _resource_galaxies.size():
-		_display_galaxy(_current_displayed_galaxy_index + 1)
-func _display_prev_galaxy():
-	if _current_displayed_galaxy_index - 1 >= 0:
-		_display_galaxy(_current_displayed_galaxy_index - 1)
-
-func _on_galaxy_reached()-> void:
-	if GlobalInfo.destination_galaxy:
-		GlobalInfo.galaxy = GlobalInfo.destination_galaxy
-		GlobalInfo.clear_destination()
-		_player_galaxy_index = _selected_galaxy_index
-		_unselect_galaxy()
-
-
-func _update_select_button()-> void:
-	var displayed_galaxy: Galaxy = _resource_galaxies[_current_displayed_galaxy_index]
-	if displayed_galaxy \
-	and displayed_galaxy != GlobalInfo.destination_galaxy \
-	and displayed_galaxy != GlobalInfo.galaxy:
-		_button_computer_select.toggle_disabled(false)
-	else:
-		_button_computer_select.toggle_disabled(true) 
-	
-	
-	
-	
-	
