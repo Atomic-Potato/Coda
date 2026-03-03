@@ -116,9 +116,11 @@ func get_normalized_stars_positions()-> Array[Vector2]:
 				continue
 			for indicator: StarIndicator in sector.star_indicators:
 				var pos: Vector2 = Vector2(
-					indicator.global_position.x - global_position.x, 
-					indicator.global_position.y - global_position.y, 
-				).normalized()
+					remap(indicator.global_position.x - global_position.x,
+						 0, size.x, 0, 1),
+					remap(indicator.global_position.y - global_position.y,
+						0, size.y, 0, 1)
+				)
 				positions.append(pos)
 	return positions
 
