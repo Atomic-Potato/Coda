@@ -10,4 +10,3 @@ func on_hide_tab()-> void:
 	_button_computer_left.toggle_disabled(true)
 	_button_computer_right.toggle_disabled(true)
 	_button_computer_select.toggle_disabled(true)
-	

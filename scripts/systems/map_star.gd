@@ -6,6 +6,7 @@ const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 @export var _texture_rect: TextureRect
 @export var _label_name: Label
 @export var _label_info: Label
+@export var _map: Map
 @export_category('Devices')
 @export var lumin_meter: LuminosityMeter
 
@@ -18,6 +19,8 @@ var star: Star:
 		_set_star_texture()
 		_update_select_visibility()
 
+var indicators: Array[StarIndicator]
+
 func _ready():
 	# Initialization
 	_update_select_visibility()
@@ -27,6 +30,8 @@ func _ready():
 	visibility_changed.connect(func(): _toggle_properties_visbility(visible))
 	_button_computer_select.button_down.connect(_set_destination)
 	Events.global_info.destination_star_changed.connect(_update_select_visibility)
+	_button_computer_left.button_down.connect(_show_prev_star)
+	_button_computer_right.button_down.connect(_show_next_star)
 
 func on_show_tab()-> void:
 	print('TODO: Activate star map button based on discovered sectors stars')
@@ -39,7 +44,9 @@ func _set_star_texture()-> void:
 		_label_info.text = "NO STAR\nSELECTED"
 		_texture_rect.texture = null
 	else:
-		if star.is_explored: _label_name.text = star.name
+		#if star.is_explored: _label_name.text = star.name
+		print('map_star.gd Remove this once done testing')
+		_label_name.text = star.name
 		_label_info.text = "" 
 		_texture_rect.texture = star.texture_medium_variant
 
@@ -66,3 +73,21 @@ func _on_star_reached()-> void:
 	star = null
 	_set_star_texture()
 	_update_select_visibility()
+
+func _show_next_star():
+	if _map.selected_indicator_index + 1 >= _map.revealed_indicators.size()\
+		and not _map.revealed_indicators.is_empty(): 
+		return
+	_map.selected_indicator_index += 1
+	var ind: StarIndicator = _map.revealed_indicators[_map.selected_indicator_index]
+	star = ind.star
+	Events.map.star_selected.emit(star, _map.get_indicator_normalized_position(ind))
+
+func _show_prev_star():
+	if _map.selected_indicator_index -1 < 0 \
+		and not _map.revealed_indicators.is_empty(): 
+		return
+	_map.selected_indicator_index -= 1
+	var ind: StarIndicator = _map.revealed_indicators[_map.selected_indicator_index]
+	star = ind.star
+	Events.map.star_selected.emit(star, _map.get_indicator_normalized_position(ind))

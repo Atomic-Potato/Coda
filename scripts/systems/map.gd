@@ -10,6 +10,7 @@ const ANIM_CLOSE: StringName = "close_map"
 @export var _tabs_manager: TabsManager
 @export var _super_computer_parent: Control
 @export var _super_computer_sprite: AnimatedSprite2D
+@export var _screen_bounds: Control
 @export_category('Computer Buttons')
 @export var _button_computer_left: ShipButton
 @export var _button_computer_right: ShipButton
@@ -20,6 +21,8 @@ var _previous_mouse_poisition: Vector2
 var _is_mouse_over_grab: bool
 var _is_dragging: bool
 
+var selected_indicator_index: int = -1
+var revealed_indicators: Array[StarIndicator]
 
 func _ready():
 	_super_computer_sprite.play('default')
@@ -66,3 +69,11 @@ func open():
 func close():
 	_is_open = false
 	Events.map.opened.emit(_is_open)
+
+func get_indicator_normalized_position(indicator: StarIndicator)-> Vector2:
+	return Vector2(
+		remap(indicator.global_position.x - _screen_bounds.global_position.x,
+			 0, _screen_bounds.size.x, 0, 1),
+		remap(indicator.global_position.y - _screen_bounds.global_position.y,
+			0, _screen_bounds.size.y, 0, 1)
+	)

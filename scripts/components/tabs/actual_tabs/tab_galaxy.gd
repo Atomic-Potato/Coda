@@ -74,6 +74,7 @@ func _on_galaxy_reached()-> void:
 		_unselect_galaxy()
 
 func _update_arrow_buttons()-> void:
+	if not visible: return
 	if _current_displayed_galaxy_index == 0:
 		_button_computer_left.toggle_disabled(true)
 	else:
@@ -85,6 +86,7 @@ func _update_arrow_buttons()-> void:
 		_button_computer_right.toggle_disabled(false)
 
 func _update_select_button()-> void:
+	if not visible: return
 	var displayed_galaxy: Galaxy = _resource_galaxies[_current_displayed_galaxy_index]
 	if displayed_galaxy \
 	and displayed_galaxy != GlobalInfo.destination_galaxy \

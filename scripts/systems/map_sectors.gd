@@ -11,8 +11,8 @@ var _random_stars_lumin_range: int = 1
 @export var _random_star: Star
 @export var _check_view_switcher: CheckButton
 @export var _anim_player: AnimationPlayer
-@export var _button_tab_star: TabCable
 @export var _map_star: MapStar
+@export var _map: Map
 
 var _sectors: Array[Array]
 var _row_sectors: Array[Sector]
@@ -95,6 +95,7 @@ func _switch_view(toggle_on: bool)-> void:
 
 func _on_sector_revealed(neighbors: int)-> void:
 	_flash_view_button(neighbors)
+	_updaterevealed_indicators()
 	Events.map.revealed_sector.emit(
 		get_normalized_stars_positions()
 	)
@@ -104,9 +105,11 @@ func _flash_view_button(neighbors: int)-> void:
 	_anim_player.stop()
 	_anim_player.play(ANIM_VIEW_FLASH)
 
-func _select_star(star: Star)-> void:
+func _select_star(star: Star, indicator: StarIndicator)-> void:
 	_map_star.star = star
-	print('TODO: show the select star on the smol computer')
+	_map.selected_indicator_index = _map.revealed_indicators.find(indicator)
+	Events.map.star_selected.emit(star, 
+		_map.get_indicator_normalized_position(indicator))
 
 func get_normalized_stars_positions()-> Array[Vector2]:
 	var positions: Array[Vector2]
@@ -115,17 +118,31 @@ func get_normalized_stars_positions()-> Array[Vector2]:
 			if not sector.is_revealed:
 				continue
 			for indicator: StarIndicator in sector.star_indicators:
-				var pos: Vector2 = Vector2(
-					remap(indicator.global_position.x - global_position.x,
-						 0, size.x, 0, 1),
-					remap(indicator.global_position.y - global_position.y,
-						0, size.y, 0, 1)
-				)
+				var pos: Vector2 = _map.get_indicator_normalized_position(indicator)
 				positions.append(pos)
 	return positions
 
 
 
+func _updaterevealed_indicators()-> void:
+	_map.revealed_indicators.clear()
+	var selected_indicator: StarIndicator
+	if not _map.revealed_indicators.is_empty(): 
+		selected_indicator = _map.revealed_indicators[_map.selected_indicator_index]
+	
+	for row: Array in _sectors:
+		for sector: Sector in row:
+			if not sector.is_revealed:
+				continue
+			for indicator: StarIndicator in sector.star_indicators:
+				_map.revealed_indicators.append(indicator)
+				
+	if _map.selected_indicator_index != -1:
+		_map.selected_indicator_index = -1
+		for indicator: StarIndicator in _map.revealed_indicators:
+			_map.selected_indicator_index += 1
+			if indicator == selected_indicator: break
+	print(_map.selected_indicator_index)
 
 
 #

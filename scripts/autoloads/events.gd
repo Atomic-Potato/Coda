@@ -21,6 +21,7 @@ class MapEvents:
 	signal opened(is_opened: bool)
 	signal revealed_sector(normalized_stars_positions: Array[Vector2])
 	signal tab_changed(tab: Tab)
+	signal star_selected(star: Star, normalized_position: Vector2)
 
 class EnergyDashboardEvents:
 	signal launched()

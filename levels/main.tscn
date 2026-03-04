@@ -1,4 +1,4 @@
-[gd_scene load_steps=94 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=97 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -426,6 +426,43 @@ _data = {
 &"effect_launch": SubResource("Animation_m080e")
 }
 
+[sub_resource type="Animation" id="Animation_42es5"]
+resource_name = "flicker_selection"
+length = 0.600003
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Main/SelectionLines:modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0666667, 0.1, 0.133333, 0.166667, 0.197369, 0.230702, 0.264036, 0.297369, 0.326088, 0.359421, 0.392755, 0.426088, 0.495262, 0.528595, 0.561928, 0.595262),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.854902, 0.67451, 0.847059, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_t11aa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Main/SelectionLines:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t11aa"]
+_data = {
+&"RESET": SubResource("Animation_t11aa"),
+&"flicker_selection": SubResource("Animation_42es5")
+}
+
 [sub_resource type="LabelSettings" id="LabelSettings_egc1g"]
 line_spacing = 0.0
 font = ExtResource("32_duofn")
@@ -480,7 +517,7 @@ position = Vector2(128, 96)
 texture = ExtResource("18_nljbn")
 hframes = 23
 
-[node name="Map_SuperComputer" type="Control" parent="Ship" node_paths=PackedStringArray("_drag_hitbox", "_anim_player", "_tabs_manager", "_super_computer_parent", "_super_computer_sprite", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
+[node name="Map_SuperComputer" type="Control" parent="Ship" node_paths=PackedStringArray("_drag_hitbox", "_anim_player", "_tabs_manager", "_super_computer_parent", "_super_computer_sprite", "_screen_bounds", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -494,6 +531,7 @@ _anim_player = NodePath("AnimationPlayer")
 _tabs_manager = NodePath("AnimParent/ScreenTabsManager")
 _super_computer_parent = NodePath("AnimParent")
 _super_computer_sprite = NodePath("AnimParent/Computer")
+_screen_bounds = NodePath("AnimParent/ScreenTabsManager/Sectors")
 _button_computer_left = NodePath("AnimParent/Computer/LeftArrowButton")
 _button_computer_right = NodePath("AnimParent/Computer/RightArrowButton2")
 _button_computer_select = NodePath("AnimParent/Computer/SelectButton")
@@ -681,7 +719,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Sectors" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_map_star", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
+[node name="Sectors" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_map_star", "_map", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
 anchors_preset = 8
@@ -705,6 +743,7 @@ _random_star = ExtResource("24_i3naf")
 _check_view_switcher = NodePath("HBoxContainer/ViewSwitch")
 _anim_player = NodePath("SectorsAnimator")
 _map_star = NodePath("../Star")
+_map = NodePath("../../..")
 _button_computer_left = NodePath("../../Computer/LeftArrowButton")
 _button_computer_right = NodePath("../../Computer/RightArrowButton2")
 _button_computer_select = NodePath("../../Computer/SelectButton")
@@ -767,7 +806,7 @@ layout_mode = 1
 [node name="Sector2" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
 
-[node name="Star" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "lumin_meter", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
+[node name="Star" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_map", "lumin_meter", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
 visible = false
 layout_mode = 1
 anchors_preset = 15
@@ -781,6 +820,7 @@ _anim_player = NodePath("AnimationPlayer")
 _texture_rect = NodePath("Texture/StarTexture")
 _label_name = NodePath("Texture/Name")
 _label_info = NodePath("Texture/STAR")
+_map = NodePath("../../..")
 lumin_meter = NodePath("../../../../LuminIndicator")
 _button_computer_left = NodePath("../../Computer/LeftArrowButton")
 _button_computer_right = NodePath("../../Computer/RightArrowButton2")
@@ -1274,7 +1314,7 @@ libraries = {
 &"": SubResource("AnimationLibrary_nljbn")
 }
 
-[node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary", "_screen_area")]
+[node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary", "_screen_area", "_selection_line", "_selection_anim")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1287,6 +1327,13 @@ _label_main = NodePath("Main")
 _label_secondary = NodePath("Secondary2/Secondary")
 _screen_area = NodePath("Main")
 _teeny_tiny_star = ExtResource("23_vg6jq")
+_selection_line = [NodePath("Main/SelectionLines/left"), NodePath("Main/SelectionLines/right"), NodePath("Main/SelectionLines/up"), NodePath("Main/SelectionLines/down")]
+_selection_anim = NodePath("SelectionAnimator")
+
+[node name="SelectionAnimator" type="AnimationPlayer" parent="Ship/Computer"]
+libraries = {
+&"": SubResource("AnimationLibrary_t11aa")
+}
 
 [node name="computer" type="TextureRect" parent="Ship/Computer"]
 layout_mode = 1
@@ -1312,6 +1359,34 @@ offset_bottom = 186.0
 label_settings = ExtResource("17_iwo8l")
 autowrap_mode = 3
 clip_text = true
+
+[node name="SelectionLines" type="Control" parent="Ship/Computer/Main"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="left" type="Line2D" parent="Ship/Computer/Main/SelectionLines"]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+default_color = Color(0.854902, 0.67451, 0.847059, 1)
+
+[node name="right" type="Line2D" parent="Ship/Computer/Main/SelectionLines"]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+default_color = Color(0.854902, 0.67451, 0.847059, 1)
+
+[node name="up" type="Line2D" parent="Ship/Computer/Main/SelectionLines"]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+default_color = Color(0.854902, 0.67451, 0.847059, 1)
+
+[node name="down" type="Line2D" parent="Ship/Computer/Main/SelectionLines"]
+points = PackedVector2Array(0, 0, 0, 0)
+width = 1.0
+default_color = Color(0.854902, 0.67451, 0.847059, 1)
 
 [node name="Secondary2" type="TextureRect" parent="Ship/Computer"]
 layout_mode = 1
