@@ -33,12 +33,12 @@ func _reveal()-> void:
 			str(neighbors_count) + '*' if star_indicators.size() > 0 \
 			else str(neighbors_count)
 		_anim_player.play(ANIM_SECTOR_NEIGHBOR_FLASH)
-	on_reveal.emit(neighbors_count)
 	for indicator: StarIndicator in star_indicators:
 		indicator.position += _get_rand_offset()
 		add_child(indicator)
 	if is_toggle_on_reveal:
 		toggle_neighbors_view(true)
+	on_reveal.emit(neighbors_count)
 
 func _is_can_reveal()-> bool:
 	return GlobalInfo.energy_count > 0 \

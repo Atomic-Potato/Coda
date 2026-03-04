@@ -22,6 +22,7 @@ func _ready():
 	
 	Events.energy_dashboard.launch_ended.connect(_clear_main)
 	Events.map.tab_changed.connect(_on_map_tab_changed)
+	Events.map.revealed_sector.connect(_show_tiny_stars)
 	_blink()
 
 func _clear_main()-> void: _write_text(_label_main, "", false)
@@ -83,7 +84,13 @@ func _blink()->void:
 func _on_map_tab_changed(tab: Tab)-> void:
 	if not tab is MapSectors: return
 	tab = tab as MapSectors
-	for point: Vector2 in tab.get_normalized_stars_positions():
+	_show_tiny_stars(tab.get_normalized_stars_positions())
+
+func _show_tiny_stars(normalized_positions: Array[Vector2])-> void:
+	for child: TeenyTinyStar in _screen_area.get_children():
+		child.queue_free()
+	for point: Vector2 in normalized_positions:
 		var star: TeenyTinyStar = _teeny_tiny_star.instantiate()
 		_screen_area.add_child(star)
 		star.position = point * _screen_area.size
+	
