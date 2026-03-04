@@ -1,4 +1,4 @@
-[gd_scene load_steps=91 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=94 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -32,8 +32,11 @@
 [ext_resource type="Animation" uid="uid://b2yoo5eaamgni" path="res://graphics/animations/open_properties.anim" id="26_vpyym"]
 [ext_resource type="Script" uid="uid://bpd7275v1b3si" path="res://scripts/components/tabs/tab_cable.gd" id="27_vg6jq"]
 [ext_resource type="Texture2D" uid="uid://jkqvwsiikg4g" path="res://graphics/ship/small_computer/secondary_screen.png" id="29_raj2e"]
+[ext_resource type="Texture2D" uid="uid://d3g1mwjpyqiva" path="res://graphics/ship/time_scope/time_scope.png" id="30_nfkfq"]
 [ext_resource type="Texture2D" uid="uid://dtiu1cx0v0hdu" path="res://graphics/ship/super_computer/cable_endpoint2.png" id="30_vg6jq"]
+[ext_resource type="Texture2D" uid="uid://bij2rgximsswb" path="res://graphics/ship/guide/guide_dock.png" id="31_42es5"]
 [ext_resource type="Texture2D" uid="uid://c53llpnicb8v2" path="res://graphics/ship/super_computer/cable_endpoint1.png" id="31_tbigj"]
+[ext_resource type="Texture2D" uid="uid://s0cmr524q03v" path="res://graphics/ship/guide/guide.png" id="32_42es5"]
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="32_duofn"]
 [ext_resource type="Texture2D" uid="uid://cpbumr4c87th1" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_front.png" id="32_f1mgo"]
 [ext_resource type="Texture2D" uid="uid://d6pwgh0k6fih" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_underlay.png" id="33_05fi1"]
@@ -344,12 +347,6 @@ animations = [{
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_66hhv"]
 load_path = "res://.godot/imported/cable_endpoint1.png-f0c83d129587c405fb211d24ec89fa4d.ctex"
 
-[sub_resource type="LabelSettings" id="LabelSettings_egc1g"]
-line_spacing = 0.0
-font = ExtResource("32_duofn")
-font_size = 13
-font_color = Color(0.854902, 0.67451, 0.847059, 1)
-
 [sub_resource type="Animation" id="Animation_nljbn"]
 length = 0.001
 tracks/0/type = "value"
@@ -428,6 +425,12 @@ _data = {
 &"RESET": SubResource("Animation_nljbn"),
 &"effect_launch": SubResource("Animation_m080e")
 }
+
+[sub_resource type="LabelSettings" id="LabelSettings_egc1g"]
+line_spacing = 0.0
+font = ExtResource("32_duofn")
+font_size = 13
+font_color = Color(0.854902, 0.67451, 0.847059, 1)
 
 [node name="main" type="Node"]
 
@@ -886,25 +889,6 @@ offset_bottom = 108.15
 theme = ExtResource("12_c7dyn")
 text = "DEPRECATED"
 
-[node name="TeenyTinyStar" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" instance=ExtResource("23_vg6jq")]
-layout_mode = 1
-offset_left = 221.5
-offset_top = 81.5
-offset_right = 221.5
-offset_bottom = 81.5
-
-[node name="TeenyTinyStar2" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" instance=ExtResource("23_vg6jq")]
-offset_left = 229.5
-offset_top = 74.5
-offset_right = 229.5
-offset_bottom = 74.5
-
-[node name="TeenyTinyStar3" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" instance=ExtResource("23_vg6jq")]
-offset_left = 240.5
-offset_top = 101.5
-offset_right = 240.5
-offset_bottom = 101.5
-
 [node name="Screen" type="AnimatedSprite2D" parent="Ship/Map_SuperComputer/AnimParent"]
 position = Vector2(128, 72.5)
 sprite_frames = SubResource("SpriteFrames_lajhm")
@@ -1150,7 +1134,7 @@ texture = SubResource("CompressedTexture2D_66hhv")
 stretch_mode = 2
 flip_v = true
 
-[node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary", "_screen_area")]
+[node name="GuideBase" type="Control" parent="Ship"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1158,74 +1142,60 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("17_fd7wu")
-_label_main = NodePath("Main")
-_label_secondary = NodePath("Secondary2/Secondary")
-_screen_area = NodePath("Main")
-_teeny_tiny_star = ExtResource("23_vg6jq")
 
-[node name="computer" type="TextureRect" parent="Ship/Computer"]
+[node name="TextureRect" type="TextureRect" parent="Ship/GuideBase"]
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
+anchors_preset = 2
 anchor_top = 1.0
-anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -60.0
-offset_top = -46.0
-grow_horizontal = 0
+offset_top = -25.0
+offset_right = 59.0
 grow_vertical = 0
-mouse_filter = 2
-texture = ExtResource("5_tbigj")
+texture = ExtResource("31_42es5")
 stretch_mode = 2
 
-[node name="Main" type="Label" parent="Ship/Computer"]
-layout_mode = 0
-offset_left = 203.0
-offset_top = 154.0
-offset_right = 248.0
-offset_bottom = 186.0
-label_settings = ExtResource("17_iwo8l")
-autowrap_mode = 3
-clip_text = true
-
-[node name="Secondary2" type="TextureRect" parent="Ship/Computer"]
+[node name="TimeScope" type="Control" parent="Ship"]
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -33.0
-offset_right = 17.0
-offset_bottom = 45.0
-grow_vertical = 2
-texture = ExtResource("29_raj2e")
-stretch_mode = 3
-
-[node name="Secondary" type="Label" parent="Ship/Computer/Secondary2"]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
+anchors_preset = 15
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -3.0
-offset_top = -35.0
-offset_right = 67.0
-offset_bottom = -22.0
-grow_horizontal = 0
+anchor_bottom = 1.0
+grow_horizontal = 2
 grow_vertical = 2
-rotation = 1.5708
-theme = ExtResource("12_c7dyn")
-theme_override_constants/line_spacing = 3470
-text = "sample"
-label_settings = SubResource("LabelSettings_egc1g")
-horizontal_alignment = 1
-autowrap_mode = 3
+mouse_filter = 2
 
-[node name="Control" type="Control" parent="Ship/Computer"]
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="TextureRect" type="TextureRect" parent="Ship/TimeScope"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -59.0
+offset_right = 57.0
+offset_bottom = -24.0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("30_nfkfq")
+stretch_mode = 2
+
+[node name="GuideBook" type="Control" parent="Ship"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Ship/GuideBook"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = -26.0
+offset_right = 37.0
+grow_vertical = 0
+texture = ExtResource("32_42es5")
+stretch_mode = 2
 
 [node name="EnergyDashboard" type="Control" parent="Ship" node_paths=PackedStringArray("_anim_player", "_label_energy", "_label_cores", "_button_launch")]
 layout_mode = 1
@@ -1248,9 +1218,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -68.5
+offset_left = -69.0
 offset_top = -39.0
-offset_right = 68.5
+offset_right = 68.0
 grow_horizontal = 2
 grow_vertical = 0
 texture = ExtResource("33_m7o5q")
@@ -1303,6 +1273,83 @@ text = "launch"
 libraries = {
 &"": SubResource("AnimationLibrary_nljbn")
 }
+
+[node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary", "_screen_area")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("17_fd7wu")
+_label_main = NodePath("Main")
+_label_secondary = NodePath("Secondary2/Secondary")
+_screen_area = NodePath("Main")
+_teeny_tiny_star = ExtResource("23_vg6jq")
+
+[node name="computer" type="TextureRect" parent="Ship/Computer"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -46.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("5_tbigj")
+stretch_mode = 2
+
+[node name="Main" type="Label" parent="Ship/Computer"]
+layout_mode = 0
+offset_left = 203.0
+offset_top = 154.0
+offset_right = 248.0
+offset_bottom = 186.0
+label_settings = ExtResource("17_iwo8l")
+autowrap_mode = 3
+clip_text = true
+
+[node name="Secondary2" type="TextureRect" parent="Ship/Computer"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -44.0
+offset_right = 17.0
+offset_bottom = 34.0
+grow_vertical = 2
+texture = ExtResource("29_raj2e")
+stretch_mode = 3
+
+[node name="Secondary" type="Label" parent="Ship/Computer/Secondary2"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -35.0
+offset_right = 67.0
+offset_bottom = -22.0
+grow_horizontal = 0
+grow_vertical = 2
+rotation = 1.5708
+theme = ExtResource("12_c7dyn")
+theme_override_constants/line_spacing = 3470
+text = "sample"
+label_settings = SubResource("LabelSettings_egc1g")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Control" type="Control" parent="Ship/Computer"]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="LuminIndicator" type="Control" parent="Ship" node_paths=PackedStringArray("_small_light", "_big_light", "_button")]
 layout_mode = 1
