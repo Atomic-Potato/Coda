@@ -23,6 +23,7 @@ layout_mode = 0
 offset_right = 10.0
 offset_bottom = 11.0
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2edwm")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_ptmkj")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_ptmkj")
 theme_override_styles/hover = SubResource("StyleBoxTexture_rytug")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ptmkj")

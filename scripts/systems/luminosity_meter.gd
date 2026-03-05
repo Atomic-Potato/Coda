@@ -24,6 +24,7 @@ signal star_changed
 var star: Star:
 	set(v):
 		star = v
+		if not v: _button.toggle_disabled(false)
 		star_changed.emit()
 
 var _is_panicing: bool
@@ -58,14 +59,17 @@ func _adjust_lights()-> void:
 			state = State.SCANNED
 			_small_light.set_brightness(1)
 			_adjust_big_light_brightness(2.25)
+			_button.toggle_disabled(true)
 		else: 
 			state = State.READY
 			_small_light.blink()
 			_big_light.set_brightness(0)
+			_button.toggle_disabled(false)
 	else:
 		state = State.SCANNED
 		_small_light.set_brightness(1)
 		_adjust_big_light_brightness()
+		_button.toggle_disabled(true)
 
 func _adjust_big_light_brightness(time: float = .25)-> void:
 	match star.lumin:

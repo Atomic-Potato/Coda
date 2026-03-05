@@ -19,8 +19,6 @@ var star: Star:
 		star = v
 		if visible: lumin_meter.star = v
 		_star_changed.emit()
-		_set_star_texture()
-		_update_select_visibility()
 
 var indicators: Array[StarIndicator]
 
@@ -41,6 +39,7 @@ func _ready():
 func on_show_tab()-> void:
 	_update_arrows_visiblity()
 	_update_select_visibility()
+	_set_star_texture()
 	lumin_meter.star = star
 
 func on_hide_tab()-> void:
@@ -53,9 +52,8 @@ func _set_star_texture()-> void:
 		_label_name.text = "#####"
 		_label_info.text = "NO STAR\nSELECTED"
 		_texture_rect.texture = null
-	else:
-		if star.is_explored: _label_name.text = star.name
-		_label_name.text = star.name
+	else: 
+		_label_name.text = star.name if star.is_explored else "???"
 		_label_info.text = "" 
 		_texture_rect.texture = star.texture_medium_variant
 
