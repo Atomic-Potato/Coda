@@ -20,7 +20,7 @@ class MapEvents:
 	signal ready() # called when the script is ready
 	signal opened(is_opened: bool)
 	signal revealed_sector(normalized_stars_positions: Array[Vector2])
-	signal tab_changed(tab: Tab)
+	signal tab_changed(tab: Tab, previous_tab: Tab)
 	signal star_selected(star: Star, normalized_position: Vector2)
 
 class EnergyDashboardEvents:

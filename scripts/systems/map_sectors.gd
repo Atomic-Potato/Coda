@@ -95,9 +95,9 @@ func _switch_view(toggle_on: bool)-> void:
 
 func _on_sector_revealed(neighbors: int)-> void:
 	_flash_view_button(neighbors)
-	_updaterevealed_indicators()
+	_update_revealed_indicators()
 	Events.map.revealed_sector.emit(
-		get_normalized_stars_positions()
+		_map.get_normalized_stars_positions()
 	)
 
 func _flash_view_button(neighbors: int)-> void:
@@ -111,20 +111,8 @@ func _select_star(star: Star, indicator: StarIndicator)-> void:
 	Events.map.star_selected.emit(star, 
 		_map.get_indicator_normalized_position(indicator))
 
-func get_normalized_stars_positions()-> Array[Vector2]:
-	var positions: Array[Vector2]
-	for row: Array in _sectors:
-		for sector: Sector in row:
-			if not sector.is_revealed:
-				continue
-			for indicator: StarIndicator in sector.star_indicators:
-				var pos: Vector2 = _map.get_indicator_normalized_position(indicator)
-				positions.append(pos)
-	return positions
 
-
-
-func _updaterevealed_indicators()-> void:
+func _update_revealed_indicators()-> void:
 	_map.revealed_indicators.clear()
 	var selected_indicator: StarIndicator
 	if not _map.revealed_indicators.is_empty(): 

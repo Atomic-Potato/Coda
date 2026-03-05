@@ -24,6 +24,7 @@ func _ready():
 
 func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 	if tab == current_active_tab: return
+	var previous_tab: Tab = current_active_tab
 	if not tab or not tab_cable:
 		if current_active_tab: 
 			current_active_tab.on_hide_tab()
@@ -45,7 +46,7 @@ func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 		_screen_sprite.play(ANIM_TAB_SWITCH)
 		await _screen_sprite.animation_finished
 		_screen_sprite.hide()
-	Events.map.tab_changed.emit(tab)
+	Events.map.tab_changed.emit(tab, previous_tab)
 
 func toggle_buttons_activity(toggle_on: bool)-> void:
 	for cable: TabCable in _tab_cables:

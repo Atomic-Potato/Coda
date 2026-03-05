@@ -34,9 +34,8 @@ func _ready():
 	_button_computer_right.button_down.connect(_show_next_star)
 
 func on_show_tab()-> void:
-	print('TODO: Activate star map button based on discovered sectors stars')
-	_button_computer_left.toggle_disabled(false)
-	_button_computer_right.toggle_disabled(false)
+	_update_arrows_visiblity()
+	_update_select_visibility()
 
 func _set_star_texture()-> void:
 	if not star: 
@@ -55,7 +54,23 @@ func _toggle_properties_visbility(toggle_on: bool)-> void:
 	if toggle_on: _anim_player.play(ANIM_OPEN_PROPERTIES)
 	else: _anim_player.play(ANIM_OPEN_PROPERTIES, -1.0, -1.0, true)
 
+func _update_arrows_visiblity()-> void:
+	if not visible: return
+	if not star or _map.revealed_indicators.is_empty():
+		_button_computer_left.toggle_disabled(true)
+		_button_computer_right.toggle_disabled(true)
+		return
+	if _map.selected_indicator_index == 0:
+		_button_computer_left.toggle_disabled(true)
+	else:
+		_button_computer_left.toggle_disabled(false)
+	if _map.selected_indicator_index >= _map.revealed_indicators.size() - 1:
+		_button_computer_right.toggle_disabled(true)
+	else:
+		_button_computer_right.toggle_disabled(false)
+
 func _update_select_visibility()-> void:
+	if not visible: return
 	if GlobalInfo.star == star or GlobalInfo.destination_star == star or star == null:
 		_button_computer_select.toggle_disabled(true)
 	else: _button_computer_select.toggle_disabled(false)
@@ -75,6 +90,7 @@ func _on_star_reached()-> void:
 	_update_select_visibility()
 
 func _show_next_star():
+	if not visible: return
 	if _map.selected_indicator_index + 1 >= _map.revealed_indicators.size()\
 		and not _map.revealed_indicators.is_empty(): 
 		return
@@ -82,8 +98,10 @@ func _show_next_star():
 	var ind: StarIndicator = _map.revealed_indicators[_map.selected_indicator_index]
 	star = ind.star
 	Events.map.star_selected.emit(star, _map.get_indicator_normalized_position(ind))
+	_update_arrows_visiblity()
 
 func _show_prev_star():
+	if not visible: return
 	if _map.selected_indicator_index -1 < 0 \
 		and not _map.revealed_indicators.is_empty(): 
 		return
@@ -91,3 +109,4 @@ func _show_prev_star():
 	var ind: StarIndicator = _map.revealed_indicators[_map.selected_indicator_index]
 	star = ind.star
 	Events.map.star_selected.emit(star, _map.get_indicator_normalized_position(ind))
+	_update_arrows_visiblity()

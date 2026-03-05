@@ -77,3 +77,10 @@ func get_indicator_normalized_position(indicator: StarIndicator)-> Vector2:
 		remap(indicator.global_position.y - _screen_bounds.global_position.y,
 			0, _screen_bounds.size.y, 0, 1)
 	)
+
+func get_normalized_stars_positions()-> Array[Vector2]:
+	var positions: Array[Vector2]
+	for indicator: StarIndicator in revealed_indicators:
+		var pos: Vector2 = get_indicator_normalized_position(indicator)
+		positions.append(pos)
+	return positions

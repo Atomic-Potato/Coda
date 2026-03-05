@@ -17,8 +17,10 @@ const DOWN: int = 3
 @export var _selection_line: Array[Line2D]
 @export var _selection_margin: int = 3
 @export var _selection_anim: AnimationPlayer
+@export var _visuals_parent: Control
 
 var _is_blink: bool = true
+var _stars_normalized_positions: Array[Vector2]
 
 func _ready():
 	_label_main.text = ""
@@ -31,8 +33,8 @@ func _ready():
 	
 	Events.energy_dashboard.launch_ended.connect(_clear_main)
 	Events.map.tab_changed.connect(_on_map_tab_changed)
-	Events.map.revealed_sector.connect(_show_tiny_stars)
 	Events.map.star_selected.connect(_on_star_selected)
+	Events.map.revealed_sector.connect(_on_reavled_sector)
 	_blink()
 
 func _clear_main()-> void: _write_text(_label_main, "", false)
@@ -91,38 +93,48 @@ func _blink()->void:
 			_label_main.text = _label_main.text.trim_suffix("|")
 			await get_tree().create_timer(_caret_delay).timeout
 
-func _on_map_tab_changed(tab: Tab)-> void:
-	if not tab is MapSectors: return
-	tab = tab as MapSectors
-	_show_tiny_stars(tab.get_normalized_stars_positions())
+func _on_reavled_sector(stars_normalized_positions: Array[Vector2])-> void:
+	_stars_normalized_positions = stars_normalized_positions
+	_show_tiny_stars()
 
-func _show_tiny_stars(normalized_positions: Array[Vector2])-> void:
-	for child in _screen_area.get_children():
+func _on_map_tab_changed(tab: Tab, prev_tab: Tab)-> void:
+	if not (tab is MapSectors or tab is MapStar): 
+		_visuals_parent.hide()
+		_label_main.self_modulate.a = 1
+		return
+	_visuals_parent.show()
+	_label_main.self_modulate.a = 0
+	_show_tiny_stars()
+	_selection_anim.play('flicker_selection', -1, 2)
+
+func _show_tiny_stars()-> void:
+	for child in _visuals_parent.get_children():
 		if child is TeenyTinyStar: child.queue_free()
-	for point: Vector2 in normalized_positions:
+	for point: Vector2 in _stars_normalized_positions:
 		var star: TeenyTinyStar = _teeny_tiny_star.instantiate()
-		_screen_area.add_child(star)
-		_screen_area.move_child(star, 0)
-		star.position = point * _screen_area.size
+		_visuals_parent.add_child(star)
+		_visuals_parent.move_child(star, 0)
+		star.position = Vector2i(point * _screen_area.size)
 	
 func _on_star_selected(star: Star, normalized_position: Vector2)-> void:
-	var pos: Vector2 = normalized_position * _screen_area.size + Vector2(.5, .5)
-	var pos_end: Vector2 = Vector2(pos.x, pos.y)
+	var pos: Vector2i = normalized_position * _screen_area.size + Vector2.ONE
 	
 	_selection_line[LEFT].set_point_position(0, Vector2(0, pos.y))
 	_selection_line[LEFT].set_point_position(1, 
-		Vector2(pos_end.x - _selection_margin + .5, pos_end.y))
+		Vector2i(pos.x - _selection_margin + .5, pos.y))
+	
+	print(pos, ' ', _selection_line[LEFT].points[1])
 	
 	_selection_line[RIGHT].set_point_position(0, Vector2(_screen_area.size.x, pos.y))
 	_selection_line[RIGHT].set_point_position(1,
-		Vector2(pos_end.x + _selection_margin - .5, pos_end.y))
+		Vector2i(pos.x + _selection_margin - .5, pos.y))
 	
 	_selection_line[UP].set_point_position(0, Vector2(pos.x, 0))
 	_selection_line[UP].set_point_position(1,
-		Vector2(pos_end.x, pos_end.y - _selection_margin + .5))
+		Vector2i(pos.x, pos.y - _selection_margin + .5))
 	
 	_selection_line[DOWN].set_point_position(0, Vector2(pos.x, _screen_area.size.y))
 	_selection_line[DOWN].set_point_position(1,
-		Vector2(pos_end.x, pos_end.y + _selection_margin - .5))
+		Vector2i(pos.x, pos.y + _selection_margin - .5))
 	
 	_selection_anim.play('flicker_selection', -1, 2)
