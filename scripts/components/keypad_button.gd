@@ -4,16 +4,22 @@ class_name KeypadButton extends Button
 
 
 @export var can_panic: bool = true
-
-@export_category('No touchy!')
 @export var value: int
 
 var _is_panicing: bool
 signal key_pressed(KeypadButton)
 
+var _is_mouse_hover: bool
+
 func _ready():
 	Events.panic.connect(_panic)
 	pressed.connect(func(): key_pressed.emit(self))
+	mouse_entered.connect(func(): _is_mouse_hover = true)
+	mouse_exited.connect(func(): _is_mouse_hover = false)
+
+
+func _process(_delta):
+	_on_mouse_hover()
 
 func _panic(toggled_on: bool) -> void:
 	if not can_panic: return
@@ -38,6 +44,20 @@ func _run_panic_loop() -> void:
 		await get_tree().create_timer(randf_range(0, 0.75)).timeout
 		if not _is_panicing: break
 		set_pressed_no_signal(false)
+
+func _on_mouse_hover()-> void:
+	if _is_mouse_hover:
+		if Input.is_action_pressed("tap_alt"):
+			toggle_mode = true
+			button_pressed = true
+		elif Input.is_action_just_released("tap_alt"):
+			toggle_mode = true
+			button_pressed = true
+			pressed.emit()
+		else:
+			toggle_mode = false
+	else:
+		toggle_mode = false
 
 func _gui_input(event):
 	if event is InputEventMouseButton:
