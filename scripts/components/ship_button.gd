@@ -49,7 +49,6 @@ func _gui_input(event):
 			button.button_pressed = true
 			button.pressed.emit()
 		else:
-			print(name)
 			button.toggle_mode = false
 
 func toggle_disabled(toggled_on: bool)-> void:
