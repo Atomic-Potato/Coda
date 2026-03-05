@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cmydwxtpofgeo"
-path="res://.godot/imported/switch.png-6946ac7d02da6282a566783fd033eec2.ctex"
+uid="uid://bc1ncovtwuae2"
+path="res://.godot/imported/switch1.png-43dea5594b36b200e50022fa0bd05e68.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://graphics/ship/switch.png"
-dest_files=["res://.godot/imported/switch.png-6946ac7d02da6282a566783fd033eec2.ctex"]
+source_file="res://graphics/ship/buttons/switch1.png"
+dest_files=["res://.godot/imported/switch1.png-43dea5594b36b200e50022fa0bd05e68.ctex"]
 
 [params]
 

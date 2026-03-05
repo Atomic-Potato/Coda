@@ -123,8 +123,6 @@ func _on_star_selected(star: Star, normalized_position: Vector2)-> void:
 	_selection_line[LEFT].set_point_position(1, 
 		Vector2i(pos.x - _selection_margin + .5, pos.y))
 	
-	print(pos, ' ', _selection_line[LEFT].points[1])
-	
 	_selection_line[RIGHT].set_point_position(0, Vector2(_screen_area.size.x, pos.y))
 	_selection_line[RIGHT].set_point_position(1,
 		Vector2i(pos.x + _selection_margin - .5, pos.y))

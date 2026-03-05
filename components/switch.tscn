@@ -1,18 +1,18 @@
-[gd_scene load_steps=2 format=3 uid="uid://rp403x3rsouj"]
+[gd_scene load_steps=3 format=3 uid="uid://rp403x3rsouj"]
 
-[ext_resource type="Texture2D" uid="uid://cmydwxtpofgeo" path="res://graphics/ship/switch.png" id="1_3y2ws"]
+[ext_resource type="Theme" uid="uid://bfi7647d1sw1h" path="res://graphics/ui_themes/main_theme.tres" id="1_3y2ws"]
+[ext_resource type="Script" uid="uid://c57jwpma85l3u" path="res://scripts/components/ship_button.gd" id="1_yn82c"]
 
-[node name="switch" type="TextureRect"]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -5.0
-offset_top = -5.5
-offset_right = 5.0
-offset_bottom = 5.5
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("1_3y2ws")
-stretch_mode = 2
+[node name="ShipSwitch" type="Control"]
+custom_minimum_size = Vector2(10, 11)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 10.0
+offset_bottom = 11.0
+script = ExtResource("1_yn82c")
+
+[node name="CheckButton" type="CheckButton" parent="."]
+layout_mode = 1
+offset_right = 10.0
+offset_bottom = 11.0
+theme = ExtResource("1_3y2ws")

@@ -720,6 +720,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Sectors" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_sectors_grid", "_check_view_switcher", "_anim_player", "_map_star", "_map", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
+visible = false
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
 anchors_preset = 8
@@ -735,7 +736,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("21_iivgo")
-_random_stars_lumin_range = 4
+_random_stars_lumin_range = 3
 _sectors_grid = NodePath("SectorsContainer")
 _sector_scene = ExtResource("21_3yxmn")
 _star_indicator_scene = ExtResource("23_o6dmv")
@@ -806,8 +807,7 @@ layout_mode = 1
 [node name="Sector2" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Sectors/SectorsContainer" instance=ExtResource("21_3yxmn")]
 layout_mode = 2
 
-[node name="Star" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_map", "lumin_meter", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
-visible = false
+[node name="Star" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_map", "lumin_meter", "_label_lumin_state", "_label_dial_state", "_label_scope_state", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -822,6 +822,9 @@ _label_name = NodePath("Texture/Name")
 _label_info = NodePath("Texture/STAR")
 _map = NodePath("../../..")
 lumin_meter = NodePath("../../../../LuminIndicator")
+_label_lumin_state = NodePath("Lumin/state")
+_label_dial_state = NodePath("Dial/state")
+_label_scope_state = NodePath("TimeScope/state")
 _button_computer_left = NodePath("../../Computer/LeftArrowButton")
 _button_computer_right = NodePath("../../Computer/RightArrowButton2")
 _button_computer_select = NodePath("../../Computer/SelectButton")
@@ -832,25 +835,16 @@ libraries = {
 }
 
 [node name="Texture" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
-custom_minimum_size = Vector2(126, 95)
+custom_minimum_size = Vector2(86, 95)
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_left = 65.0
 offset_top = -71.0
-offset_right = 191.0
+offset_right = 151.0
 offset_bottom = 24.0
 grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Texture"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.176471, 0.0862745, 0.172549, 0)
 
 [node name="StarTexture" type="TextureRect" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Texture"]
 layout_mode = 1
@@ -890,46 +884,89 @@ theme = ExtResource("12_c7dyn")
 text = "###"
 horizontal_alignment = 1
 
-[node name="DEPRECATED" type="VBoxContainer" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
-visible = false
+[node name="Lumin" type="VBoxContainer" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -102.0
+offset_top = 31.0
+offset_right = -70.0
+offset_bottom = 55.0
+grow_horizontal = 0
+theme_override_constants/separation = 0
+
+[node name="Lumin" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Lumin"]
+layout_mode = 2
+theme = ExtResource("12_c7dyn")
+text = "LUMIN"
+horizontal_alignment = 1
+
+[node name="state" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Lumin"]
+layout_mode = 2
+theme = ExtResource("12_c7dyn")
+theme_override_font_sizes/font_size = 13
+text = "..."
+horizontal_alignment = 1
+
+[node name="Dial" type="VBoxContainer" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
 layout_mode = 1
 anchors_preset = 6
 anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -47.0
-offset_top = -22.0
-offset_right = -7.0
-offset_bottom = 22.0
+offset_left = -102.0
+offset_top = -35.5
+offset_right = -70.0
+offset_bottom = -11.5
 grow_horizontal = 0
 grow_vertical = 2
+theme_override_constants/separation = 0
 
-[node name="Lumin" type="Button" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/DEPRECATED"]
+[node name="title" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Dial"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
-text = "LUMIN"
+text = "DIAL"
+horizontal_alignment = 1
 
-[node name="Signal" type="Button" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/DEPRECATED"]
+[node name="state" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Dial"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
-text = "SIGNAL"
+theme_override_font_sizes/font_size = 13
+text = "..."
+horizontal_alignment = 1
 
-[node name="Time" type="Button" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/DEPRECATED"]
+[node name="TimeScope" type="VBoxContainer" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -102.0
+offset_top = -102.0
+offset_right = -70.0
+offset_bottom = -78.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 0
+
+[node name="title" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/TimeScope"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
-text = "TIME"
+text = "SCOPE"
+horizontal_alignment = 1
 
-[node name="Select" type="Button" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
+[node name="state" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/TimeScope"]
 layout_mode = 2
-offset_left = 98.0
-offset_top = 96.15
-offset_right = 138.0
-offset_bottom = 108.15
 theme = ExtResource("12_c7dyn")
-text = "DEPRECATED"
+theme_override_font_sizes/font_size = 13
+text = "..."
+horizontal_alignment = 1
 
 [node name="Screen" type="AnimatedSprite2D" parent="Ship/Map_SuperComputer/AnimParent"]
+visible = false
 position = Vector2(128, 72.5)
 sprite_frames = SubResource("SpriteFrames_lajhm")
 animation = &"tab_switch"
@@ -1435,8 +1472,6 @@ offset_bottom = 40.0
 [node name="LuminIndicator" type="Control" parent="Ship" node_paths=PackedStringArray("_small_light", "_big_light", "_button")]
 layout_mode = 1
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
 mouse_filter = 2
 script = ExtResource("33_mig3l")
 _small_light = NodePath("SmolLight")
@@ -1469,15 +1504,11 @@ texture = ExtResource("32_f1mgo")
 stretch_mode = 3
 
 [node name="Button" parent="Ship/LuminIndicator" instance=ExtResource("34_egc1g")]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -36.0
-offset_top = 40.0
-offset_right = -29.0
-offset_bottom = 46.0
-grow_horizontal = 0
+layout_mode = 0
+offset_left = 3.0
+offset_top = 36.0
+offset_right = 13.0
+offset_bottom = 47.0
 
 [node name="FoneDock" type="Control" parent="Ship" node_paths=PackedStringArray("_label", "_keypad_grid")]
 layout_mode = 1

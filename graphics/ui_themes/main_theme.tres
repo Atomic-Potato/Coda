@@ -1,6 +1,8 @@
-[gd_resource type="Theme" load_steps=10 format=3 uid="uid://bfi7647d1sw1h"]
+[gd_resource type="Theme" load_steps=18 format=3 uid="uid://bfi7647d1sw1h"]
 
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="1_32kx0"]
+[ext_resource type="Texture2D" uid="uid://buv7blnwq4bgr" path="res://graphics/ship/buttons/switch2.png" id="2_0gebf"]
+[ext_resource type="Texture2D" uid="uid://bc1ncovtwuae2" path="res://graphics/ship/buttons/switch1.png" id="3_ct57g"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2h0u0"]
 content_margin_left = 4.0
@@ -33,6 +35,18 @@ border_width_bottom = 1
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8stih"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cfiyp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gjrod"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3o4uv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8cup4"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r75ea"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r5qjl"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ps566"]
 
 [resource]
@@ -60,6 +74,17 @@ Button/styles/hover_pressed = SubResource("StyleBoxEmpty_32kx0")
 Button/styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_2h0u0")
 Button/styles/normal = SubResource("StyleBoxFlat_32kx0")
 Button/styles/pressed = SubResource("StyleBoxEmpty_8stih")
+CheckButton/font_sizes/font_size = 1
+CheckButton/icons/checked = ExtResource("2_0gebf")
+CheckButton/icons/checked_disabled = ExtResource("2_0gebf")
+CheckButton/icons/unchecked = ExtResource("3_ct57g")
+CheckButton/icons/unchecked_disabled = ExtResource("3_ct57g")
+CheckButton/styles/disabled = SubResource("StyleBoxEmpty_cfiyp")
+CheckButton/styles/focus = SubResource("StyleBoxEmpty_gjrod")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_3o4uv")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_8cup4")
+CheckButton/styles/normal = SubResource("StyleBoxEmpty_r75ea")
+CheckButton/styles/pressed = SubResource("StyleBoxEmpty_r5qjl")
 Label/colors/font_color = Color(0.858824, 0.678431, 0.85098, 1)
 Label/fonts/font = ExtResource("1_32kx0")
 TabContainer/font_sizes/font_size = 13

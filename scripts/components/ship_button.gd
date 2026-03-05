@@ -17,7 +17,6 @@ func _ready():
 				break
 	Events.panic.connect(_panic)
 	button.button_down.connect(button_down.emit)
-	pass
 
 func _panic(toggled_on: bool) -> void:
 	if not can_panic: return

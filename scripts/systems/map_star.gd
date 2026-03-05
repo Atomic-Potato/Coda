@@ -9,12 +9,15 @@ const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 @export var _map: Map
 @export_category('Devices')
 @export var lumin_meter: LuminosityMeter
+@export var _label_lumin_state: Label
+@export var _label_dial_state: Label
+@export var _label_scope_state: Label
 
 signal _star_changed
 var star: Star:
 	set(v):
 		star = v
-		lumin_meter.star = v
+		if visible: lumin_meter.star = v
 		_star_changed.emit()
 		_set_star_texture()
 		_update_select_visibility()
@@ -32,10 +35,18 @@ func _ready():
 	Events.global_info.destination_star_changed.connect(_update_select_visibility)
 	_button_computer_left.button_down.connect(_show_prev_star)
 	_button_computer_right.button_down.connect(_show_next_star)
+	lumin_meter.state_changed.connect(_on_lumin_state_changed)
+	
 
 func on_show_tab()-> void:
 	_update_arrows_visiblity()
 	_update_select_visibility()
+	lumin_meter.star = star
+
+func on_hide_tab()-> void:
+	super.on_hide_tab()
+	lumin_meter.star = null
+	print('tab hidden')
 
 func _set_star_texture()-> void:
 	if not star: 
@@ -43,8 +54,7 @@ func _set_star_texture()-> void:
 		_label_info.text = "NO STAR\nSELECTED"
 		_texture_rect.texture = null
 	else:
-		#if star.is_explored: _label_name.text = star.name
-		print('map_star.gd Remove this once done testing')
+		if star.is_explored: _label_name.text = star.name
 		_label_name.text = star.name
 		_label_info.text = "" 
 		_texture_rect.texture = star.texture_medium_variant
@@ -110,3 +120,14 @@ func _show_prev_star():
 	star = ind.star
 	Events.map.star_selected.emit(star, _map.get_indicator_normalized_position(ind))
 	_update_arrows_visiblity()
+
+func _on_lumin_state_changed()-> void:
+	_label_lumin_state.text = str((LuminosityMeter.State.keys())[lumin_meter.state])
+
+
+
+
+
+
+
+#

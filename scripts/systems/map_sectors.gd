@@ -130,7 +130,6 @@ func _update_revealed_indicators()-> void:
 		for indicator: StarIndicator in _map.revealed_indicators:
 			_map.selected_indicator_index += 1
 			if indicator == selected_indicator: break
-	print(_map.selected_indicator_index)
 
 
 #
