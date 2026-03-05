@@ -18,6 +18,7 @@ var star: Star:
 	set(v):
 		star = v
 		if visible: lumin_meter.star = v
+		_set_star_texture()
 		_star_changed.emit()
 
 var indicators: Array[StarIndicator]
@@ -45,7 +46,6 @@ func on_show_tab()-> void:
 func on_hide_tab()-> void:
 	super.on_hide_tab()
 	lumin_meter.star = null
-	print('tab hidden')
 
 func _set_star_texture()-> void:
 	if not star: 
