@@ -1108,9 +1108,8 @@ horizontal_alignment = 1
 visible = false
 position = Vector2(128, 72.5)
 sprite_frames = SubResource("SpriteFrames_lajhm")
-animation = &"tab_switch"
-frame = 3
-frame_progress = 1.0
+animation = &"no_signal"
+frame_progress = 0.435739
 
 [node name="CablesParent" type="Control" parent="Ship/Map_SuperComputer"]
 layout_mode = 1

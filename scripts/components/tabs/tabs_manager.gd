@@ -63,6 +63,7 @@ func toggle_tabs_visibility(visible_on: bool)-> void:
 		cable.tab.visible = visible_on
 
 func _on_map_screen_update()-> void:
+	if _screen_sprite.is_playing(): return
 	_screen_sprite.show()
 	_screen_sprite.play(ANIM_TAB_SWITCH)
 	await _screen_sprite.animation_finished

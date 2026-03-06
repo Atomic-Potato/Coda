@@ -89,7 +89,8 @@ func _on_fone_state_changed()-> void:
 			if state == State.LISTENING:
 				state = State.READY if star else State.DISABLED
 		_:
-			state = State.LISTENING
+			if state == State.RINGING:
+				state = State.LISTENING
 
 func _on_star_changed()-> void:
 	if star:
