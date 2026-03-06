@@ -4,7 +4,7 @@ extends Node
 var global_info: GlobalInfoEvents = GlobalInfoEvents.new()
 var map: MapEvents = MapEvents.new()
 var energy_dashboard: EnergyDashboardEvents = EnergyDashboardEvents.new()
-
+var landline: LandLineEvents = LandLineEvents.new()
 signal panic(toggled_on: bool)
 
 class GlobalInfoEvents:
@@ -22,6 +22,10 @@ class MapEvents:
 	signal revealed_sector(normalized_stars_positions: Array[Vector2])
 	signal tab_changed(tab: Tab, previous_tab: Tab)
 	signal star_selected(star: Star, normalized_position: Vector2)
+	signal updated_screen
+
+class LandLineEvents:
+	signal called_number(number: int)
 
 class EnergyDashboardEvents:
 	signal launched()

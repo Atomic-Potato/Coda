@@ -18,9 +18,12 @@ class_name Fone extends Control
 @export var _keypad: Control
 @export var _keypad_hover_offset: Vector2 = Vector2(0, 6)
 
-var _state: State = State.DOCKED
+signal state_changed
+var state: State:
+	set(v):
+		state = v
+		state_changed.emit()
 enum State{
-	NULL,
 	DOCKED,
 	JUST_GRABED,
 	JUST_RELEASED,
@@ -31,34 +34,35 @@ enum State{
 
 func _ready():
 	_texture_rect.texture = _texture_docked
+	state = State.DOCKED
 
 func _process(_delta):
 	_select_state()
 	_execute_state_logic()
 
 func _select_state()-> void:
-	if _state == State.DOCKED or _state == State.RELEASED:
+	if state == State.DOCKED or state == State.RELEASED:
 		if Funky.is_mouse_over(_hitbox) and Input.is_action_just_pressed("tap"):
-			_state = State.JUST_GRABED
+			state = State.JUST_GRABED
 	else:
-		if _state == State.JUST_GRABED and Input.is_action_pressed("tap"):
-			_state = State.GRABBED
-		elif _state == State.GRABBED or _state == State.GRABBED_OVER_KEYPAD:
+		if state == State.JUST_GRABED and Input.is_action_pressed("tap"):
+			state = State.GRABBED
+		elif state == State.GRABBED or state == State.GRABBED_OVER_KEYPAD:
 			if Input.is_action_just_released("tap"):
 				if Funky.is_mouse_over(_dock_hitbox):
-					_state = State.DOCKED
+					state = State.DOCKED
 				else:
-					_state = State.JUST_RELEASED
+					state = State.JUST_RELEASED
 			elif Input.is_action_pressed("tap"):
 				if Funky.is_mouse_over(_keypad):
-					_state = State.GRABBED_OVER_KEYPAD
+					state = State.GRABBED_OVER_KEYPAD
 				else:
-					_state = State.GRABBED
+					state = State.GRABBED
 		else:
-			_state = State.RELEASED
+			state = State.RELEASED
 
 func _execute_state_logic()-> void:
-	match _state:
+	match state:
 		State.DOCKED:
 			if not (Input.is_action_just_released("tap") 
 				or get_parent() == _docked_parent):

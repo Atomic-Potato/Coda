@@ -21,6 +21,7 @@ func _ready():
 	_activation_light.set_brightness(0)
 	_screen_sprite.show()
 	_screen_sprite.play(ANIM_NO_SIGNAL)
+	Events.map.updated_screen.connect(_on_map_screen_update)
 
 func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 	if tab == current_active_tab: return
@@ -60,3 +61,9 @@ func toggle_buttons_activity(toggle_on: bool)-> void:
 func toggle_tabs_visibility(visible_on: bool)-> void:
 	for cable: TabCable in _tab_cables:
 		cable.tab.visible = visible_on
+
+func _on_map_screen_update()-> void:
+	_screen_sprite.show()
+	_screen_sprite.play(ANIM_TAB_SWITCH)
+	await _screen_sprite.animation_finished
+	_screen_sprite.hide()

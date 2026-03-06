@@ -7,9 +7,11 @@ const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 @export var _label_name: Label
 @export var _label_info: Label
 @export var _map: Map
+@export var _star_animator: AnimationPlayer
 @export_category('Devices')
 @export var lumin_meter: LuminosityMeter
 @export var _label_lumin_state: Label
+@export var fone_dock: FoneDock
 @export var _label_dial_state: Label
 @export var _label_scope_state: Label
 
@@ -17,7 +19,9 @@ signal _star_changed
 var star: Star:
 	set(v):
 		star = v
-		if visible: lumin_meter.star = v
+		if visible: 
+			lumin_meter.star = v
+			fone_dock.star = v
 		_set_star_texture()
 		_star_changed.emit()
 
@@ -35,6 +39,7 @@ func _ready():
 	_button_computer_left.button_down.connect(_show_prev_star)
 	_button_computer_right.button_down.connect(_show_next_star)
 	lumin_meter.state_changed.connect(_on_lumin_state_changed)
+	fone_dock.state_changed.connect(_on_dock_state_changed)
 	
 
 func on_show_tab()-> void:
@@ -42,10 +47,12 @@ func on_show_tab()-> void:
 	_update_select_visibility()
 	_set_star_texture()
 	lumin_meter.star = star
+	fone_dock.star = star
 
 func on_hide_tab()-> void:
 	super.on_hide_tab()
 	lumin_meter.star = null
+	fone_dock.star = null
 
 func _set_star_texture()-> void:
 	if not star: 
@@ -121,9 +128,20 @@ func _show_prev_star():
 
 func _on_lumin_state_changed()-> void:
 	_label_lumin_state.text = str((LuminosityMeter.State.keys())[lumin_meter.state])
+	
 
-
-
+func _on_dock_state_changed()-> void:
+	var text: String = str(FoneDock.State.find_key(fone_dock.state))
+	match fone_dock.state:
+		FoneDock.State.CALLING:
+			Events.map.updated_screen.emit()
+			_star_animator.play('echo')
+		FoneDock.State.READY, FoneDock.State.DISABLED:
+			_star_animator.play('RESET')
+			if fone_dock.state == FoneDock.State.READY and star.is_signal_echo_scanned:
+				text = 'CALLED'
+			Events.map.updated_screen.emit()
+	_label_dial_state.text = text
 
 
 

@@ -1,7 +1,5 @@
 class_name LuminosityMeter extends Node
 
-
-
 @export var _small_light: Light
 @export var _big_light: Light
 @export var _button: ShipButton
