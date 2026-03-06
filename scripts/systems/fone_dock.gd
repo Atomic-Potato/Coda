@@ -4,6 +4,7 @@ class_name FoneDock extends Control
 @export var _max_numbers_length: int = 3
 @export var _keypad_grid: GridContainer
 @export var fone: Fone
+@export var _light: Light
 
 var _keys: Array[KeypadButton]
 
@@ -24,13 +25,16 @@ var star: Star:
 		star_changed.emit()
 
 func _ready():
-	state = State.DISABLED
-	_label.text = ''
 	for child: KeypadButton in _keypad_grid.get_children(): 
 		_keys.append(child)
 		child.key_pressed.connect(_on_key_pressed)
+	
+	_label.text = ''
 	star_changed.connect(_on_star_changed)
 	fone.state_changed.connect(_on_fone_state_changed)
+	state_changed.connect(_on_state_changed)
+	
+	state = State.DISABLED
 
 func _on_key_pressed(key: KeypadButton)-> void:
 	if not(state == State.READY or state == State.DISABLED):
@@ -92,5 +96,18 @@ func _on_star_changed()-> void:
 		state = State.READY
 	else:
 		state = State.DISABLED
+
+func _on_state_changed()-> void:
+	match state:
+		State.READY:
+			if star and star.is_signal_echo_scanned:
+				_light.set_brightness(1)
+			else:
+				_light.blink()
+		State.DISABLED:
+			_light.set_brightness(0)
+		_:
+			_light.set_brightness(1)
+
 
 #

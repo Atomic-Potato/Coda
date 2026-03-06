@@ -44,7 +44,7 @@ func _ready():
 
 func blink():
 	if is_panicing: return
-	_anim_player.play(ANIM_BLINK)
+	_anim_player.play(ANIM_BLINK, -1, 1.5)
 
 ## Sets the brightness value and stops any animations
 func set_brightness(value: float, interpolate: bool = true, time: float = .25)-> void:

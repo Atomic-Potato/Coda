@@ -996,6 +996,7 @@ theme_override_constants/separation = 0
 [node name="Lumin" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Lumin"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
+theme_override_colors/font_color = Color(0.407843, 0.227451, 0.407843, 1)
 text = "LUMIN"
 horizontal_alignment = 1
 
@@ -1024,6 +1025,7 @@ theme_override_constants/separation = 0
 [node name="title" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Dial"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
+theme_override_colors/font_color = Color(0.407843, 0.227451, 0.407843, 1)
 text = "DIAL"
 horizontal_alignment = 1
 
@@ -1052,6 +1054,7 @@ theme_override_constants/separation = 0
 [node name="title" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/TimeScope"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
+theme_override_colors/font_color = Color(0.407843, 0.227451, 0.407843, 1)
 text = "SCOPE"
 horizontal_alignment = 1
 
@@ -1599,7 +1602,7 @@ offset_top = 36.0
 offset_right = 13.0
 offset_bottom = 47.0
 
-[node name="FoneDock" type="Control" parent="Ship" node_paths=PackedStringArray("_label", "_keypad_grid", "fone")]
+[node name="FoneDock" type="Control" parent="Ship" node_paths=PackedStringArray("_label", "_keypad_grid", "fone", "_light")]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -1609,6 +1612,7 @@ script = ExtResource("36_map8x")
 _label = NodePath("KeypadLabel")
 _keypad_grid = NodePath("Keypad")
 fone = NodePath("FoneDown/Fone")
+_light = NodePath("Light")
 
 [node name="FoneDown" type="Control" parent="Ship/FoneDock"]
 anchors_preset = 0
