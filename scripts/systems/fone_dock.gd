@@ -108,6 +108,10 @@ func _on_state_changed()-> void:
 			_light.set_brightness(0)
 		_:
 			_light.set_brightness(1)
+	if state == State.RINGING:
+		fone.animator.play("ring")
+	else:
+		fone.animator.play('RESET')
 
 
 #
