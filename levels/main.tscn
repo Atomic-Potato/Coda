@@ -1,4 +1,4 @@
-[gd_scene load_steps=107 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=110 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -433,6 +433,43 @@ animations = [{
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_66hhv"]
 load_path = "res://.godot/imported/cable_endpoint1.png-f0c83d129587c405fb211d24ec89fa4d.ctex"
+
+[sub_resource type="Animation" id="Animation_xw4ao"]
+resource_name = "flicker_on"
+length = 1.23334
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SineWave:modulate")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333333, 0.0666667, 0.1, 0.133333, 0.2, 0.266667, 0.3, 0.333333, 0.366667, 0.433333, 0.5, 0.533333, 0.566667, 0.6, 0.666667, 0.766667, 0.8, 0.833333, 0.866667, 0.933333, 1.06667, 1.1, 1.13333, 1.16667, 1.23333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.862745, 0.682353, 0.854902, 1), Color(0.176471, 0.0862745, 0.172549, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.862745, 0.682353, 0.854902, 1), Color(0.176471, 0.0862745, 0.172549, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1), Color(0.176471, 0.0862745, 0.172549, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1), Color(0.176471, 0.0862745, 0.172549, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1), Color(0.176471, 0.0862745, 0.172549, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lajhm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SineWave:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.254902, 0.152941, 0.321569, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jt8kp"]
+_data = {
+&"RESET": SubResource("Animation_lajhm"),
+&"flicker_on": SubResource("Animation_xw4ao")
+}
 
 [sub_resource type="Animation" id="Animation_nljbn"]
 length = 0.001
@@ -1375,7 +1412,7 @@ grow_vertical = 0
 texture = ExtResource("31_42es5")
 stretch_mode = 2
 
-[node name="TimeScope" type="Control" parent="Ship"]
+[node name="TimeScope" type="Control" parent="Ship" node_paths=PackedStringArray("_sine_wave", "_frequency_handle", "_amplitude_handle", "_wave_animator")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1384,6 +1421,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("32_kgj6e")
+_sine_wave = NodePath("BaseTexture/SineWave")
+_frequency_handle = NodePath("FrequencyHandle")
+_amplitude_handle = NodePath("AmplitudeHandle")
+_wave_animator = NodePath("BaseTexture/WaveAnimator")
 
 [node name="BackTexture" type="TextureRect" parent="Ship/TimeScope"]
 layout_mode = 1
@@ -1411,12 +1452,18 @@ texture = ExtResource("30_nfkfq")
 stretch_mode = 2
 
 [node name="SineWave" parent="Ship/TimeScope/BaseTexture" instance=ExtResource("33_jgd10")]
+modulate = Color(0.254902, 0.152941, 0.321569, 1)
 position = Vector2(13, 20)
 amplitude = 9.0
 length = 24.0
-frequency = 0.24
+frequency = 3.14159
 displacement_speed = -1.0
-color = Color(0.254902, 0.152941, 0.321569, 1)
+color = Color(1, 1, 1, 1)
+
+[node name="WaveAnimator" type="AnimationPlayer" parent="Ship/TimeScope/BaseTexture"]
+libraries = {
+&"": SubResource("AnimationLibrary_jt8kp")
+}
 
 [node name="FrequencyHandle" type="HSlider" parent="Ship/TimeScope"]
 layout_mode = 1
@@ -1429,7 +1476,8 @@ offset_right = 50.0
 offset_bottom = -53.0
 grow_vertical = 0
 theme = ExtResource("12_c7dyn")
-value = 100.0
+value = 10.0
+rounded = true
 scrollable = false
 
 [node name="AmplitudeHandle" type="VSlider" parent="Ship/TimeScope"]
@@ -1444,6 +1492,7 @@ offset_bottom = -25.0
 grow_vertical = 0
 theme = ExtResource("12_c7dyn")
 value = 100.0
+rounded = true
 scrollable = false
 
 [node name="GuideBook" type="Control" parent="Ship"]

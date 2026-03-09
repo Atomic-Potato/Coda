@@ -12,16 +12,17 @@ enum Luminosity{
 	NONE, LOW, MEDIUM, HIGH
 }
 
-enum TimeDialation{
-	NONE, LOW, MEDIUM, HIGH
-}
+
 
 @export var name: String
 
 @export_category("Properties")
 @export var lumin: Luminosity
 @export var signal_sfx: AudioStream
-@export var time_dialation: TimeDialation
+@export_range(0, 100)
+var frequency: float
+@export_range(0, 100)
+var amplitude: float
 @export var energy: int
 
 @export_category("Textures")
