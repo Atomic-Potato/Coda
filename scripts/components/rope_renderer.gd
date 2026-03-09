@@ -1,3 +1,6 @@
+# i have followed this blog mainly but modified it quite heavily:
+# https://blog.devgenius.io/verlet-integration-simulating-rope-physics-in-unity-b4f0ffde38fb
+
 class_name RopeRenderer extends Node
 
 class VerletNode:

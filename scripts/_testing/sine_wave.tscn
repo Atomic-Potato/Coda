@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://bs4prcymjab6g"]
+
+[ext_resource type="Script" uid="uid://b6k5owk68a4hv" path="res://scripts/_testing/function_drawer.gd" id="1_rdd6j"]
+
+[node name="SineWave" type="Node2D" node_paths=PackedStringArray("line")]
+script = ExtResource("1_rdd6j")
+line = NodePath("Line2D")
+color = Color(0.858824, 0.678431, 0.85098, 1)
+
+[node name="Line2D" type="Line2D" parent="."]
+points = PackedVector2Array(0, 9.65716, 10.24, 2.80378, 20.48, -6.74149, 30.72, -9.8143, 40.96, -3.46447, 51.2, 6.21158, 61.44, 9.92393, 71.68, 4.10838, 81.92, -5.65159, 92.16, -9.98551, 102.4, -4.73241, 112.64, 5.06425, 122.88, 9.99876, 133.12, 5.33353, 143.36, -4.45239, 153.6, -9.9636, 163.84, -5.90882, 174.08, 3.81898, 184.32, 9.8802, 194.56, 6.45551, 204.8, -3.16707, 215.04, -9.74896, 225.28, -6.97094, 235.52, 2.49984, 245.76, 9.57054, 256, 7.45263)
+width = 1.0
+default_color = Color(0.858824, 0.678431, 0.85098, 1)

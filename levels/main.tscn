@@ -1,4 +1,4 @@
-[gd_scene load_steps=104 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=105 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -41,6 +41,7 @@
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="32_duofn"]
 [ext_resource type="Texture2D" uid="uid://cpbumr4c87th1" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_front.png" id="32_f1mgo"]
 [ext_resource type="Texture2D" uid="uid://d6pwgh0k6fih" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_underlay.png" id="33_05fi1"]
+[ext_resource type="PackedScene" uid="uid://bs4prcymjab6g" path="res://scripts/_testing/sine_wave.tscn" id="33_jgd10"]
 [ext_resource type="Texture2D" uid="uid://demmvamh5bvhb" path="res://graphics/ship/energy_dashboard/energy_dashboard.png" id="33_m7o5q"]
 [ext_resource type="Script" uid="uid://o4t3dwrogpgg" path="res://scripts/systems/luminosity_meter.gd" id="33_mig3l"]
 [ext_resource type="PackedScene" uid="uid://cox56tmwpjmwt" path="res://components/buttons/button.tscn" id="34_egc1g"]
@@ -1393,6 +1394,14 @@ grow_vertical = 0
 mouse_filter = 2
 texture = ExtResource("30_nfkfq")
 stretch_mode = 2
+
+[node name="SineWave" parent="Ship/TimeScope/TextureRect" instance=ExtResource("33_jgd10")]
+position = Vector2(13, 20)
+amplitude = 9.0
+length = 24.0
+frequency = 0.24
+displacement_speed = -1.0
+color = Color(0.254902, 0.152941, 0.321569, 1)
 
 [node name="GuideBook" type="Control" parent="Ship"]
 layout_mode = 1
