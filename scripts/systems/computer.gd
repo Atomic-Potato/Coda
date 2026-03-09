@@ -65,19 +65,15 @@ func _on_destination_star_changed():
 
 func _write_text(label: Label, text: String, is_stop_blink: bool = true)-> void:
 	if is_stop_blink: _is_blink = false
-	if not text.is_empty(): label.text = ''
-	var index: int = 0
-	while true:
-		if text:
-			label.text += text[index]
-			index+=1
-			if index == text.length():
-				break
-		else:
-			if not label.text:
-				break
-			label.text = label.text.erase(label.text.length()-1)
-		await get_tree().create_timer(_character_delay).timeout
+	
+	_visuals_parent.modulate.a = 0
+	label.self_modulate.a = 1
+	await Funky.write_cascading_text(label, text, _character_delay)
+	await get_tree().create_timer(1).timeout
+	if _visuals_parent.visible and label == _label_main:
+		label.self_modulate.a = 0
+	_visuals_parent.modulate.a = 1
+	
 	_is_blink = true
 	
 func _blink()->void:

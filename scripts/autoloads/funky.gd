@@ -4,3 +4,18 @@ extends Node
 func is_mouse_over(node: Control) -> bool:
 	var local_mouse := node.get_local_mouse_position()
 	return Rect2(Vector2.ZERO, node.size).has_point(local_mouse) 
+
+func write_cascading_text(label: Label, text: String, delay: float = 0.025)-> void:
+	if not text.is_empty(): label.text = ''
+	var index: int = 0
+	while true:
+		if text:
+			label.text += text[index]
+			index+=1
+			if index == text.length():
+				break
+		else:
+			if not label.text:
+				break
+			label.text = label.text.erase(label.text.length()-1)
+		await get_tree().create_timer(delay).timeout

@@ -114,6 +114,7 @@ func _show_next_star():
 	star = ind.star
 	Events.map.star_selected.emit(star, _map.get_indicator_normalized_position(ind))
 	_update_arrows_visiblity()
+	_update_select_visibility()
 
 func _show_prev_star():
 	if not visible: return
@@ -125,9 +126,13 @@ func _show_prev_star():
 	star = ind.star
 	Events.map.star_selected.emit(star, _map.get_indicator_normalized_position(ind))
 	_update_arrows_visiblity()
+	_update_select_visibility()
 
 func _on_lumin_state_changed()-> void:
-	_label_lumin_state.text = str((LuminosityMeter.State.keys())[lumin_meter.state])
+	Funky.write_cascading_text(
+		_label_lumin_state,
+		str((LuminosityMeter.State.keys())[lumin_meter.state])
+	)
 	
 
 func _on_dock_state_changed()-> void:
@@ -141,7 +146,7 @@ func _on_dock_state_changed()-> void:
 			if fone_dock.state == FoneDock.State.READY and star.is_signal_echo_scanned:
 				text = 'CALLED'
 			Events.map.updated_screen.emit()
-	_label_dial_state.text = text
+	Funky.write_cascading_text(_label_dial_state, text)
 
 
 

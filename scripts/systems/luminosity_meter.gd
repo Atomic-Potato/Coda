@@ -12,8 +12,9 @@ class_name LuminosityMeter extends Node
 signal state_changed
 var state: State:
 	set(v):
-		state = v
-		state_changed.emit()
+		if state != v:
+			state = v
+			state_changed.emit()
 enum State{
 	DISABLED, READY, SCANNED
 }

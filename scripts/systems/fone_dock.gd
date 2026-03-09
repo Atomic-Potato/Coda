@@ -11,8 +11,9 @@ var _keys: Array[KeypadButton]
 signal state_changed
 var state: State:
 	set(v):
-		state = v
-		state_changed.emit()
+		if state != v:
+			state = v
+			state_changed.emit()
 		#print('DOCK: ', str(State.find_key(state)))
 enum State{
 	DISABLED, READY, CALLING, RINGING, LISTENING
