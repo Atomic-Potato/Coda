@@ -3,13 +3,14 @@
 [ext_resource type="Theme" uid="uid://bfi7647d1sw1h" path="res://graphics/ui_themes/main_theme.tres" id="1_3y2ws"]
 [ext_resource type="Script" uid="uid://c57jwpma85l3u" path="res://scripts/components/ship_button.gd" id="1_yn82c"]
 
-[node name="ShipSwitch" type="Control"]
+[node name="ShipSwitch" type="Control" node_paths=PackedStringArray("button")]
 custom_minimum_size = Vector2(10, 11)
 layout_mode = 3
 anchors_preset = 0
 offset_right = 10.0
 offset_bottom = 11.0
 script = ExtResource("1_yn82c")
+button = NodePath("CheckButton")
 
 [node name="CheckButton" type="CheckButton" parent="."]
 layout_mode = 1

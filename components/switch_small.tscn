@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://cxb367pfgtxqp"]
+
+[ext_resource type="Script" uid="uid://c57jwpma85l3u" path="res://scripts/components/ship_button.gd" id="1_i8myd"]
+[ext_resource type="Theme" uid="uid://bfi7647d1sw1h" path="res://graphics/ui_themes/main_theme.tres" id="2_cpfv5"]
+[ext_resource type="Texture2D" uid="uid://c6cl86kvqquef" path="res://graphics/ship/buttons/switch_small2.png" id="3_geu1a"]
+[ext_resource type="Texture2D" uid="uid://dbauty7bre2v7" path="res://graphics/ship/buttons/switch_small1.png" id="4_dsqyg"]
+
+[node name="ShipSwitchSmall" type="Control" node_paths=PackedStringArray("button")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 8.0
+offset_bottom = 11.0
+script = ExtResource("1_i8myd")
+button = NodePath("CheckButton")
+
+[node name="CheckButton" type="CheckButton" parent="."]
+layout_mode = 1
+offset_right = 8.0
+offset_bottom = 11.0
+theme = ExtResource("2_cpfv5")
+theme_override_icons/checked = ExtResource("3_geu1a")
+theme_override_icons/unchecked = ExtResource("4_dsqyg")
+theme_override_icons/checked_disabled = ExtResource("3_geu1a")
+theme_override_icons/unchecked_disabled = ExtResource("4_dsqyg")

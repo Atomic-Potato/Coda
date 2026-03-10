@@ -19,3 +19,21 @@ func write_cascading_text(label: Label, text: String, delay: float = 0.025)-> vo
 				break
 			label.text = label.text.erase(label.text.length()-1)
 		await get_tree().create_timer(delay).timeout
+
+## Returns the distance of current from target between 0 and 1
+## (Do not flip the range btw)
+func get_distance_from_target(current: float, target: float, range_start: float, range_end:float)-> float:
+	var distance: float
+	if current < target:
+		distance = remap(current, range_start, target, 0, 1)
+	else:
+		distance = remap(current, target, range_end, 1, 0)
+	return distance
+
+
+
+
+
+
+
+#

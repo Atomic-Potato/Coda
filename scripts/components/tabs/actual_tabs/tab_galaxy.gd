@@ -58,6 +58,7 @@ func _display_galaxy(index: int):
 	_current_displayed_galaxy_index = index
 	_update_select_button()
 	_update_arrow_buttons()
+	Events.map.updated_screen.emit()
 
 func _display_next_galaxy():
 	if _current_displayed_galaxy_index + 1 < _resource_galaxies.size():

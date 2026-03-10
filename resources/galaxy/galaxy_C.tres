@@ -7,11 +7,11 @@
 
 [resource]
 script = ExtResource("1_5sflm")
-name = &"aboudi"
+name = &"CHARLIE"
 texture_medium = ExtResource("2_5sflm")
 texture_large = ExtResource("4_gael7")
-sectors = 20
+sectors = 6
 required_cores = 2
-dead_stars_count = 0
+dead_stars_count = 25
 custom_stars = Array[ExtResource("1_gael7")]([])
 metadata/_custom_type_script = "uid://deej4mfjjdgtb"

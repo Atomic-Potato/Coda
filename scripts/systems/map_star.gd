@@ -13,15 +13,17 @@ const ANIM_OPEN_PROPERTIES = 'MapStar/open_properties'
 @export var _label_lumin_state: Label
 @export var fone_dock: FoneDock
 @export var _label_dial_state: Label
+@export var time_scope: TimeScope
 @export var _label_scope_state: Label
 
 signal _star_changed
 var star: Star:
 	set(v):
 		star = v
-		if visible: 
-			lumin_meter.star = v
-			fone_dock.star = v
+		if visible:
+			lumin_meter.star = star
+			fone_dock.star = star
+			time_scope.star = star
 		_set_star_texture()
 		_star_changed.emit()
 
@@ -38,8 +40,11 @@ func _ready():
 	Events.global_info.destination_star_changed.connect(_update_select_visibility)
 	_button_computer_left.button_down.connect(_show_prev_star)
 	_button_computer_right.button_down.connect(_show_next_star)
+	
+	# Devices signals
 	lumin_meter.state_changed.connect(_on_lumin_state_changed)
 	fone_dock.state_changed.connect(_on_dock_state_changed)
+	time_scope.state_changed.connect(_on_scope_state_changed)
 	
 
 func on_show_tab()-> void:
@@ -48,11 +53,13 @@ func on_show_tab()-> void:
 	_set_star_texture()
 	lumin_meter.star = star
 	fone_dock.star = star
+	time_scope.star = star
 
 func on_hide_tab()-> void:
 	super.on_hide_tab()
 	lumin_meter.star = null
 	fone_dock.star = null
+	time_scope.star = null
 
 func _set_star_texture()-> void:
 	if not star: 
@@ -148,7 +155,10 @@ func _on_dock_state_changed()-> void:
 			Events.map.updated_screen.emit()
 	Funky.write_cascading_text(_label_dial_state, text)
 
-
-
+func _on_scope_state_changed(prev_state: TimeScope.State)-> void:
+	Funky.write_cascading_text(
+		_label_scope_state,
+		str((TimeScope.State.keys())[time_scope.state])
+	)
 
 #

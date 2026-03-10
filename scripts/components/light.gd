@@ -37,6 +37,7 @@ const ANIM_BLINK_FAST: StringName = 'blink_fast'
 @export var can_panic: bool = true
 var is_panicing: bool
 
+@export var blink_speed: float = 1.5
 @export var is_blink_on_ready: bool = true:
 	set (v):
 		is_blink_on_ready = v
@@ -53,13 +54,13 @@ var _visibility_before_panic: float
 func _ready():
 	brightness = brightness # makes sure to apply the scale
 	if is_blink_on_ready:
-		_anim_player.play(ANIM_BLINK)
+		_anim_player.play(ANIM_BLINK, -1, blink_speed)
 	if not Engine.is_editor_hint():
 		Events.panic.connect(_panic)
 
 func blink():
 	if is_panicing: return
-	_anim_player.play(ANIM_BLINK, -1, 1.5)
+	_anim_player.play(ANIM_BLINK, -1, blink_speed)
 
 ## Sets the brightness value and stops any animations
 func set_brightness(value: float, interpolate: bool = true, time: float = .25)-> void:
