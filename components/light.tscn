@@ -1,10 +1,16 @@
-[gd_scene load_steps=9 format=3 uid="uid://cre6k68chekb1"]
+[gd_scene load_steps=10 format=3 uid="uid://cre6k68chekb1"]
 
 [ext_resource type="Script" uid="uid://dwadgopeqby72" path="res://scripts/components/light.gd" id="1_c3j2m"]
 [ext_resource type="Texture2D" uid="uid://ch0pqggkwikvn" path="res://graphics/textures/texture_color_5.png" id="1_iy2g8"]
 [ext_resource type="Texture2D" uid="uid://dtjqxypu3xy42" path="res://graphics/textures/texture_color_4.png" id="1_uaad4"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_iy2g8"]
+[sub_resource type="SphereMesh" id="SphereMesh_c3j2m"]
+resource_local_to_scene = true
+radial_segments = 4
+rings = 6
+
+[sub_resource type="SphereMesh" id="SphereMesh_ur0yg"]
+resource_local_to_scene = true
 radial_segments = 4
 rings = 6
 
@@ -64,20 +70,21 @@ _data = {
 &"blink_fast": SubResource("Animation_c3j2m")
 }
 
-[node name="Light" type="Node2D" node_paths=PackedStringArray("_anim_player", "_outer_mesh")]
+[node name="Light" type="Node2D" node_paths=PackedStringArray("_anim_player", "_inner_mesh", "_outer_mesh")]
 scale = Vector2(10, 10)
 script = ExtResource("1_c3j2m")
 brightness = 1.0
 _anim_player = NodePath("AnimationPlayer")
-_outer_mesh = NodePath("Unbright")
+_inner_mesh = NodePath("Inner")
+_outer_mesh = NodePath("Outter")
 
-[node name="Unbright" type="MeshInstance2D" parent="."]
+[node name="Outter" type="MeshInstance2D" parent="."]
 scale = Vector2(1.15, 1.15)
-mesh = SubResource("SphereMesh_iy2g8")
+mesh = SubResource("SphereMesh_c3j2m")
 texture = ExtResource("1_uaad4")
 
-[node name="Bright" type="MeshInstance2D" parent="."]
-mesh = SubResource("SphereMesh_iy2g8")
+[node name="Inner" type="MeshInstance2D" parent="."]
+mesh = SubResource("SphereMesh_ur0yg")
 texture = ExtResource("1_iy2g8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

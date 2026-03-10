@@ -1,4 +1,4 @@
-[gd_scene load_steps=110 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=112 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -46,6 +46,7 @@
 [ext_resource type="PackedScene" uid="uid://bs4prcymjab6g" path="res://scripts/_testing/sine_wave.tscn" id="33_jgd10"]
 [ext_resource type="Texture2D" uid="uid://demmvamh5bvhb" path="res://graphics/ship/energy_dashboard/energy_dashboard.png" id="33_m7o5q"]
 [ext_resource type="Script" uid="uid://o4t3dwrogpgg" path="res://scripts/systems/luminosity_meter.gd" id="33_mig3l"]
+[ext_resource type="PackedScene" uid="uid://c1385oa35fpoj" path="res://components/light_square.tscn" id="34_cysbd"]
 [ext_resource type="PackedScene" uid="uid://cox56tmwpjmwt" path="res://components/buttons/button.tscn" id="34_egc1g"]
 [ext_resource type="PackedScene" uid="uid://cre6k68chekb1" path="res://components/light.tscn" id="34_y60h0"]
 [ext_resource type="Script" uid="uid://cwa6yu7dx654v" path="res://scripts/systems/fone_dock.gd" id="36_map8x"]
@@ -434,6 +435,21 @@ animations = [{
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_66hhv"]
 load_path = "res://.godot/imported/cable_endpoint1.png-f0c83d129587c405fb211d24ec89fa4d.ctex"
 
+[sub_resource type="Animation" id="Animation_lajhm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SineWave:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.254902, 0.152941, 0.321569, 1)]
+}
+
 [sub_resource type="Animation" id="Animation_xw4ao"]
 resource_name = "flicker_on"
 length = 1.23334
@@ -450,26 +466,17 @@ tracks/0/keys = {
 "values": [Color(0.862745, 0.682353, 0.854902, 1), Color(0.176471, 0.0862745, 0.172549, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.862745, 0.682353, 0.854902, 1), Color(0.176471, 0.0862745, 0.172549, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1), Color(0.176471, 0.0862745, 0.172549, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1), Color(0.176471, 0.0862745, 0.172549, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1), Color(0.176471, 0.0862745, 0.172549, 1), Color(0.254902, 0.152941, 0.321569, 1), Color(0.407843, 0.227451, 0.407843, 1), Color(0.588235, 0.454902, 0.647059, 1), Color(0.854902, 0.67451, 0.847059, 1)]
 }
 
-[sub_resource type="Animation" id="Animation_lajhm"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("SineWave:modulate")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(0.254902, 0.152941, 0.321569, 1)]
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jt8kp"]
 _data = {
 &"RESET": SubResource("Animation_lajhm"),
 &"flicker_on": SubResource("Animation_xw4ao")
 }
+
+[sub_resource type="LabelSettings" id="LabelSettings_8rxa6"]
+line_spacing = -2.0
+font = ExtResource("32_duofn")
+font_size = 12
+font_color = Color(0.854902, 0.67451, 0.847059, 1)
 
 [sub_resource type="Animation" id="Animation_nljbn"]
 length = 0.001
@@ -1401,6 +1408,13 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Light" parent="Ship/GuideBase" instance=ExtResource("34_y60h0")]
+position = Vector2(48, 182)
+scale = Vector2(30.985, 30.985)
+scale_range = Vector2(0, 30.985)
+texture_size = Vector2(0.26, 0.775)
+border_radius = 0.235
+
 [node name="TextureRect" type="TextureRect" parent="Ship/GuideBase"]
 layout_mode = 1
 anchors_preset = 2
@@ -1438,6 +1452,36 @@ grow_vertical = 0
 texture = ExtResource("33_8rxa6")
 stretch_mode = 2
 
+[node name="BG" type="ColorRect" parent="Ship/TimeScope"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 141.0
+offset_right = 42.0
+offset_bottom = 181.0
+scale = Vector2(0.237714, 0.326857)
+color = Color(0.176471, 0.0862745, 0.172549, 1)
+
+[node name="BG2" type="ColorRect" parent="Ship/TimeScope/BG"]
+layout_mode = 0
+offset_left = 155.649
+offset_right = 195.649
+offset_bottom = 40.0
+scale = Vector2(1.10144, 1.83111)
+color = Color(0.176471, 0.0862745, 0.172549, 1)
+
+[node name="Light" parent="Ship/TimeScope" instance=ExtResource("34_y60h0")]
+position = Vector2(6, 147)
+scale = Vector2(6.855, 6.855)
+scale_range = Vector2(0, 6.855)
+border_radius = 0.25
+
+[node name="LightSquare" parent="Ship/TimeScope" instance=ExtResource("34_cysbd")]
+position = Vector2(44, 152)
+texture_size = Vector2(1, 2.66)
+border_radius = 0.0
+can_panic = false
+is_blink_on_ready = false
+
 [node name="BaseTexture" type="TextureRect" parent="Ship/TimeScope"]
 layout_mode = 1
 anchors_preset = 2
@@ -1465,12 +1509,21 @@ libraries = {
 &"": SubResource("AnimationLibrary_jt8kp")
 }
 
+[node name="Accuracy" type="Label" parent="Ship/TimeScope/BaseTexture"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 22.0
+offset_right = 49.0
+offset_bottom = 32.0
+text = "99"
+label_settings = SubResource("LabelSettings_8rxa6")
+
 [node name="FrequencyHandle" type="HSlider" parent="Ship/TimeScope"]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 10.0
+offset_left = 2.0
 offset_top = -58.0
 offset_right = 50.0
 offset_bottom = -53.0

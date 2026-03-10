@@ -16,6 +16,20 @@ const ANIM_BLINK_FAST: StringName = 'blink_fast'
 	set(v):
 		scale_range = v
 		brightness = brightness
+@export var texture_size: Vector2 = Vector2(0.5, 1):
+	set(v):
+		texture_size = v
+		if _outer_mesh and _inner_mesh:
+			if _outer_mesh.mesh is SphereMesh:
+				(_inner_mesh.mesh as SphereMesh).radius = v.x
+				(_inner_mesh.mesh as SphereMesh).height = v.y
+				(_outer_mesh.mesh as SphereMesh).radius = v.x
+				(_outer_mesh.mesh as SphereMesh).height = v.y
+			elif _outer_mesh.mesh is BoxMesh:
+				(_inner_mesh.mesh as BoxMesh).size.x = v.x
+				(_inner_mesh.mesh as BoxMesh).size.y = v.y
+				(_outer_mesh.mesh as BoxMesh).size.x = v.x
+				(_outer_mesh.mesh as BoxMesh).size.y = v.y
 @export var border_radius: float = .15:
 	set(v):
 		border_radius = v
@@ -30,6 +44,7 @@ var is_panicing: bool
 
 @export_category("No touching!")
 @export var _anim_player: AnimationPlayer
+@export var _inner_mesh: MeshInstance2D
 @export var _outer_mesh: MeshInstance2D
 
 var _brightness_before_panic: float
