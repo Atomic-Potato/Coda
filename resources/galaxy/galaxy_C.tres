@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" uid="uid://deej4mfjjdgtb" path="res://resources/galaxy/galaxy.gd" id="1_5sflm"]
 [ext_resource type="Script" uid="uid://bgspwlhrghvgi" path="res://resources/star/star.gd" id="1_gael7"]
-[ext_resource type="Texture2D" uid="uid://rykcltrun10b" path="res://graphics/galaxies/galaxy_C.png" id="2_5sflm"]
+[ext_resource type="Texture2D" uid="uid://ovg87ysym4t7" path="res://graphics/galaxies/gamma.png" id="4_4t6j8"]
 [ext_resource type="Texture2D" uid="uid://fxe36aqlwmb8" path="res://graphics/destinations/stations/station_C.png" id="4_gael7"]
 
 [resource]
 script = ExtResource("1_5sflm")
-name = &"CHARLIE"
-texture_medium = ExtResource("2_5sflm")
+name = &"GAMMA"
+texture_medium = ExtResource("4_4t6j8")
 texture_large = ExtResource("4_gael7")
 sectors = 6
 required_cores = 2

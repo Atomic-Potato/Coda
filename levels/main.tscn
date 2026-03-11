@@ -887,7 +887,6 @@ offset_bottom = 122.0
 mouse_filter = 1
 
 [node name="Galaxies" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_label_galaxy_name", "_galaxies_display_parent", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
-visible = false
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
 anchors_preset = 8
@@ -914,7 +913,7 @@ _button_computer_select = NodePath("../../Computer/SelectButton")
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 23.0
+offset_bottom = 13.0
 grow_horizontal = 2
 theme = ExtResource("12_c7dyn")
 text = "Galaxy A "
@@ -925,6 +924,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 15.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -1018,6 +1018,7 @@ layout_mode = 1
 layout_mode = 2
 
 [node name="Star" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_map", "_star_animator", "lumin_meter", "_label_lumin_state", "fone_dock", "_label_dial_state", "time_scope", "_label_scope_state", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
