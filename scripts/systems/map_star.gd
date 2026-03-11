@@ -120,6 +120,7 @@ func _show_next_star():
 	var ind: StarIndicator = _map.revealed_indicators[_map.selected_indicator_index]
 	star = ind.star
 	Events.map.star_selected.emit(star, _map.get_indicator_normalized_position(ind))
+	Events.map.updated_screen.emit()
 	_update_arrows_visiblity()
 	_update_select_visibility()
 
@@ -132,6 +133,7 @@ func _show_prev_star():
 	var ind: StarIndicator = _map.revealed_indicators[_map.selected_indicator_index]
 	star = ind.star
 	Events.map.star_selected.emit(star, _map.get_indicator_normalized_position(ind))
+	Events.map.updated_screen.emit()
 	_update_arrows_visiblity()
 	_update_select_visibility()
 
@@ -155,10 +157,16 @@ func _on_dock_state_changed()-> void:
 			Events.map.updated_screen.emit()
 	Funky.write_cascading_text(_label_dial_state, text)
 
+var _scope_cancel_token: Funky.CancellationToken
 func _on_scope_state_changed(prev_state: TimeScope.State)-> void:
+	# canceling previous text
+	if _scope_cancel_token: _scope_cancel_token.is_canceled = true
+	# writing new text
+	_scope_cancel_token = Funky.CancellationToken.new()
 	Funky.write_cascading_text(
 		_label_scope_state,
-		str((TimeScope.State.keys())[time_scope.state])
+		str((TimeScope.State.keys())[time_scope.state]),
+		0.025, _scope_cancel_token
 	)
 
 #

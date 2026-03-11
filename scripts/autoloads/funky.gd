@@ -5,10 +5,12 @@ func is_mouse_over(node: Control) -> bool:
 	var local_mouse := node.get_local_mouse_position()
 	return Rect2(Vector2.ZERO, node.size).has_point(local_mouse) 
 
-func write_cascading_text(label: Label, text: String, delay: float = 0.025)-> void:
+func write_cascading_text(label: Label, text: String, 
+delay: float = 0.025, cancel_token: CancellationToken = null)-> void:
 	if not text.is_empty(): label.text = ''
 	var index: int = 0
 	while true:
+		if cancel_token and cancel_token.is_canceled: return
 		if text:
 			label.text += text[index]
 			index+=1
@@ -30,6 +32,9 @@ func get_distance_from_target(current: float, target: float, range_start: float,
 		distance = remap(current, target, range_end, 1, 0)
 	return distance
 
+## Used to cancel coroutines
+class CancellationToken:
+	var is_canceled: bool = false
 
 
 

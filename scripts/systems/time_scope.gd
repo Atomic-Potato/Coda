@@ -20,7 +20,8 @@ var state: State = State.NULL:
 		if state != v:
 			var prev: State = state
 			state = v
-			state_changed.emit(prev)
+			if prev != v:
+				state_changed.emit(prev)
 enum State{
 	NULL, DISABLED, READY, ACTIVE, USED
 }
@@ -41,6 +42,7 @@ func _ready():
 	_on_amplitude_update(_amplitude_handle.value)
 	
 	_switch.button.pressed.connect(_on_switch_pressed)
+	star_changed.connect(_on_star_update)
 
 func _process(_delta):
 	_select_state()
@@ -83,6 +85,10 @@ func _on_state_changed(prev_state: State)-> void:
 			_update_accuracy()
 			star.is_energy_scanned = true
 			GlobalInfo.energy_count -= GlobalInfo.COST.SCAN_TIME
+
+func _on_star_update()-> void:
+	# This is an exception
+	state = State.DISABLED
 
 func _on_frequency_update(value: float)-> void:
 	_sine_wave.frequency = remap(value,
