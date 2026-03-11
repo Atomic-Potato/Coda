@@ -9,14 +9,14 @@ class_name FoneDock extends Control
 var _keys: Array[KeypadButton]
 
 signal state_changed
-var state: State:
+var state: State = State.NULL:
 	set(v):
 		if state != v:
 			state = v
 			state_changed.emit()
 		#print('DOCK: ', str(State.find_key(state)))
 enum State{
-	DISABLED, READY, CALLING, RINGING, LISTENING
+	NULL, DISABLED, READY, CALLING, RINGING, LISTENING
 }
 
 signal star_changed
@@ -36,6 +36,9 @@ func _ready():
 	state_changed.connect(_on_state_changed)
 	
 	state = State.DISABLED
+
+func _physics_process(delta):
+	pass
 
 func _on_key_pressed(key: KeypadButton)-> void:
 	if not(state == State.READY or state == State.DISABLED):
