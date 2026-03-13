@@ -4,6 +4,9 @@ extends Node
 const MAX_CORES: int = 3
 const MAX_ENERGY: int = 10
 
+@export var is_infinite_energy: bool = false
+@export var is_infinite_cores: bool = false
+
 enum COST {
 	SECTOR = 1,
 	STAR_LAUNCH = 1,
@@ -37,10 +40,12 @@ var destination_star: Star:
 @export var energy_count: int:
 	set(v):
 		energy_count = clamp(v, 0, MAX_ENERGY)
+		if energy_count == 0 and is_infinite_energy: energy_count = MAX_ENERGY
 		Events.global_info.energy_count_changed.emit()
 @export var energy_cores: int:
 	set(v):
 		energy_cores = clamp(v, 0, MAX_CORES)
+		if energy_cores == 0 and is_infinite_cores: energy_cores = MAX_CORES
 		Events.global_info.energy_cores_changed.emit()
 
 func _ready():

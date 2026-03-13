@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://b7luviyd0y3rs"]
+
+[ext_resource type="Script" uid="uid://ce6pyly50s3bg" path="res://scripts/autoloads/global_info.gd" id="1_vwb4h"]
+
+[node name="GlobalInfo" type="Node"]
+script = ExtResource("1_vwb4h")
+is_infinite_energy = true
+is_infinite_cores = true

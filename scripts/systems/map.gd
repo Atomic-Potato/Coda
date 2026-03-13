@@ -5,6 +5,8 @@ const ANIM_CLOSE: StringName = "close_map"
 
 ## The y position range for grabbing and dragging the computer sprite 
 @export var _dragging_range: Vector2
+@export var _is_closed_on_ready: bool = true
+@export_category('Components')
 @export var _drag_hitbox: Control
 @export var _anim_player: AnimationPlayer
 @export var _tabs_manager: TabsManager
@@ -34,6 +36,8 @@ func _ready():
 	Events.energy_dashboard.launched.connect(play_close)
 	_drag_hitbox.mouse_entered.connect(func(): _is_mouse_over_grab = true)
 	_drag_hitbox.mouse_exited.connect(func(): _is_mouse_over_grab = false)
+	
+	if _is_closed_on_ready: play_close()
 
 func _process(_delta):
 	_update_computer_dragging()
@@ -57,11 +61,16 @@ func play_open(force: bool = false):
 		if _anim_player.is_playing(): await _anim_player.animation_finished
 		_anim_player.play(ANIM_OPEN)
 		_tabs_manager.current_active_tab.show()
-func play_close(force: bool = false):
-	if force or (_is_open and not _anim_player.is_playing()):
-		if _anim_player.is_playing(): await _anim_player.animation_finished
-		_anim_player.play(ANIM_CLOSE)
-		if _anim_player.is_playing(): await _anim_player.animation_finished
+func play_close():
+	var t: float 
+	var prev_frame_time: float = Funky.get_ticks_sec()
+	var initial_y: float = _super_computer_parent.position.y
+	while t <= 1:
+		var delta: float = Funky.get_ticks_sec() - prev_frame_time
+		prev_frame_time = Funky.get_ticks_sec()
+		t += delta
+		_super_computer_parent.position.y = lerpf(initial_y, _dragging_range.x, t)
+		await get_tree().process_frame
  
 func open():
 	_is_open = true

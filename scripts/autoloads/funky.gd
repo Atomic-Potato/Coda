@@ -32,6 +32,8 @@ func get_distance_from_target(current: float, target: float, range_start: float,
 		distance = remap(current, target, range_end, 1, 0)
 	return distance
 
+func get_ticks_sec()-> float: return Time.get_ticks_msec() * 0.001
+
 ## Used to cancel coroutines
 class CancellationToken:
 	var is_canceled: bool = false

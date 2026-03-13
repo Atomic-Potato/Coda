@@ -86,7 +86,6 @@ func _update_displayed_cores()->void:
 	# managing bar
 	var core_size: float = _cores_container.size.x / GlobalInfo.MAX_CORES
 	_core_target.target = core_size * GlobalInfo.energy_cores
-	print('target ', _core_target.target)
 	if not _core_bar_token or _core_bar_token.is_job_done:
 		_core_bar_token = Funky.CancellationToken.new()
 		_update_bar(
