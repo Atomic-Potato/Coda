@@ -83,8 +83,9 @@ func _on_state_changed(prev_state: State)-> void:
 			_accuracy_label.show()
 			_wave_animator.play('flicker_on', -1, 3)
 			_update_accuracy()
-			star.is_energy_scanned = true
-			GlobalInfo.energy_count -= GlobalInfo.COST.SCAN_TIME
+			if not star.is_energy_scanned:
+				star.is_energy_scanned = true
+				GlobalInfo.energy_count -= GlobalInfo.COST.SCAN_TIME
 
 func _on_star_update()-> void:
 	# This is an exception
