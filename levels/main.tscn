@@ -1,4 +1,4 @@
-[gd_scene load_steps=117 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=118 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -62,6 +62,7 @@
 [ext_resource type="PackedScene" uid="uid://bbka0hq8w0b37" path="res://components/buttons/keypad/keypad_button_4.tscn" id="40_map8x"]
 [ext_resource type="PackedScene" uid="uid://dl5kg5u7jd1y7" path="res://components/buttons/keypad/keypad_button_5.tscn" id="41_r708q"]
 [ext_resource type="PackedScene" uid="uid://bhvq8hpka6ust" path="res://components/buttons/keypad/keypad_button_6.tscn" id="42_2m3c7"]
+[ext_resource type="PackedScene" uid="uid://cw88m4qav4ks0" path="res://components/graphical/dashboard_tick.tscn" id="42_jt8kp"]
 [ext_resource type="PackedScene" uid="uid://bvkcsyxkwhife" path="res://components/buttons/keypad/keypad_button_7.tscn" id="43_g5y6o"]
 [ext_resource type="PackedScene" uid="uid://b5osq67p52pop" path="res://components/buttons/keypad/keypad_button_8.tscn" id="44_raj2e"]
 [ext_resource type="PackedScene" uid="uid://l2tb2o2037u7" path="res://components/buttons/keypad/keypad_button_9.tscn" id="45_m7o5q"]
@@ -1651,7 +1652,7 @@ libraries = {
 &"": SubResource("AnimationLibrary_gjtaa")
 }
 
-[node name="EnergyDashboard" type="Control" parent="Ship" node_paths=PackedStringArray("_anim_player", "_label_energy", "_label_cores", "_button_launch")]
+[node name="EnergyDashboard" type="Control" parent="Ship" node_paths=PackedStringArray("_anim_player", "_cores_container", "_cores_fill_up_bar", "_energy_container", "_energy_fill_up_bar", "_button_launch", "_label_energy", "_label_cores")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1660,10 +1661,72 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("17_m080e")
+_bars_fillup_speed_multiplier = 0.5
 _anim_player = NodePath("EnergyDashboardAnimPlayer")
+_cores_container = NodePath("CoresContainer")
+_cores_fill_up_bar = NodePath("CoresContainer/FillUpColor")
+_energy_container = NodePath("EnergyContainer")
+_energy_fill_up_bar = NodePath("EnergyContainer/FillUpColor")
+_tick = ExtResource("42_jt8kp")
+_button_launch = NodePath("launch")
 _label_energy = NodePath("HBoxContainer2/energy")
 _label_cores = NodePath("HBoxContainer/cores")
-_button_launch = NodePath("launch")
+
+[node name="BG" type="ColorRect" parent="Ship/EnergyDashboard"]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 160.0
+offset_right = 160.0
+offset_bottom = 190.0
+color = Color(0.176471, 0.0862745, 0.172549, 1)
+
+[node name="CoresContainer" type="Control" parent="Ship/EnergyDashboard"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -61.0
+offset_top = -29.0
+offset_right = 29.0
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="FillUpColor" type="ColorRect" parent="Ship/EnergyDashboard/CoresContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.85098, 0.670588, 0.843137, 1)
+
+[node name="EnergyContainer" type="Control" parent="Ship/EnergyDashboard"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -61.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="FillUpColor" type="ColorRect" parent="Ship/EnergyDashboard/EnergyContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.85098, 0.670588, 0.843137, 1)
 
 [node name="TextureRect" type="TextureRect" parent="Ship/EnergyDashboard"]
 layout_mode = 1
@@ -1681,6 +1744,7 @@ texture = ExtResource("33_m7o5q")
 stretch_mode = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Ship/EnergyDashboard"]
+visible = false
 layout_mode = 1
 offset_left = 69.0
 offset_top = 159.0
@@ -1698,6 +1762,7 @@ theme = ExtResource("12_c7dyn")
 text = "0"
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="Ship/EnergyDashboard"]
+visible = false
 layout_mode = 0
 offset_left = 70.0
 offset_top = 176.0
@@ -1712,6 +1777,7 @@ text = "Energy:"
 [node name="energy" type="Label" parent="Ship/EnergyDashboard/HBoxContainer2"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "0"
 
 [node name="launch" type="Button" parent="Ship/EnergyDashboard"]

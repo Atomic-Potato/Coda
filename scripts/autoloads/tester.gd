@@ -9,7 +9,13 @@ func _process(_delta):
 	if Input.is_action_just_pressed("panic"): Events.panic.emit(true)
 	if Input.is_action_just_pressed("panic_stop"): Events.panic.emit(false)
 	if Input.is_action_just_pressed("screenshot"): screenshot()
-
+	
+	if Input.is_action_pressed("modifier"): 
+		if Input.is_action_just_pressed("add"): GlobalInfo.energy_cores += 1
+		if Input.is_action_just_pressed("remove"): GlobalInfo.energy_cores -= 1
+	else:
+		if Input.is_action_just_pressed("add"): GlobalInfo.energy_count += 1
+		if Input.is_action_just_pressed("remove"): GlobalInfo.energy_count -= 1
 func screenshot()-> void:
 	var i: int = 0
 	while true:

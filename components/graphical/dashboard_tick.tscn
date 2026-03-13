@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cw88m4qav4ks0"]
+
+[node name="DashboardTick" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1.0
+offset_bottom = 8.0
+color = Color(0.588235, 0.454902, 0.647059, 1)

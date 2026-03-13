@@ -1,8 +1,8 @@
 ## class_name GlobalInfo
 extends Node
 
-const CORE_ENERGY: int = 10
-const MAX_ENERGY_COUNT: int = 25
+const MAX_CORES: int = 3
+const MAX_ENERGY: int = 10
 
 enum COST {
 	SECTOR = 1,
@@ -34,14 +34,22 @@ var destination_star: Star:
 		Events.global_info.destination_star_changed.emit()
 		Events.global_info.destination_changed.emit()
 
-@export var energy_count: int = 99:
+@export var energy_count: int:
 	set(v):
-		energy_count = v
+		energy_count = clamp(v, 0, MAX_ENERGY)
 		Events.global_info.energy_count_changed.emit()
-@export var energy_cores: int = 10:
+@export var energy_cores: int:
 	set(v):
-		energy_cores = v
+		energy_cores = clamp(v, 0, MAX_CORES)
 		Events.global_info.energy_cores_changed.emit()
+
+func _ready():
+	_ready_delayed()
+	
+func _ready_delayed():
+	await get_tree().create_timer(1).timeout
+	energy_count = MAX_ENERGY
+	energy_cores = MAX_CORES
 
 func clear_destination()-> void:
 	destination_star = null

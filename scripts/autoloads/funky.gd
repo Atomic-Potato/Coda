@@ -35,6 +35,7 @@ func get_distance_from_target(current: float, target: float, range_start: float,
 ## Used to cancel coroutines
 class CancellationToken:
 	var is_canceled: bool = false
+	var is_job_done: bool = false
 
 
 

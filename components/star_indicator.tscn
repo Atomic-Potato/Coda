@@ -1,7 +1,35 @@
-[gd_scene load_steps=3 format=3 uid="uid://n5lh4im16tme"]
+[gd_scene load_steps=14 format=3 uid="uid://n5lh4im16tme"]
 
 [ext_resource type="Script" uid="uid://d1vojpylcoudt" path="res://scripts/components/star_indicator.gd" id="1_k7va1"]
 [ext_resource type="Texture2D" uid="uid://b07w8cxpglra3" path="res://graphics/destinations/sector_stars/small_star_regular.png" id="2_h4o57"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h4o57"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iw7rm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ef12l"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_afy1q"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ukfse"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_rkgmw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4o57"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.858824, 0.678431, 0.85098, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y50fk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8bi13"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3uj2r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xpjnf"]
 
 [node name="StarIndicator" type="Control" node_paths=PackedStringArray("_button", "_texture_rect")]
 custom_minimum_size = Vector2(8, 8)
@@ -39,10 +67,20 @@ expand_mode = 2
 stretch_mode = 3
 
 [node name="Button" type="Button" parent="TextureRect"]
-modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/focus = SubResource("StyleBoxEmpty_h4o57")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxEmpty_iw7rm")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ef12l")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxEmpty_afy1q")
+theme_override_styles/hover_pressed = SubResource("StyleBoxEmpty_ukfse")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_rkgmw")
+theme_override_styles/hover = SubResource("StyleBoxFlat_h4o57")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_y50fk")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8bi13")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_3uj2r")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_xpjnf")
