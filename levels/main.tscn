@@ -1,4 +1,4 @@
-[gd_scene load_steps=123 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=126 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -64,6 +64,8 @@
 [ext_resource type="PackedScene" uid="uid://bhvq8hpka6ust" path="res://components/buttons/keypad/keypad_button_6.tscn" id="42_2m3c7"]
 [ext_resource type="PackedScene" uid="uid://cw88m4qav4ks0" path="res://components/graphical/dashboard_tick.tscn" id="42_jt8kp"]
 [ext_resource type="PackedScene" uid="uid://bvkcsyxkwhife" path="res://components/buttons/keypad/keypad_button_7.tscn" id="43_g5y6o"]
+[ext_resource type="Script" uid="uid://tene0bbo1u1m" path="res://scripts/components/handle.gd" id="44_gjtaa"]
+[ext_resource type="Texture2D" uid="uid://b8fnt5k46u7s7" path="res://graphics/ship/energy_dashboard/launch_handle.png" id="44_lfk36"]
 [ext_resource type="PackedScene" uid="uid://b5osq67p52pop" path="res://components/buttons/keypad/keypad_button_8.tscn" id="44_raj2e"]
 [ext_resource type="PackedScene" uid="uid://l2tb2o2037u7" path="res://components/buttons/keypad/keypad_button_9.tscn" id="45_m7o5q"]
 [ext_resource type="PackedScene" uid="uid://rseehutfkprm" path="res://components/buttons/keypad/keypad_button_10.tscn" id="46_66hhv"]
@@ -603,47 +605,6 @@ _data = {
 &"fail": SubResource("Animation_101e6")
 }
 
-[sub_resource type="Animation" id="Animation_gjtaa"]
-resource_name = "ready"
-length = 2.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("ArrowsLight:scale")
-tracks/0/interp = 0
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(1, 0.25)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("ArrowsLight:position")
-tracks/1/interp = 0
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(161, 165), Vector2(161, 169.24), Vector2(161, 173.165), Vector2(161, 176.77), Vector2(161, 165), Vector2(161, 169.24), Vector2(161, 173.165), Vector2(161, 176.77)]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("LaunchTextLight:visible")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0.15, 1.15),
-"transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [true, false]
-}
-
 [sub_resource type="Animation" id="Animation_lwrit"]
 length = 0.001
 tracks/0/type = "value"
@@ -694,9 +655,24 @@ tracks/3/keys = {
 "update": 0,
 "values": [0.0]
 }
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LaunchHandle")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"release"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_nek5i"]
 resource_name = "fail"
+length = 0.8
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -704,16 +680,124 @@ tracks/0/path = NodePath("Light:brightness")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_gjtaa"]
+resource_name = "ready"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ArrowsLight:scale")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0.25)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ArrowsLight:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5, 0.75, 1, 1.25, 1.5, 1.75),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 1.0, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0]
+"values": [Vector2(161, 165), Vector2(161, 169.24), Vector2(161, 173.165), Vector2(161, 176.77), Vector2(161, 165), Vector2(161, 169.24), Vector2(161, 173.165), Vector2(161, 176.77)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("LaunchTextLight:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.15, 1.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_vxjpo"]
+resource_name = "launch"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ArrowsLight:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LaunchTextLight:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Light:brightness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "method"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LaunchHandle")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"lock"
+}]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("ArrowsLight:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(161, 165)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_101e6"]
 _data = {
 &"RESET": SubResource("Animation_lwrit"),
 &"fail": SubResource("Animation_nek5i"),
+&"launch": SubResource("Animation_vxjpo"),
 &"ready": SubResource("Animation_gjtaa")
 }
 
@@ -1771,7 +1855,7 @@ libraries = {
 &"": SubResource("AnimationLibrary_gjtaa")
 }
 
-[node name="EnergyDashboard" type="Control" parent="Ship" node_paths=PackedStringArray("_anim_player", "_cores_container", "_cores_fill_up_bar", "_energy_container", "_energy_fill_up_bar", "_button_launch")]
+[node name="EnergyDashboard" type="Control" parent="Ship" node_paths=PackedStringArray("_anim_player", "_lever_animator", "_cores_container", "_cores_fill_up_bar", "_energy_container", "_energy_fill_up_bar", "_launch_handle", "_launch_light", "_button_launch")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1782,11 +1866,14 @@ mouse_filter = 2
 script = ExtResource("17_m080e")
 _bars_fillup_speed_multiplier = 1.0
 _anim_player = NodePath("EnergyDashboardAnimPlayer")
+_lever_animator = NodePath("LaunchLeverAnimator")
 _cores_container = NodePath("CoresContainer")
 _cores_fill_up_bar = NodePath("CoresContainer/FillUpColor")
 _energy_container = NodePath("EnergyContainer")
 _energy_fill_up_bar = NodePath("EnergyContainer/FillUpColor")
 _tick = ExtResource("42_jt8kp")
+_launch_handle = NodePath("LaunchHandle")
+_launch_light = NodePath("Light")
 _button_launch = NodePath("launch")
 
 [node name="BG" type="ColorRect" parent="Ship/EnergyDashboard"]
@@ -1812,7 +1899,7 @@ layout_mode = 0
 offset_left = 161.0
 offset_top = 156.0
 offset_right = 188.0
-offset_bottom = 171.0
+offset_bottom = 172.0
 scale = Vector2(1, 0.25)
 color = Color(0.85098, 0.670588, 0.843137, 1)
 
@@ -1821,7 +1908,7 @@ position = Vector2(174.5, 184.5)
 scale = Vector2(1e-05, 1e-05)
 brightness = 0.0
 scale_range = Vector2(0, 5.5)
-border_radius = 0.0
+border_radius = 0.51
 is_blink_on_ready = false
 
 [node name="CoresContainer" type="Control" parent="Ship/EnergyDashboard"]
@@ -1886,6 +1973,35 @@ grow_horizontal = 2
 grow_vertical = 0
 texture = ExtResource("33_m7o5q")
 stretch_mode = 2
+
+[node name="LaunchHandle" type="Control" parent="Ship/EnergyDashboard" node_paths=PackedStringArray("_hitbox")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 39.0
+offset_top = -28.0
+offset_right = 39.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("44_gjtaa")
+_hitbox = NodePath("HitBox")
+
+[node name="TextureRect" type="TextureRect" parent="Ship/EnergyDashboard/LaunchHandle"]
+layout_mode = 0
+offset_right = 15.0
+offset_bottom = 3.0
+texture = ExtResource("44_lfk36")
+
+[node name="HitBox" type="Control" parent="Ship/EnergyDashboard/LaunchHandle"]
+anchors_preset = 0
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 17.0
+offset_bottom = 5.0
 
 [node name="launch" type="Button" parent="Ship/EnergyDashboard"]
 visible = false

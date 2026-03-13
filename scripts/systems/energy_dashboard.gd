@@ -1,16 +1,22 @@
 class_name EnergyDashboard extends Node
 
 const ANIM_EFFECT_LAUNCH: StringName = 'effect_launch'
+const ANIM_LEVER_READY: StringName = 'ready'
+const ANIM_LEVER_LAUNCH: StringName = 'launch'
+const ANIM_LEVER_FAIL: StringName = 'fail'
 
 @export var _bars_fillup_speed_multiplier: float = 2
 
 @export_category("Components")
 @export var _anim_player: AnimationPlayer
+@export var _lever_animator: AnimationPlayer
 @export var _cores_container: Control
 @export var _cores_fill_up_bar: ColorRect
 @export var _energy_container: Control
 @export var _energy_fill_up_bar: ColorRect
 @export var _tick: PackedScene
+@export var _launch_handle: Handle
+@export var _launch_light: Light
 
 @export_category('**DEPRECTAED**')
 @export var _button_launch: Button
@@ -26,7 +32,7 @@ func _ready():
 	Events.global_info.energy_cores_changed.connect(_update_launch_button)
 	Events.global_info.energy_cores_changed.connect(_update_displayed_cores)
 	Events.global_info.energy_count_changed.connect(_update_displayed_energy)
-	_button_launch.pressed.connect(_launch)
+	_launch_handle.pulled.connect(_launch)
 	Events.global_info.destination_changed.connect(_update_launch_button)
 
 func _launch()-> void:
@@ -39,10 +45,18 @@ func _launch()-> void:
 		_anim_player.play(ANIM_EFFECT_LAUNCH)
 		_update_launch_button()
 		Events.energy_dashboard.launched.emit()
+		
+		_lever_animator.play(ANIM_LEVER_LAUNCH)
+		await Events.energy_dashboard.launch_ended
+		_lever_animator.play('RESET')
+	else:
+		_lever_animator.play(ANIM_LEVER_FAIL, -1, 0.75)
 
 func _update_launch_button()->void:
-	if _is_can_launch(): _button_launch.show()
-	else: _button_launch.hide()
+	if _is_can_launch(): 
+		_lever_animator.play(ANIM_LEVER_READY)
+	else: 
+		_lever_animator.play('RESET')
 
 var _energy_bar_token: Funky.CancellationToken
 var _energy_target: BarTarget = BarTarget.new()
