@@ -46,14 +46,21 @@ func _update_launch_button()->void:
 	if _is_can_launch(): _button_launch.show()
 	else: _button_launch.hide()
 
-var _energy_info: BarUpdateInfo = BarUpdateInfo.new()
+var _energy_bar_token: Funky.CancellationToken
+var _energy_target: BarTarget = BarTarget.new()
 func _update_displayed_energy()->void:
 	_label_energy.text = str(GlobalInfo.energy_count)
 	var energy_size: float = _energy_container.size.x / GlobalInfo.MAX_ENERGY
-	_energy_info.bar = _energy_fill_up_bar
-	_energy_info.target = energy_size * GlobalInfo.energy_count
-	_energy_info.bg_node = _energy_container
-	_update_bar(_energy_info)
+	_energy_target.target = energy_size * GlobalInfo.energy_count
+	
+	if not _energy_bar_token or _energy_bar_token.is_job_done:
+		_energy_bar_token = Funky.CancellationToken.new()
+		_update_bar(
+			_energy_fill_up_bar, 
+			_energy_target,
+			_energy_container, 
+			_energy_bar_token
+		)
 	_update_bar_ticks(
 		GlobalInfo.energy_count,
 		energy_size,
@@ -61,16 +68,22 @@ func _update_displayed_energy()->void:
 		_energy_container
 	)
 
-var _cores_info: BarUpdateInfo = BarUpdateInfo.new()
+var _core_bar_token: Funky.CancellationToken
+var _core_target: BarTarget = BarTarget.new()
 func _update_displayed_cores()->void:
 	_label_cores.text = str(GlobalInfo.energy_cores)
 	# managing bar
 	var core_size: float = _cores_container.size.x / GlobalInfo.MAX_CORES
-	_cores_info.bar = _cores_fill_up_bar
-	_cores_info.target = core_size * GlobalInfo.energy_cores
-	_cores_info.bg_node = _cores_container
-	_update_bar(_cores_info)
-
+	_core_target.target = core_size * GlobalInfo.energy_cores
+	print('target ', _core_target.target)
+	if not _core_bar_token or _core_bar_token.is_job_done:
+		_core_bar_token = Funky.CancellationToken.new()
+		_update_bar(
+			_cores_fill_up_bar, 
+			_core_target,
+			_cores_container, 
+			_core_bar_token
+		)
 	_update_bar_ticks(
 		GlobalInfo.energy_cores,
 		core_size,
@@ -78,77 +91,96 @@ func _update_displayed_cores()->void:
 		_cores_container
 	)
 	
-
-class BarUpdateInfo:
-	var bar: ColorRect
+class BarTarget:
 	var target: float
-	var bg_node: Control
-	var cancel_token: Funky.CancellationToken
-	
-func _update_bar(info: BarUpdateInfo)-> void:
-	var is_increasing: bool = info.target > info.bar.size.x
+## i really hope i dont have to work on this function again
+func _update_bar(bar: ColorRect, bt: BarTarget, bg_node: Control, cancel_token: Funky.CancellationToken)-> void:
+	var is_increasing: bool = bt.target > bar.size.x
+	var prev_target: float = bt.target
 	
 	var sub_bar: Control = _tick.instantiate()
-	info.bg_node.add_child(sub_bar)
-	info.bg_node.move_child(sub_bar, 0)
+	sub_bar.scale.x = 0
+	bg_node.add_child(sub_bar)
+	bg_node.move_child(sub_bar, 0)
 	
 	var t: float = 0
 	var last_frame_time: float = (Time.get_ticks_msec() / 1000.0)
-	var initial_value: float = info.bar.size.x
+	var initial_value: float
 	
 	if is_increasing:
-		sub_bar.position.x = info.bar.size.x
-		var scale_target: float = info.target - info.bar.size.x
+		sub_bar.position.x = bar.size.x
+		initial_value = 1
 		while t <= 1:
-			if info.cancel_token and info.cancel_token.is_canceled: 
+			var scale_target: float = bt.target - bar.size.x
+			if cancel_token and cancel_token.is_canceled: 
 				sub_bar.queue_free()
 				return
+				
+			if prev_target != scale_target:
+				t = 0
+				initial_value = sub_bar.scale.x
+				prev_target = scale_target
 			
 			var delta: float = (Time.get_ticks_msec() / 1000.0) - last_frame_time
 			t += delta * _bars_fillup_speed_multiplier
 			last_frame_time = Time.get_ticks_msec() / 1000.0
-			sub_bar.scale.x = lerpf(1, scale_target, t)
-			sub_bar.scale.x = clamp(sub_bar.scale.x, 1, scale_target)
+			
+			sub_bar.scale.x = lerpf(initial_value, scale_target, t)
 			await get_tree().process_frame
 		t = 0
 		last_frame_time = (Time.get_ticks_msec() / 1000.0)
-	else:
-		sub_bar.position.x = info.target
-		sub_bar.scale.x = info.bar.size.x - info.target
-		
-	while t <= 1:
-		if info.cancel_token and info.cancel_token.is_canceled: 
-			sub_bar.queue_free()
-			return
-		
-		var delta: float = (Time.get_ticks_msec() / 1000.0) - last_frame_time
-		t += delta * _bars_fillup_speed_multiplier * 1.5
-		last_frame_time = Time.get_ticks_msec() / 1000.0
-		
-		info.bar.size.x = lerpf(initial_value, info.target, t)
-		if info.target < initial_value:
-			info.bar.size.x = clamp(info.bar.size.x, info.target, info.initial_value)
-		else:
-			info.bar.size.x = clamp(info.bar.size.x, initial_value, info.target)
-		await get_tree().process_frame
 	
-	if not is_increasing:
-		t = 0
-		last_frame_time = (Time.get_ticks_msec() / 1000.0)
-		initial_value = sub_bar.scale.x
-		while t <= 1:
-			if info.cancel_token and info.cancel_token.is_canceled: 
+	while not cancel_token.is_job_done:
+		initial_value = bar.size.x
+		var initialer_value: float = initial_value # even more initial !
+		while t <= 1 and bar.size.x != bt.target:
+			if cancel_token and cancel_token.is_canceled: 
 				sub_bar.queue_free()
 				return
 			
+			if not is_increasing:
+				sub_bar.position.x = bar.size.x - 2
+				sub_bar.scale.x = initialer_value - bar.size.x + 2
+			
+			if prev_target != bt.target:
+				t = 0
+				initial_value = bar.size.x
+				prev_target = bt.target
+			
 			var delta: float = (Time.get_ticks_msec() / 1000.0) - last_frame_time
-			t += delta * _bars_fillup_speed_multiplier
+			t += delta * _bars_fillup_speed_multiplier * 1.5
 			last_frame_time = Time.get_ticks_msec() / 1000.0
 			
-			sub_bar.scale.x = lerpf(initial_value, 0, t)
+			bar.size.x = lerpf(initial_value, bt.target, t)
+			if bt.target < initial_value:
+				bar.size.x = clamp(bar.size.x, bt.target, initial_value)
+			else:
+				bar.size.x = clamp(bar.size.x, initial_value, bt.target)
 			await get_tree().process_frame
-	sub_bar.queue_free()
-	if info.cancel_token: info.cancel_token.is_job_done = true
+		
+		if not is_increasing:
+			t = 0
+			last_frame_time = (Time.get_ticks_msec() / 1000.0)
+			initial_value = sub_bar.scale.x
+			while t <= 1 and sub_bar.scale.x > 0.1:
+				if cancel_token and cancel_token.is_canceled: 
+					sub_bar.queue_free()
+					return
+				
+				if prev_target != bt.target:
+					prev_target = bt.target
+					break
+				
+				var delta: float = (Time.get_ticks_msec() / 1000.0) - last_frame_time
+				t += delta * _bars_fillup_speed_multiplier
+				last_frame_time = Time.get_ticks_msec() / 1000.0
+				
+				sub_bar.scale.x = lerpf(initial_value, 0, t)
+				await get_tree().process_frame
+			if prev_target != bt.target: 
+				continue
+		sub_bar.queue_free()
+		if cancel_token:  cancel_token.is_job_done = true
 
 func _update_bar_ticks(count: int, size: float, ticks: Array[Control], container: Control):
 	for tick: Control in ticks: 
@@ -175,6 +207,3 @@ func _emit_launch_covered_screen()-> void:
 	
 func _emit_launch_ended()-> void:
 	Events.energy_dashboard.launch_ended.emit()
-
-
-	
