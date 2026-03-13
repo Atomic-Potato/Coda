@@ -14,11 +14,9 @@ const ANIM_EFFECT_LAUNCH: StringName = 'effect_launch'
 
 @export_category('**DEPRECTAED**')
 @export var _button_launch: Button
-@export var _label_energy: Label
-@export var _label_cores: Label
 
-var _cores_ticks: Array[Control]
-var _energy_ticks: Array[Control]
+var _cores_ticks: Array[Tick]
+var _energy_ticks: Array[Tick]
 
 func _ready():
 	_update_displayed_cores()
@@ -49,7 +47,6 @@ func _update_launch_button()->void:
 var _energy_bar_token: Funky.CancellationToken
 var _energy_target: BarTarget = BarTarget.new()
 func _update_displayed_energy()->void:
-	_label_energy.text = str(GlobalInfo.energy_count)
 	var energy_size: float = _energy_container.size.x / GlobalInfo.MAX_ENERGY
 	_energy_target.target = energy_size * GlobalInfo.energy_count
 	
@@ -65,13 +62,13 @@ func _update_displayed_energy()->void:
 		GlobalInfo.energy_count,
 		energy_size,
 		_energy_ticks,
-		_energy_container
+		_energy_container,
+		_energy_bar_token
 	)
 
 var _core_bar_token: Funky.CancellationToken
 var _core_target: BarTarget = BarTarget.new()
 func _update_displayed_cores()->void:
-	_label_cores.text = str(GlobalInfo.energy_cores)
 	# managing bar
 	var core_size: float = _cores_container.size.x / GlobalInfo.MAX_CORES
 	_core_target.target = core_size * GlobalInfo.energy_cores
@@ -88,7 +85,8 @@ func _update_displayed_cores()->void:
 		GlobalInfo.energy_cores,
 		core_size,
 		_cores_ticks,
-		_cores_container
+		_cores_container,
+		_core_bar_token
 	)
 	
 class BarTarget:
@@ -98,7 +96,8 @@ func _update_bar(bar: ColorRect, bt: BarTarget, bg_node: Control, cancel_token: 
 	var is_increasing: bool = bt.target > bar.size.x
 	var prev_target: float = bt.target
 	
-	var sub_bar: Control = _tick.instantiate()
+	var sub_bar: Tick = _tick.instantiate()
+	sub_bar.animate_on_ready = false
 	sub_bar.scale.x = 0
 	bg_node.add_child(sub_bar)
 	bg_node.move_child(sub_bar, 0)
@@ -132,7 +131,7 @@ func _update_bar(bar: ColorRect, bt: BarTarget, bg_node: Control, cancel_token: 
 	
 	while not cancel_token.is_job_done:
 		initial_value = bar.size.x
-		var initialer_value: float = initial_value # even more initial !
+		var scale_initial: float = initial_value + sub_bar.scale.x
 		while t <= 1 and bar.size.x != bt.target:
 			if cancel_token and cancel_token.is_canceled: 
 				sub_bar.queue_free()
@@ -140,7 +139,7 @@ func _update_bar(bar: ColorRect, bt: BarTarget, bg_node: Control, cancel_token: 
 			
 			if not is_increasing:
 				sub_bar.position.x = bar.size.x - 2
-				sub_bar.scale.x = initialer_value - bar.size.x + 2
+				sub_bar.scale.x = scale_initial - bar.size.x + 2
 			
 			if prev_target != bt.target:
 				t = 0
@@ -168,7 +167,6 @@ func _update_bar(bar: ColorRect, bt: BarTarget, bg_node: Control, cancel_token: 
 					return
 				
 				if prev_target != bt.target:
-					prev_target = bt.target
 					break
 				
 				var delta: float = (Time.get_ticks_msec() / 1000.0) - last_frame_time
@@ -182,16 +180,24 @@ func _update_bar(bar: ColorRect, bt: BarTarget, bg_node: Control, cancel_token: 
 		sub_bar.queue_free()
 		if cancel_token:  cancel_token.is_job_done = true
 
-func _update_bar_ticks(count: int, size: float, ticks: Array[Control], container: Control):
-	for tick: Control in ticks: 
-		tick.queue_free()
-	ticks.clear()
-	for i in range(1, count):
-		var tick: Control = _tick.instantiate()
-		tick.position.x = i * size
-		container.add_child(tick)
-		tick.move_to_front()
-		ticks.append(tick)
+func _update_bar_ticks(count: int, size: float, ticks: Array[Tick], container: Control, cancel_token: Funky.CancellationToken):
+	if count < ticks.size():
+		var arr_size: int = ticks.size()
+		for i in range(count, arr_size):
+			if cancel_token.is_canceled: return
+			if not ticks.is_empty() and i < ticks.size():
+				if ticks[i]: 
+					await ticks[i].obliterate()
+				ticks.remove_at(i)
+	else:
+		for i in range(ticks.size() + 1, count):
+			if cancel_token.is_canceled: return 
+			var tick: Tick = _tick.instantiate()
+			tick.position.x = i * size
+			container.add_child(tick)
+			tick.move_to_front()
+			ticks.append(tick)
+			await tick.instantiated
 
 func _is_can_launch()-> bool:
 	var is_sufficient_energy: bool

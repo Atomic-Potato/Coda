@@ -1,11 +1,59 @@
-[gd_scene format=3 uid="uid://cw88m4qav4ks0"]
+[gd_scene load_steps=5 format=3 uid="uid://cw88m4qav4ks0"]
 
-[node name="DashboardTick" type="Control"]
+[ext_resource type="Script" uid="uid://bqm3sjlg1a0xw" path="res://scripts/visuals/tick.gd" id="1_35dur"]
+
+[sub_resource type="Animation" id="Animation_aa07n"]
+resource_name = "ready"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_35dur"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ColorRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lj3rq"]
+_data = {
+&"RESET": SubResource("Animation_35dur"),
+&"ready": SubResource("Animation_aa07n")
+}
+
+[node name="DashboardTick" type="Control" node_paths=PackedStringArray("_animator", "_color_rect")]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_35dur")
+_animator = NodePath("AnimationPlayer")
+_color_rect = NodePath("ColorRect")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 0
 offset_right = 1.0
 offset_bottom = 8.0
+scale = Vector2(1, 1e-05)
 color = Color(0.588235, 0.454902, 0.647059, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_lj3rq")
+}
