@@ -4,8 +4,8 @@ extends Node
 const MAX_CORES: int = 3
 const MAX_ENERGY: int = 10
 
-@export var is_infinite_energy: bool = false
-@export var is_infinite_cores: bool = false
+var is_infinite_energy: bool = false
+var is_infinite_cores: bool = false
 
 enum COST {
 	SECTOR = 1,

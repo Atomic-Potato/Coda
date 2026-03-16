@@ -4,5 +4,3 @@
 
 [node name="GlobalInfo" type="Node"]
 script = ExtResource("1_vwb4h")
-is_infinite_energy = true
-is_infinite_cores = true

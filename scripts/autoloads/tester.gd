@@ -1,22 +1,43 @@
 # class_name Tester
 extends Node
 
-func _ready():
-	DirAccess.make_dir_absolute("user://Screenshots")
+@export var _debugging_label: Label
 
+func _ready():
+	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
+	DirAccess.make_dir_absolute("user://Screenshots")
+	write('Press H for list of hax')
+	call_deferred('_ready_deferred')
+	
+func _ready_deferred()-> void:
+	get_tree().root.move_child(self, get_tree().root.get_child_count() - 1)
+	InputMap
+	
 func _process(_delta):
 	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
 	if Input.is_action_just_pressed("panic"): Events.panic.emit(true)
 	if Input.is_action_just_pressed("panic_stop"): Events.panic.emit(false)
-	if Input.is_action_just_pressed("screenshot"): screenshot()
+	if Input.is_action_just_pressed("screenshot"): 
+		write('Capture: ' + screenshot())
+	
+	if Input.is_action_just_pressed('hax'):
+		write(_get_all_inputs())
 	
 	if Input.is_action_pressed("modifier"): 
 		if Input.is_action_just_pressed("add"): GlobalInfo.energy_cores += 1
 		if Input.is_action_just_pressed("remove"): GlobalInfo.energy_cores -= 1
+		if Input.is_action_just_pressed('toggle_inf_resources'):
+			GlobalInfo.is_infinite_cores = not GlobalInfo.is_infinite_cores
+			write('Infinite cores: ' + str(GlobalInfo.is_infinite_cores))
 	else:
 		if Input.is_action_just_pressed("add"): GlobalInfo.energy_count += 1
 		if Input.is_action_just_pressed("remove"): GlobalInfo.energy_count -= 1
-func screenshot()-> void:
+		if Input.is_action_just_pressed('toggle_inf_resources'):
+			GlobalInfo.is_infinite_energy = not GlobalInfo.is_infinite_energy
+			write('Infinite energy: ' + str(GlobalInfo.is_infinite_energy))
+
+## Returns path
+func screenshot()-> String:
 	var i: int = 0
 	while true:
 		var file_name: String = ProjectSettings.globalize_path(
@@ -26,4 +47,46 @@ func screenshot()-> void:
 			continue
 		get_viewport().get_texture().get_image().save_png(file_name)
 		print("Screenshot captured. " + file_name)
-		break
+		return file_name
+	return 'failed'
+
+var _token: Funky.CancellationToken
+func write(txt: String)-> void:
+	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
+	if _token:  _token.is_canceled = true
+	_token = Funky.CancellationToken.new()
+	_debugging_label.show()
+	_debugging_label.text = txt
+	_debugging_label.modulate.a = 1
+	await get_tree().create_timer(3).timeout
+	if _token.is_canceled: return
+	while _debugging_label.modulate.a > 0:
+		if _token.is_canceled: 
+			_debugging_label.modulate.a = 1
+			return
+		_debugging_label.modulate.a = clamp(
+			_debugging_label.modulate.a - 0.01, 0, 1)
+		await get_tree().physics_frame
+	_debugging_label.hide()
+
+func _get_all_inputs()-> String:
+	var out: String
+	for action: String in InputMap.get_actions():
+		if action.begins_with('ui'): continue
+		out += action + ': '
+		for event: InputEvent in InputMap.action_get_events(action):
+			out += event.as_text() + ' '
+		out += '\n'
+	return out
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+#
