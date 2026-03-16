@@ -37,8 +37,6 @@ func _ready():
 	
 	state = State.DISABLED
 
-func _physics_process(delta):
-	pass
 
 func _on_key_pressed(key: KeypadButton)-> void:
 	if not(state == State.READY or state == State.DISABLED):

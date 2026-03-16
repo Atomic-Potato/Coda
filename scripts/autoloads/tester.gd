@@ -52,16 +52,19 @@ func screenshot()-> String:
 
 var _token: Funky.CancellationToken
 func write(txt: String)-> void:
-	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
 	if _token:  _token.is_canceled = true
 	_token = Funky.CancellationToken.new()
+	_write_helper(txt, _token)
+	
+func _write_helper(txt: String, token: Funky.CancellationToken)-> void:
+	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
 	_debugging_label.show()
 	_debugging_label.text = txt
 	_debugging_label.modulate.a = 1
 	await get_tree().create_timer(3).timeout
-	if _token.is_canceled: return
+	if token.is_canceled: return
 	while _debugging_label.modulate.a > 0:
-		if _token.is_canceled: 
+		if token.is_canceled: 
 			_debugging_label.modulate.a = 1
 			return
 		_debugging_label.modulate.a = clamp(

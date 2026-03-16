@@ -52,7 +52,6 @@ func _update_state_logic()-> void:
 	
 		State.READY:
 			_small_light.blink()
-			print('setting 0')
 			_big_light.set_brightness(0)
 			_button.toggle_disabled(false)
 		
