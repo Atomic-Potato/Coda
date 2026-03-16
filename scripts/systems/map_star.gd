@@ -46,7 +46,6 @@ func _ready():
 	fone_dock.state_changed.connect(_on_dock_state_changed)
 	time_scope.state_changed.connect(_on_scope_state_changed)
 	
-
 func on_show_tab()-> void:
 	_update_arrows_visiblity()
 	_update_select_visibility()

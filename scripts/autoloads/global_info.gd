@@ -1,11 +1,18 @@
 ## class_name GlobalInfo
 extends Node
 
-const MAX_CORES: int = 3
-const MAX_ENERGY: int = 10
+@export var MAX_CORES: int = 3
+@export var MAX_ENERGY: int = 10
 
-var is_infinite_energy: bool = false
-var is_infinite_cores: bool = false
+var is_infinite_energy: bool = false:
+	set(v):
+		is_infinite_energy = true
+		energy_count = MAX_ENERGY
+		
+var is_infinite_cores: bool = false:
+	set(v):
+		is_infinite_cores = v
+		energy_cores = MAX_CORES
 
 enum COST {
 	SECTOR = 1,

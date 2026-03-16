@@ -940,6 +940,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("12_1fput")
 _dragging_range = Vector2(-121, 0)
+_is_closed_on_ready = false
 _drag_hitbox = NodePath("AnimParent/grab_hitbox")
 _anim_player = NodePath("AnimationPlayer")
 _tabs_manager = NodePath("AnimParent/ScreenTabsManager")
