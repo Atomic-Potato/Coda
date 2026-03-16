@@ -137,13 +137,18 @@ func _show_prev_star():
 	_update_arrows_visiblity()
 	_update_select_visibility()
 
+var _lumin_cancel_token: Funky.CancellationToken
 func _on_lumin_state_changed()-> void:
+	if _lumin_cancel_token: _lumin_cancel_token.is_canceled = true
+	_lumin_cancel_token = Funky.CancellationToken.new()
 	Funky.write_cascading_text(
 		_label_lumin_state,
-		str((LuminosityMeter.State.keys())[lumin_meter.state])
+		str((LuminosityMeter.State.keys())[lumin_meter.state]),
+		0.025, _lumin_cancel_token
 	)
 	
 
+var _fone_cancel_token: Funky.CancellationToken
 func _on_dock_state_changed()-> void:
 	var text: String = str(FoneDock.State.find_key(fone_dock.state))
 	match fone_dock.state:
@@ -155,13 +160,13 @@ func _on_dock_state_changed()-> void:
 			if fone_dock.state == FoneDock.State.READY and star.is_signal_echo_scanned:
 				text = 'CALLED'
 			Events.map.updated_screen.emit()
-	Funky.write_cascading_text(_label_dial_state, text)
+	if _fone_cancel_token: _fone_cancel_token.is_canceled = true
+	_fone_cancel_token = Funky.CancellationToken.new()
+	Funky.write_cascading_text(_label_dial_state, text, 0.025, _fone_cancel_token)
 
 var _scope_cancel_token: Funky.CancellationToken
 func _on_scope_state_changed(prev_state: TimeScope.State)-> void:
-	# canceling previous text
 	if _scope_cancel_token: _scope_cancel_token.is_canceled = true
-	# writing new text
 	_scope_cancel_token = Funky.CancellationToken.new()
 	Funky.write_cascading_text(
 		_label_scope_state,
