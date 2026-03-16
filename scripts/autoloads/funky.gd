@@ -38,6 +38,9 @@ func get_ticks_sec()-> float: return Time.get_ticks_msec() * 0.001
 class CancellationToken:
 	var is_canceled: bool = false
 	var is_job_done: bool = false
+	
+	func CancellationToken():
+		pass
 
 
 

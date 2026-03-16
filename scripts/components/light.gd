@@ -62,8 +62,14 @@ func blink():
 	if is_panicing: return
 	_anim_player.play(ANIM_BLINK, -1, blink_speed)
 
+var _token: Funky.CancellationToken
 ## Sets the brightness value and stops any animations
 func set_brightness(value: float, interpolate: bool = true, time: float = .25)-> void:
+	if _token: _token.is_canceled = true
+	_token = Funky.CancellationToken.new()
+	_set_brightness_helper(value, interpolate, time, _token)
+	
+func _set_brightness_helper(value: float, interpolate: bool, time: float, token: Funky.CancellationToken)-> void:
 	if is_panicing: return
 	
 	if _anim_player.is_playing(): _anim_player.pause()
@@ -74,10 +80,12 @@ func set_brightness(value: float, interpolate: bool = true, time: float = .25)->
 		var t: float = 0
 		var time_start: float = Time.get_ticks_msec() 
 		while t < 1:
+			if token.is_canceled: return
 			t = remap(Time.get_ticks_msec(), time_start, time_start + time * 1000, 0, 1)
 			t = clamp(t, 0, 1)
 			brightness = lerp(value_initial, value, t)
 			await get_tree().process_frame
+
 
 func _panic(toggled_on: bool):
 	if not can_panic: return

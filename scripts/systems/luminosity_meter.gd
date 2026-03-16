@@ -16,7 +16,7 @@ var state: State:
 			state = v
 			state_changed.emit()
 enum State{
-	DISABLED, READY, SCANNED
+	NULL, DISABLED, READY, SCANNED
 }
 
 signal star_changed
@@ -29,46 +29,43 @@ var star: Star:
 var _is_panicing: bool
 
 func _ready():
-	_hide_lights()
-	star_changed.connect(_on_star_changed)
+	star_changed.connect(_select_state)
 	_button.button_down.connect(_on_button)
+	state_changed.connect(_update_state_logic)
 	Events.panic.connect(_panic)
+	_select_state()
 
-func _on_star_changed()-> void:
+func _select_state()-> void:
 	if not star:
-		state = State.DISABLED 
-		_hide_lights()
+		state = State.DISABLED
 	else:
-		_adjust_lights()
-
-func _hide_lights()-> void:
-	_small_light.set_brightness(0)
-	_big_light.set_brightness(0)
-
-func _on_button()-> void:
-	if not (star and not star.is_luminosity_scanned and not _is_panicing): return
-	star.is_luminosity_scanned = true
-	GlobalInfo.energy_count -= GlobalInfo.COST.SCAN_LUMIN
-	_adjust_lights()
-
-func _adjust_lights()-> void:
-	if not star: return
-	if not star.is_explored:
 		if star.is_luminosity_scanned:
 			state = State.SCANNED
+		else:
+			state = State.READY
+
+func _update_state_logic()-> void:
+	match state:
+		State.DISABLED:
+			_small_light.set_brightness(0)
+			_big_light.set_brightness(0)
+	
+		State.READY:
+			_small_light.blink()
+			print('setting 0')
+			_big_light.set_brightness(0)
+			_button.toggle_disabled(false)
+		
+		State.SCANNED:
 			_small_light.set_brightness(1)
 			_adjust_big_light_brightness(2.25)
 			_button.toggle_disabled(true)
-		else: 
-			state = State.READY
-			_small_light.blink()
-			_big_light.set_brightness(0)
-			_button.toggle_disabled(false)
-	else:
-		state = State.SCANNED
-		_small_light.set_brightness(1)
-		_adjust_big_light_brightness()
-		_button.toggle_disabled(true)
+
+func _on_button()-> void:
+	if not (star and not star.is_luminosity_scanned): return
+	star.is_luminosity_scanned = true
+	GlobalInfo.energy_count -= GlobalInfo.COST.SCAN_LUMIN
+	_select_state()
 
 func _adjust_big_light_brightness(time: float = .25)-> void:
 	match star.lumin:
