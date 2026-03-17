@@ -23,6 +23,9 @@ class MapEvents:
 	signal tab_changed(tab: Tab, previous_tab: Tab)
 	signal star_selected(star: Star, normalized_position: Vector2)
 	signal updated_screen
+	
+	signal cable_plugged
+	signal cable_unplugged
 
 class LandLineEvents:
 	signal called_number(number: int)

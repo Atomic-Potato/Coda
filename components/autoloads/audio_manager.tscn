@@ -1,0 +1,36 @@
+[gd_scene load_steps=4 format=3 uid="uid://0s66tso273cp"]
+
+[ext_resource type="Script" uid="uid://ck6pcv5q6owjb" path="res://scripts/autoloads/audio_manager.gd" id="1_t5c0x"]
+[ext_resource type="Script" uid="uid://2a7yrxp1q851" path="res://scripts/systems/sound.gd" id="2_63cro"]
+[ext_resource type="AudioStream" uid="uid://bntd0k81tqoqx" path="res://audio/sfx/super_computer/cable_plugs.wav" id="3_lgrp4"]
+
+[node name="AudioManager" type="Control" node_paths=PackedStringArray("sfx_cable_plug", "sfx_cable_unplug")]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t5c0x")
+sfx_cable_plug = NodePath("SFX/CablePlug")
+sfx_cable_unplug = NodePath("SFX/CableUnplug")
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="CablePlug" type="Node" parent="SFX"]
+script = ExtResource("2_63cro")
+bus = 1
+streams = Array[AudioStream]([ExtResource("3_lgrp4")])
+metadata/_custom_type_script = "uid://2a7yrxp1q851"
+
+[node name="CableUnplug" type="Node" parent="SFX"]
+script = ExtResource("2_63cro")
+bus = 1
+streams = Array[AudioStream]([ExtResource("3_lgrp4")])
+metadata/_custom_type_script = "uid://2a7yrxp1q851"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]

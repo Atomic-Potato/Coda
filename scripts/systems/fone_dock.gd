@@ -102,15 +102,16 @@ func _on_star_changed()-> void:
 
 func _on_state_changed()-> void:
 	match state:
-		State.READY:
-			if star and star.is_signal_echo_scanned:
-				_light.set_brightness(1)
-			else:
-				_light.blink()
 		State.DISABLED:
 			_light.set_brightness(0)
 		_:
-			_light.set_brightness(1)
+			if star: 
+				if star.is_signal_echo_scanned:
+					_light.set_brightness(1)
+				else:
+					_light.blink()
+			else:
+				_light.set_brightness(0)
 	if state == State.RINGING:
 		fone.animator.play("ring")
 	else:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=126 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=128 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -72,6 +72,7 @@
 [ext_resource type="PackedScene" uid="uid://mvthrf6t6ka7" path="res://components/buttons/keypad/keypad_button_11.tscn" id="47_vg6jq"]
 [ext_resource type="PackedScene" uid="uid://gvph8th54n4e" path="res://components/buttons/keypad/keypad_button_12.tscn" id="48_tbigj"]
 [ext_resource type="Texture2D" uid="uid://chh4rxstodyba" path="res://graphics/textures/texture_rope_1.png" id="54_g5y6o"]
+[ext_resource type="AudioStream" uid="uid://bl62g7hfj8omc" path="res://audio/test_audio/female_voice.wav" id="73_lwrit"]
 
 [sub_resource type="Animation" id="Animation_1fput"]
 length = 0.001
@@ -883,12 +884,22 @@ _data = {
 &"ring": SubResource("Animation_8rxa6")
 }
 
+[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_101e6"]
+clip_count = 1
+clip_0/name = &"Female Voice"
+clip_0/stream = ExtResource("73_lwrit")
+clip_0/auto_advance = 0
+
 [node name="main" type="Node"]
 
 [node name="2D World" type="Node2D" parent="."]
 
 [node name="Camera2D" type="Camera2D" parent="2D World"]
 offset = Vector2(128, 96)
+
+[node name="AudioListener2D" type="AudioListener2D" parent="2D World"]
+position = Vector2(128, 96)
+current = true
 
 [node name="Ship" type="Control" parent="."]
 layout_mode = 3
@@ -2397,3 +2408,11 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("1_2262g")
 stretch_mode = 2
+
+[node name="AudioTest" type="Node" parent="."]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioTest"]
+stream = ExtResource("73_lwrit")
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="AudioTest"]
+stream = SubResource("AudioStreamInteractive_101e6")

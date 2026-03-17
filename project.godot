@@ -15,12 +15,17 @@ run/main_scene="uid://b22bc2m4n4nyi"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="res://audio/default_bus_layout.tres"
+
 [autoload]
 
 Events="*res://scripts/autoloads/events.gd"
 Funky="*res://scripts/autoloads/funky.gd"
 GlobalInfo="*res://components/autoloads/global_info.tscn"
 Tester="*res://components/autoloads/tester.tscn"
+AudioManager="*res://components/autoloads/audio_manager.tscn"
 
 [display]
 

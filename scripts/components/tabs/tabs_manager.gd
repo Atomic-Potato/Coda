@@ -35,6 +35,7 @@ func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 		_activation_light.set_brightness(0)
 		_screen_sprite.show()
 		_screen_sprite.play(ANIM_NO_SIGNAL)
+		Events.map.cable_unplugged.emit()
 	else:
 		if current_active_tab: 
 			current_active_tab.hide()
@@ -47,6 +48,7 @@ func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 		for cable: TabCable in _tab_cables:
 			if cable != tab_cable: cable.unplug_cable()
 		
+		Events.map.cable_plugged.emit()
 		_activation_light.set_brightness(1)
 		_screen_sprite.show()
 		_screen_sprite.play(ANIM_TAB_SWITCH)
