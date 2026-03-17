@@ -65,15 +65,18 @@ func _update_state():
 				tabs_manager.switch_to_tab(null, null)
 			_rope_renderer.has_endpoint = true
 			_rope_renderer.end_point_texture.texture = _released_texture
+			Events.map.cable_grab.emit()
 			
 		State.JUST_RELEASED:
 			_state_update_just_released()
+			Events.map.cable_drop.emit()
 		
 		State.RELEASED:
 			if pow(_rope_renderer.get_rope_max_length(), 2) \
 				>= _rope_renderer.start_point.global_position.distance_squared_to(
 					_rope_renderer.end_point.global_position):
 				_rope_renderer.extra_node_distance -= 1
+				Events.map.cable_drag_in.emit()
 		
 		State.GRABBED:
 			var is_over_input: bool =  Funky.is_mouse_over(tabs_manager.cable_input_hitbox)
@@ -94,6 +97,7 @@ func _update_state():
 				< _rope_renderer.start_point.global_position.distance_squared_to(
 					get_global_mouse_position()):
 				_rope_renderer.extra_node_distance += 1
+				Events.map.cable_drag_out.emit()
 
 func _activate_tab()-> void:
 	tabs_manager.switch_to_tab(tab, self)

@@ -26,6 +26,10 @@ class MapEvents:
 	
 	signal cable_plugged
 	signal cable_unplugged
+	signal cable_drag_out
+	signal cable_drag_in
+	signal cable_drop
+	signal cable_grab
 
 class LandLineEvents:
 	signal called_number(number: int)

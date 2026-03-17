@@ -4,16 +4,58 @@ extends Node
 @export_category('SFX: Super Puter')
 @export var sfx_cable_plug: Sound
 @export var sfx_cable_unplug: Sound
+@export var sfx_cable_drag_in: Sound
+@export var sfx_cable_drag_out: Sound
+@export var sfx_cable_drop: Sound
+@export var sfx_cable_grab: Sound
 
 func play_sound(s: Sound)-> void:
-	var player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
+	if not s or s.volume_db == -80: return
+	if s.delay_till_next_play_ms > 0:
+		var ticks: int = Time.get_ticks_msec()
+		if  ticks - s.last_play_time_ms < s.delay_till_next_play_ms:
+			return
+		else: s.last_play_time_ms = ticks 
+	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	s.player_instances.append(player)
 	add_child(player)
-	player.stream = s.streams[0]
+	
+	
+	var randomizer: AudioStreamRandomizer = AudioStreamRandomizer.new()
+	randomizer.random_pitch = s.random_pitch
+	randomizer.random_volume_offset_db = s.random_volume_offset_db
+	for stream: AudioStream in s.streams:
+		randomizer.add_stream(0, stream)
+	
+	player.stream = randomizer
+	player.volume_db = s.volume_db
+	player.pitch_scale = s.pitch_scale
 	player.bus = str(s.Bus.get(s.bus))
 	player.play()
 	await player.finished
 	player.queue_free()
+	s.player_instances.remove_at(s.player_instances.find(player))
 
 func _ready():
 	Events.map.cable_plugged.connect(func(): play_sound(sfx_cable_plug))
 	Events.map.cable_unplugged.connect(func(): play_sound(sfx_cable_unplug))
+	Events.map.cable_drag_in.connect(func(): play_sound(sfx_cable_drag_in))
+	Events.map.cable_drag_out.connect(func(): play_sound(sfx_cable_drag_out))
+	Events.map.cable_grab.connect(func(): play_sound(sfx_cable_grab))
+	Events.map.cable_drop.connect(func(): play_sound(sfx_cable_drop))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#
