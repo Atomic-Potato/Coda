@@ -8,6 +8,14 @@ extends Node
 @export var sfx_cable_drag_out: Sound
 @export var sfx_cable_drop: Sound
 @export var sfx_cable_grab: Sound
+@export var sfx_character_tick_device_state: Sound
+@export var sfx_handle_grab: Sound
+@export var sfx_handle_let_go: Sound
+
+@export_category('SFX: Small Puter')
+@export var sfx_character_tick_main: Sound
+@export var sfx_character_tick_secondary: Sound
+
 
 func play_sound(s: Sound)-> void:
 	if not s or s.volume_db == -80: return
@@ -43,6 +51,12 @@ func _ready():
 	Events.map.cable_drag_out.connect(func(): play_sound(sfx_cable_drag_out))
 	Events.map.cable_grab.connect(func(): play_sound(sfx_cable_grab))
 	Events.map.cable_drop.connect(func(): play_sound(sfx_cable_drop))
+	Events.map.device_state_character_written.connect(func(): play_sound(sfx_character_tick_device_state))
+	Events.map.handle_grab.connect(func(): play_sound(sfx_handle_grab))
+	Events.map.handle_let_go.connect(func(): play_sound(sfx_handle_let_go))
+	
+	Events.small_puter.character_written_main.connect(func(): play_sound(sfx_character_tick_main))
+	Events.small_puter.character_written_secondary.connect(func(): play_sound(sfx_character_tick_secondary))
 
 
 

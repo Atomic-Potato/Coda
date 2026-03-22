@@ -47,6 +47,7 @@ func _update_computer_dragging()-> void:
 	if _is_dragging:
 		if Input.is_action_just_released("tap"):
 			_is_dragging = false
+			Events.map.handle_let_go.emit()
 		else:
 			var offset: float = get_global_mouse_position().y - _previous_mouse_poisition.y
 			_super_computer_parent.position.y = clamp(
@@ -55,6 +56,7 @@ func _update_computer_dragging()-> void:
 	else:
 		if _is_mouse_over_grab and Input.is_action_just_pressed("tap"):
 			_is_dragging = true
+			Events.map.handle_grab.emit()
 
 func play_open(force: bool = false):
 	if force or (not _is_open and not _anim_player.is_playing()):

@@ -3,6 +3,7 @@ extends Node
 
 var global_info: GlobalInfoEvents = GlobalInfoEvents.new()
 var map: MapEvents = MapEvents.new()
+var small_puter: SmallPuterEvents = SmallPuterEvents.new()
 var energy_dashboard: EnergyDashboardEvents = EnergyDashboardEvents.new()
 var landline: LandLineEvents = LandLineEvents.new()
 signal panic(toggled_on: bool)
@@ -30,6 +31,10 @@ class MapEvents:
 	signal cable_drag_in
 	signal cable_drop
 	signal cable_grab
+	
+	signal device_state_character_written
+	signal handle_grab
+	signal handle_let_go
 
 class LandLineEvents:
 	signal called_number(number: int)
@@ -38,3 +43,9 @@ class EnergyDashboardEvents:
 	signal launched()
 	signal launch_covered_screen()
 	signal launch_ended()
+
+class SmallPuterEvents:
+	signal character_written_main
+	signal character_written_secondary
+	signal character_written_center
+	

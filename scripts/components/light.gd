@@ -58,9 +58,17 @@ func _ready():
 	if not Engine.is_editor_hint():
 		Events.panic.connect(_panic)
 
+var _blink_token: Funky.CancellationToken
 func blink():
+	if _blink_token: _blink_token.is_canceled = true
+	_blink_token = Funky.CancellationToken.new()
+	_blink_helper(_blink_token)
+func _blink_helper(token: Funky.CancellationToken)-> void:
 	if is_panicing: return
+	await get_tree().create_timer(randf() * 1).timeout
 	_anim_player.play(ANIM_BLINK, -1, blink_speed)
+	
+
 
 var _token: Funky.CancellationToken
 ## Sets the brightness value and stops any animations

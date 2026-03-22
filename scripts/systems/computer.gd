@@ -22,9 +22,19 @@ const DOWN: int = 3
 var _is_blink: bool = true
 var _stars_normalized_positions: Array[Vector2]
 
+var _main_display: WritingDisplay = WritingDisplay.new()
+var _secondary_display: WritingDisplay = WritingDisplay.new()
+var _center_display: WritingDisplay = WritingDisplay.new()
+
 func _ready():
 	_label_main.text = ""
 	_label_secondary.text = ""
+	
+	_main_display.label = _label_main
+	_main_display.signal_on_char_write = Events.small_puter.character_written_main
+	_secondary_display.label = _label_secondary
+	_secondary_display.signal_on_char_write = Events.small_puter.character_written_secondary
+	
 	Events.global_info.galaxy_changed.connect(_on_galaxy_changed)
 	Events.global_info.destination_galaxy_changed.connect(_on_destination_galaxy_changed)
 	
@@ -37,41 +47,42 @@ func _ready():
 	Events.map.revealed_sector.connect(_on_reavled_sector)
 	_blink()
 
-func _clear_main()-> void: _write_text(_label_main, "", false)
-func _clear_secondary()-> void: _write_text(_label_secondary, "", false)
+func _clear_main()-> void: _write_text(_main_display, "", false)
+func _clear_secondary()-> void: _write_text(_secondary_display, "", false)
 
 func _on_galaxy_changed():
-	_write_text(_label_secondary, "orbit: " + GlobalInfo.galaxy.name, false)
+	_write_text(_secondary_display, "orbit: " + GlobalInfo.galaxy.name, false)
 func _on_destination_galaxy_changed():
 	var galaxy: Galaxy = GlobalInfo.destination_galaxy
 	if not galaxy: return
 	_write_text(
-		_label_main, 
+		_main_display, 
 		"Dest:\n" + galaxy.name + "\nCores: " + str(galaxy.required_cores) \
 		if galaxy else ""
 	)
 
 func _on_star_changed():
-	_write_text(_label_secondary, GlobalInfo.star.name, false)
+	_write_text(_secondary_display, GlobalInfo.star.name, false)
 func _on_destination_star_changed():
 	var star: Star = GlobalInfo.destination_star
 	if not star: return
 	var _name: String = star.name if star.is_explored else "unknown"
 	_write_text(
-		_label_main, 
+		_main_display, 
 		"Dest:\n" + _name + "\nEnergy: " + str(GlobalInfo.COST.STAR_LAUNCH) \
 		if star else ""
 	)
 
-func _write_text(label: Label, text: String, is_stop_blink: bool = true)-> void:
+func _write_text(display: WritingDisplay, text: String, is_stop_blink: bool = true)-> void:
 	if is_stop_blink: _is_blink = false
 	
 	_visuals_parent.modulate.a = 0
-	label.self_modulate.a = 1
-	await Funky.write_cascading_text(label, text, _character_delay)
+	display.label.self_modulate.a = 1
+	display.refresh_token()
+	await Funky.write_cascading_text(display.label, text, _character_delay, display.cancel_token, display.signal_on_char_write)
 	await get_tree().create_timer(1).timeout
-	if _visuals_parent.visible and label == _label_main:
-		label.self_modulate.a = 0
+	if _visuals_parent.visible and display.label == _label_main:
+		display.label.self_modulate.a = 0
 	_visuals_parent.modulate.a = 1
 	
 	_is_blink = true
@@ -132,3 +143,19 @@ func _on_star_selected(star: Star, normalized_position: Vector2)-> void:
 		Vector2i(pos.x, pos.y + _selection_margin - .5))
 	
 	_selection_anim.play('flicker_selection', -1, 2)
+
+class WritingDisplay: 
+	var label: Label
+	var signal_on_char_write: Signal
+	var cancel_token: Funky.CancellationToken = Funky.CancellationToken.new()
+	
+	func refresh_token()-> void:
+		cancel_token.is_canceled = true
+		cancel_token = Funky.CancellationToken.new()
+
+
+
+
+
+
+#

@@ -5,8 +5,11 @@ func is_mouse_over(node: Control) -> bool:
 	var local_mouse := node.get_local_mouse_position()
 	return Rect2(Vector2.ZERO, node.size).has_point(local_mouse) 
 
-func write_cascading_text(label: Label, text: String, 
-delay: float = 0.025, cancel_token: CancellationToken = null)-> void:
+var _dummy_signal: Signal ## NOTE: i made this so i wouldnt create a signal each call
+func write_cascading_text(label: Label, text: String,
+delay: float = 0.025, cancel_token: CancellationToken = null, 
+signal_on_char: Signal = _dummy_signal, force_write: bool = false)-> void:
+	if text == label.text and not force_write: return
 	if not text.is_empty(): label.text = ''
 	var index: int = 0
 	while true:
@@ -14,12 +17,14 @@ delay: float = 0.025, cancel_token: CancellationToken = null)-> void:
 		if text:
 			label.text += text[index]
 			index+=1
+			signal_on_char.emit()
 			if index == text.length():
 				break
 		else:
 			if not label.text:
 				break
 			label.text = label.text.erase(label.text.length()-1)
+			signal_on_char.emit()
 		await get_tree().create_timer(delay).timeout
 
 ## Returns the distance of current from target between 0 and 1

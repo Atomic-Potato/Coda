@@ -15,3 +15,8 @@ enum Bus{
 
 var player_instances: Array[AudioStreamPlayer]
 var last_play_time_ms: int
+
+var guid: int
+
+func _ready():
+	guid = GlobalInfo.get_guid()
