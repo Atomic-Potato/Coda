@@ -1,4 +1,4 @@
-[gd_scene load_steps=128 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=126 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -40,7 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://s0cmr524q03v" path="res://graphics/ship/guide/guide.png" id="32_42es5"]
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="32_duofn"]
 [ext_resource type="Texture2D" uid="uid://cpbumr4c87th1" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_front.png" id="32_f1mgo"]
-[ext_resource type="Script" uid="uid://nd0gxsjitk0y" path="res://scripts/systems/time_scope.gd" id="32_kgj6e"]
+[ext_resource type="Script" path="res://scripts/systems/time_scope.gd" id="32_kgj6e"]
 [ext_resource type="Texture2D" uid="uid://d6pwgh0k6fih" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_underlay.png" id="33_05fi1"]
 [ext_resource type="Texture2D" uid="uid://cki61m38rr342" path="res://graphics/ship/time_scope/time_scope_back.png" id="33_8rxa6"]
 [ext_resource type="PackedScene" uid="uid://bs4prcymjab6g" path="res://scripts/_testing/sine_wave.tscn" id="33_jgd10"]
@@ -49,22 +49,22 @@
 [ext_resource type="PackedScene" uid="uid://c1385oa35fpoj" path="res://components/light_square.tscn" id="34_cysbd"]
 [ext_resource type="PackedScene" uid="uid://cox56tmwpjmwt" path="res://components/buttons/button.tscn" id="34_egc1g"]
 [ext_resource type="PackedScene" uid="uid://cre6k68chekb1" path="res://components/light.tscn" id="34_y60h0"]
-[ext_resource type="Script" uid="uid://cwa6yu7dx654v" path="res://scripts/systems/fone_dock.gd" id="36_map8x"]
+[ext_resource type="Script" path="res://scripts/systems/fone_dock.gd" id="36_map8x"]
 [ext_resource type="Texture2D" uid="uid://dkrq5er7etygu" path="res://graphics/ship/coms/coms.png" id="36_y60h0"]
 [ext_resource type="PackedScene" uid="uid://bpurv2v7yx5hj" path="res://components/buttons/keypad/keypad_button_1.tscn" id="37_eoee5"]
-[ext_resource type="Script" uid="uid://bidkythx8sgv2" path="res://scripts/systems/fone.gd" id="37_r708q"]
+[ext_resource type="Script" path="res://scripts/systems/fone.gd" id="37_r708q"]
 [ext_resource type="PackedScene" uid="uid://kngd2p2gh6d3" path="res://components/buttons/keypad/keypad_button_2.tscn" id="38_gutiw"]
 [ext_resource type="PackedScene" uid="uid://cxb367pfgtxqp" path="res://components/switch_small.tscn" id="38_xw4ao"]
 [ext_resource type="Texture2D" uid="uid://bdrtijwg58jsi" path="res://graphics/ship/coms/phone1.png" id="39_2m3c7"]
 [ext_resource type="Texture2D" uid="uid://cufud5tgd87xs" path="res://graphics/ship/coms/phone2.png" id="39_g5y6o"]
-[ext_resource type="Script" uid="uid://m0e70s7ei6yq" path="res://scripts/systems/guide.gd" id="39_lajhm"]
+[ext_resource type="Script" path="res://scripts/systems/guide.gd" id="39_lajhm"]
 [ext_resource type="PackedScene" uid="uid://c7r2674ujl1lp" path="res://components/buttons/keypad/keypad_button_3.tscn" id="39_xlu2f"]
 [ext_resource type="PackedScene" uid="uid://bbka0hq8w0b37" path="res://components/buttons/keypad/keypad_button_4.tscn" id="40_map8x"]
 [ext_resource type="PackedScene" uid="uid://dl5kg5u7jd1y7" path="res://components/buttons/keypad/keypad_button_5.tscn" id="41_r708q"]
 [ext_resource type="PackedScene" uid="uid://bhvq8hpka6ust" path="res://components/buttons/keypad/keypad_button_6.tscn" id="42_2m3c7"]
 [ext_resource type="PackedScene" uid="uid://cw88m4qav4ks0" path="res://components/graphical/dashboard_tick.tscn" id="42_jt8kp"]
 [ext_resource type="PackedScene" uid="uid://bvkcsyxkwhife" path="res://components/buttons/keypad/keypad_button_7.tscn" id="43_g5y6o"]
-[ext_resource type="Script" uid="uid://tene0bbo1u1m" path="res://scripts/components/handle.gd" id="44_gjtaa"]
+[ext_resource type="Script" path="res://scripts/components/handle.gd" id="44_gjtaa"]
 [ext_resource type="Texture2D" uid="uid://b8fnt5k46u7s7" path="res://graphics/ship/energy_dashboard/launch_handle.png" id="44_lfk36"]
 [ext_resource type="PackedScene" uid="uid://b5osq67p52pop" path="res://components/buttons/keypad/keypad_button_8.tscn" id="44_raj2e"]
 [ext_resource type="PackedScene" uid="uid://l2tb2o2037u7" path="res://components/buttons/keypad/keypad_button_9.tscn" id="45_m7o5q"]
@@ -72,7 +72,6 @@
 [ext_resource type="PackedScene" uid="uid://mvthrf6t6ka7" path="res://components/buttons/keypad/keypad_button_11.tscn" id="47_vg6jq"]
 [ext_resource type="PackedScene" uid="uid://gvph8th54n4e" path="res://components/buttons/keypad/keypad_button_12.tscn" id="48_tbigj"]
 [ext_resource type="Texture2D" uid="uid://chh4rxstodyba" path="res://graphics/textures/texture_rope_1.png" id="54_g5y6o"]
-[ext_resource type="AudioStream" uid="uid://bl62g7hfj8omc" path="res://audio/test_audio/female_voice.wav" id="73_lwrit"]
 
 [sub_resource type="Animation" id="Animation_1fput"]
 length = 0.001
@@ -883,12 +882,6 @@ _data = {
 &"RESET": SubResource("Animation_cysbd"),
 &"ring": SubResource("Animation_8rxa6")
 }
-
-[sub_resource type="AudioStreamInteractive" id="AudioStreamInteractive_101e6"]
-clip_count = 1
-clip_0/name = &"Female Voice"
-clip_0/stream = ExtResource("73_lwrit")
-clip_0/auto_advance = 0
 
 [node name="main" type="Node"]
 
@@ -2408,11 +2401,3 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("1_2262g")
 stretch_mode = 2
-
-[node name="AudioTest" type="Node" parent="."]
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioTest"]
-stream = ExtResource("73_lwrit")
-
-[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="AudioTest"]
-stream = SubResource("AudioStreamInteractive_101e6")

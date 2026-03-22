@@ -11,7 +11,7 @@ func _ready():
 	
 func _ready_deferred()-> void:
 	get_tree().root.move_child(self, get_tree().root.get_child_count() - 1)
-	InputMap
+	
 	
 func _process(_delta):
 	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
