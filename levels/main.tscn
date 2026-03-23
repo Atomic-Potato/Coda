@@ -944,7 +944,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("12_1fput")
 _dragging_range = Vector2(-121, 0)
-_is_closed_on_ready = false
 _drag_hitbox = NodePath("AnimParent/grab_hitbox")
 _anim_player = NodePath("AnimationPlayer")
 _tabs_manager = NodePath("AnimParent/ScreenTabsManager")
@@ -2191,6 +2190,14 @@ _keypad_grid = NodePath("Keypad")
 fone = NodePath("FoneDown/Fone")
 _light = NodePath("Light")
 
+[node name="bg" type="ColorRect" parent="Ship/FoneDock"]
+layout_mode = 0
+offset_left = 222.0
+offset_top = 2.0
+offset_right = 228.0
+offset_bottom = 8.0
+color = Color(0.176471, 0.0862745, 0.172549, 1)
+
 [node name="FoneDown" type="Control" parent="Ship/FoneDock"]
 anchors_preset = 0
 mouse_filter = 2
@@ -2393,9 +2400,15 @@ mouse_filter = 2
 
 [node name="border" type="TextureRect" parent="Ship"]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.0
+offset_top = -96.0
+offset_right = 128.0
+offset_bottom = 96.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2

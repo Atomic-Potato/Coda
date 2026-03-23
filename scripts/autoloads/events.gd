@@ -8,6 +8,9 @@ var energy_dashboard: EnergyDashboardEvents = EnergyDashboardEvents.new()
 var landline: LandLineEvents = LandLineEvents.new()
 signal panic(toggled_on: bool)
 
+signal button_changed_state(high: bool)
+signal switch_changed_state
+
 class GlobalInfoEvents:
 	signal energy_count_changed
 	signal energy_cores_changed

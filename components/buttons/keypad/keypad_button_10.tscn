@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://pa4y0cehgd5p" path="res://graphics/ship/coms/keypad/number_button_pressed10.png" id="1_ikgwa"]
 [ext_resource type="Texture2D" uid="uid://da8aabny04lik" path="res://graphics/ship/coms/keypad/number_button10.png" id="2_mrh0q"]
-[ext_resource type="Script" uid="uid://c1lanthuaodtf" path="res://scripts/components/keypad_button.gd" id="3_mrh0q"]
+[ext_resource type="Script" path="res://scripts/components/keypad_button.gd" id="3_mrh0q"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bb4ew"]
 
@@ -12,7 +12,7 @@ texture = ExtResource("1_ikgwa")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8jebq"]
 texture = ExtResource("2_mrh0q")
 
-[node name="Button" type="Button" node_paths=PackedStringArray("button")]
+[node name="Button" type="Button"]
 custom_minimum_size = Vector2(7, 9)
 offset_right = 7.0
 offset_bottom = 6.0
@@ -23,4 +23,3 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_8jebq")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_lloda")
 theme_override_styles/normal = SubResource("StyleBoxTexture_8jebq")
 script = ExtResource("3_mrh0q")
-button = NodePath(".")

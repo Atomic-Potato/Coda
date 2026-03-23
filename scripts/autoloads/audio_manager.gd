@@ -16,6 +16,10 @@ extends Node
 @export var sfx_character_tick_main: Sound
 @export var sfx_character_tick_secondary: Sound
 
+@export_category('Other')
+@export var sfx_switch: Sound
+@export var sfx_button_high: Sound
+@export var sfx_button_low: Sound
 
 func play_sound(s: Sound)-> void:
 	if not s or s.volume_db == -80: return
@@ -45,6 +49,11 @@ func play_sound(s: Sound)-> void:
 	s.player_instances.remove_at(s.player_instances.find(player))
 
 func _ready():
+	Events.button_changed_state.connect(func(high: bool): 
+		if high: play_sound(sfx_button_high)
+		else: play_sound(sfx_button_low))
+	Events.switch_changed_state.connect(func(): play_sound(sfx_switch))
+	
 	Events.map.cable_plugged.connect(func(): play_sound(sfx_cable_plug))
 	Events.map.cable_unplugged.connect(func(): play_sound(sfx_cable_unplug))
 	Events.map.cable_drag_in.connect(func(): play_sound(sfx_cable_drag_in))

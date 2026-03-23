@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://0s66tso273cp"]
+[gd_scene load_steps=17 format=3 uid="uid://0s66tso273cp"]
 
 [ext_resource type="Script" uid="uid://ck6pcv5q6owjb" path="res://scripts/autoloads/audio_manager.gd" id="1_t5c0x"]
 [ext_resource type="Script" uid="uid://2a7yrxp1q851" path="res://scripts/systems/sound.gd" id="2_63cro"]
@@ -10,12 +10,14 @@
 [ext_resource type="AudioStream" uid="uid://dnps7mg4ed62n" path="res://audio/sfx/tick_3.wav" id="8_sv6mf"]
 [ext_resource type="AudioStream" uid="uid://4rq4q0mesyci" path="res://audio/sfx/grab.wav" id="9_1fkai"]
 [ext_resource type="AudioStream" uid="uid://b0pfyvmoksici" path="res://audio/sfx/ambience/ship_ambience.wav" id="9_27qre"]
+[ext_resource type="AudioStream" uid="uid://qslu6jed7jy2" path="res://audio/sfx/buttons/switch.wav" id="10_ki15k"]
 [ext_resource type="Script" uid="uid://c4twfl62nglon" path="res://scripts/systems/music.gd" id="11_cw6j2"]
+[ext_resource type="AudioStream" uid="uid://cql74my10it01" path="res://audio/sfx/buttons/button.wav" id="11_oc6hw"]
 [ext_resource type="AudioStream" uid="uid://dp12nxtex1x88" path="res://audio/music/music_harmonics_1.mp3" id="12_364wp"]
 [ext_resource type="AudioStream" uid="uid://ds23yghkpd5yc" path="res://audio/music/music_slow_guitar_CSHarp.wav" id="13_ki15k"]
 [ext_resource type="AudioStream" uid="uid://ratqcbsjk06l" path="res://audio/music/music_slow_guitar_DSHarp.wav" id="14_oc6hw"]
 
-[node name="AudioManager" type="Control" node_paths=PackedStringArray("sfx_cable_plug", "sfx_cable_unplug", "sfx_cable_drag_in", "sfx_cable_drag_out", "sfx_cable_drop", "sfx_character_tick_device_state", "sfx_handle_grab", "sfx_character_tick_main", "sfx_character_tick_secondary")]
+[node name="AudioManager" type="Control" node_paths=PackedStringArray("sfx_cable_plug", "sfx_cable_unplug", "sfx_cable_drag_in", "sfx_cable_drag_out", "sfx_cable_drop", "sfx_character_tick_device_state", "sfx_handle_grab", "sfx_character_tick_main", "sfx_character_tick_secondary", "sfx_switch", "sfx_button_high", "sfx_button_low")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -25,19 +27,24 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_t5c0x")
-sfx_cable_plug = NodePath("SFX/CablePlug")
-sfx_cable_unplug = NodePath("SFX/CableUnplug")
-sfx_cable_drag_in = NodePath("SFX/CableDragIn")
-sfx_cable_drag_out = NodePath("SFX/CableDragOut")
-sfx_cable_drop = NodePath("SFX/CableDrop")
-sfx_character_tick_device_state = NodePath("SFX/TickDeviceState")
-sfx_handle_grab = NodePath("SFX/HandleGrab")
-sfx_character_tick_main = NodePath("SFX/TickMain")
-sfx_character_tick_secondary = NodePath("SFX/TickMainSecondary")
+sfx_cable_plug = NodePath("SFX/SuperPuter/CablePlug")
+sfx_cable_unplug = NodePath("SFX/SuperPuter/CableUnplug")
+sfx_cable_drag_in = NodePath("SFX/SuperPuter/CableDragIn")
+sfx_cable_drag_out = NodePath("SFX/SuperPuter/CableDragOut")
+sfx_cable_drop = NodePath("SFX/SuperPuter/CableDrop")
+sfx_character_tick_device_state = NodePath("SFX/SmallPuter/TickDeviceState")
+sfx_handle_grab = NodePath("SFX/SuperPuter/HandleGrab")
+sfx_character_tick_main = NodePath("SFX/SmallPuter/TickMain")
+sfx_character_tick_secondary = NodePath("SFX/SmallPuter/TickMainSecondary")
+sfx_switch = NodePath("SFX/Other/SwitchLow")
+sfx_button_high = NodePath("SFX/Other/ButtonHigh")
+sfx_button_low = NodePath("SFX/Other/ButtonLow")
 
 [node name="SFX" type="Node" parent="."]
 
-[node name="CablePlug" type="Node" parent="SFX"]
+[node name="SuperPuter" type="Node" parent="SFX"]
+
+[node name="CablePlug" type="Node" parent="SFX/SuperPuter"]
 script = ExtResource("2_63cro")
 volume_db = -12.925
 pitch_scale = 0.894
@@ -47,14 +54,14 @@ bus = 1
 streams = Array[AudioStream]([ExtResource("5_31854")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
-[node name="CableUnplug" type="Node" parent="SFX"]
+[node name="CableUnplug" type="Node" parent="SFX/SuperPuter"]
 script = ExtResource("2_63cro")
 volume_db = -25.091
 bus = 1
 streams = Array[AudioStream]([ExtResource("4_20v4c")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
-[node name="CableDragOut" type="Node" parent="SFX"]
+[node name="CableDragOut" type="Node" parent="SFX/SuperPuter"]
 script = ExtResource("2_63cro")
 volume_db = -12.5
 pitch_scale = 1.249
@@ -64,7 +71,7 @@ bus = 1
 streams = Array[AudioStream]([ExtResource("6_54j2n")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
-[node name="CableDragIn" type="Node" parent="SFX"]
+[node name="CableDragIn" type="Node" parent="SFX/SuperPuter"]
 script = ExtResource("2_63cro")
 volume_db = -80.0
 delay_till_next_play_ms = 75
@@ -72,7 +79,7 @@ bus = 1
 streams = Array[AudioStream]([ExtResource("5_31854")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
-[node name="CableDrop" type="Node" parent="SFX"]
+[node name="CableDrop" type="Node" parent="SFX/SuperPuter"]
 script = ExtResource("2_63cro")
 volume_db = -6.0
 random_volume_offset_db = 2.0
@@ -80,7 +87,19 @@ bus = 1
 streams = Array[AudioStream]([ExtResource("6_54j2n")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
-[node name="TickMain" type="Node" parent="SFX"]
+[node name="HandleGrab" type="Node" parent="SFX/SuperPuter"]
+script = ExtResource("2_63cro")
+volume_db = -6.0
+pitch_scale = 0.932
+random_pitch = 1.2
+random_volume_offset_db = 3.0
+bus = 1
+streams = Array[AudioStream]([ExtResource("9_1fkai")])
+metadata/_custom_type_script = "uid://2a7yrxp1q851"
+
+[node name="SmallPuter" type="Node" parent="SFX"]
+
+[node name="TickMain" type="Node" parent="SFX/SmallPuter"]
 script = ExtResource("2_63cro")
 volume_db = -19.0
 random_volume_offset_db = 2.0
@@ -89,7 +108,7 @@ bus = 1
 streams = Array[AudioStream]([ExtResource("6_va5yv")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
-[node name="TickMainSecondary" type="Node" parent="SFX"]
+[node name="TickMainSecondary" type="Node" parent="SFX/SmallPuter"]
 script = ExtResource("2_63cro")
 volume_db = -19.0
 random_volume_offset_db = 2.0
@@ -97,7 +116,7 @@ bus = 1
 streams = Array[AudioStream]([ExtResource("7_va5yv")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
-[node name="TickDeviceState" type="Node" parent="SFX"]
+[node name="TickDeviceState" type="Node" parent="SFX/SmallPuter"]
 script = ExtResource("2_63cro")
 volume_db = -24.909
 random_volume_offset_db = 2.0
@@ -105,14 +124,43 @@ bus = 1
 streams = Array[AudioStream]([ExtResource("8_sv6mf")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
-[node name="HandleGrab" type="Node" parent="SFX"]
+[node name="Other" type="Node" parent="SFX"]
+
+[node name="SwitchHigh" type="Node" parent="SFX/Other"]
 script = ExtResource("2_63cro")
-volume_db = -14.772
-pitch_scale = 0.932
+volume_db = -16.0
 random_pitch = 1.2
 random_volume_offset_db = 3.0
 bus = 1
-streams = Array[AudioStream]([ExtResource("9_1fkai")])
+streams = Array[AudioStream]([ExtResource("10_ki15k")])
+metadata/_custom_type_script = "uid://2a7yrxp1q851"
+
+[node name="SwitchLow" type="Node" parent="SFX/Other"]
+script = ExtResource("2_63cro")
+volume_db = -16.0
+random_pitch = 1.2
+random_volume_offset_db = 3.0
+bus = 1
+streams = Array[AudioStream]([ExtResource("10_ki15k")])
+metadata/_custom_type_script = "uid://2a7yrxp1q851"
+
+[node name="ButtonHigh" type="Node" parent="SFX/Other"]
+script = ExtResource("2_63cro")
+volume_db = -6.0
+random_pitch = 1.2
+random_volume_offset_db = 3.0
+bus = 1
+streams = Array[AudioStream]([ExtResource("11_oc6hw")])
+metadata/_custom_type_script = "uid://2a7yrxp1q851"
+
+[node name="ButtonLow" type="Node" parent="SFX/Other"]
+script = ExtResource("2_63cro")
+volume_db = -6.0
+pitch_scale = 0.699
+random_pitch = 1.2
+random_volume_offset_db = 3.0
+bus = 1
+streams = Array[AudioStream]([ExtResource("11_oc6hw")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
 [node name="ShipAmbience" type="AudioStreamPlayer" parent="."]
