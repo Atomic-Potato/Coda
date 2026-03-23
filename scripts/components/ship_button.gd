@@ -12,6 +12,8 @@ signal button_down
 ## NOTE: Honestly chief, i only use this to put a different sound when the button actually does something
 var is_high: bool = true
 
+var _prev_frame_pressed: bool
+
 func _ready():
 	if not button:
 		for child: Node in get_children():
@@ -22,8 +24,23 @@ func _ready():
 	button.button_down.connect(button_down.emit)
 	button.toggled.connect(func(x): Events.switch_changed_state.emit())
 	if not button.toggle_mode:
-		button.button_down.connect(func(): Events.button_changed_state.emit(is_high))
-		button.button_up.connect(func(): Events.button_changed_state.emit(is_high))
+		button.button_down.connect(func(): 
+			#print(name, ' down')
+			Events.button_changed_state.emit(is_high))
+		
+		button.button_up.connect(func(): 
+			print(name,':',button.name, ' up, disabled: ', str(button.disabled))
+			## NOTE: theres an issue with this signal being emitted even when disabled
+			if not button.disabled and _prev_frame_pressed == button.button_pressed: 
+				Events.button_changed_state.emit(is_high)
+		)
+
+func _delayed_process()-> void:
+	while true:
+		_prev_frame_pressed = button.button_pressed
+		await get_tree().process_frame
+		await get_tree().process_frame
+
 
 func _panic(toggled_on: bool) -> void:
 	if not can_panic: return

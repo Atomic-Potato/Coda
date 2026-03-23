@@ -49,6 +49,7 @@ func _update_state_logic()-> void:
 		State.DISABLED:
 			_small_light.set_brightness(0)
 			_big_light.set_brightness(0)
+			_button.toggle_disabled(false)
 			_button.is_high = false
 	
 		State.READY:

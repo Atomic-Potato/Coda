@@ -884,8 +884,6 @@ _data = {
 }
 
 [node name="main" type="Node"]
-metadata/_edit_vertical_guides_ = [5.0, 47.0]
-metadata/_edit_horizontal_guides_ = [143.0, 164.0]
 
 [node name="2D World" type="Node2D" parent="."]
 
@@ -2148,7 +2146,7 @@ mouse_filter = 2
 script = ExtResource("33_mig3l")
 _small_light = NodePath("SmolLight")
 _big_light = NodePath("bigLight")
-_button = NodePath("Button")
+_button = NodePath("LuminButton")
 
 [node name="Underlay" type="TextureRect" parent="Ship/LuminIndicator"]
 layout_mode = 1
@@ -2175,7 +2173,7 @@ offset_bottom = 49.0
 texture = ExtResource("32_f1mgo")
 stretch_mode = 3
 
-[node name="Button" parent="Ship/LuminIndicator" instance=ExtResource("34_egc1g")]
+[node name="LuminButton" parent="Ship/LuminIndicator" instance=ExtResource("34_egc1g")]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 36.0

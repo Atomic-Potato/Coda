@@ -185,7 +185,7 @@ bus = &"Ambient"
 
 [node name="Music" type="Node" parent="." node_paths=PackedStringArray("ambient", "arrival")]
 script = ExtResource("11_cw6j2")
-ambient_music_delay_range = Vector2(30, 60)
+ambient_music_delay_range = Vector2(90, 180)
 delay_before_arrival_music = 1.0
 ambient = NodePath("ambient")
 arrival = NodePath("arrival")
