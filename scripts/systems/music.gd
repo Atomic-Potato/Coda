@@ -39,7 +39,7 @@ func play(s: Sound)-> void:
 	player.stream = randomizer
 	player.volume_db = s.volume_db
 	player.pitch_scale = s.pitch_scale
-	player.bus = str(s.Bus.get(s.bus))
+	player.bus = str(s.Bus.find_key(s.bus))
 	player.play()
 	await player.finished
 	if player:

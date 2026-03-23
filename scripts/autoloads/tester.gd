@@ -35,6 +35,10 @@ func _process(_delta):
 		if Input.is_action_just_pressed('toggle_inf_resources'):
 			GlobalInfo.is_infinite_energy = not GlobalInfo.is_infinite_energy
 			write('Infinite energy: ' + str(GlobalInfo.is_infinite_energy))
+		if Input.is_action_just_pressed("dev_music"):
+			var music: int = AudioServer.get_bus_index("Music")
+			AudioServer.set_bus_mute(music, not AudioServer.is_bus_mute(music))
+			write("mute music: " + str(AudioServer.is_bus_mute(music)))
 
 ## Returns path
 func screenshot()-> String:

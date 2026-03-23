@@ -117,13 +117,14 @@ metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
 [node name="ShipAmbience" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("9_27qre")
-volume_db = -36.0
+volume_db = -32.0
 autoplay = true
 bus = &"Ambient"
 
 [node name="Music" type="Node" parent="." node_paths=PackedStringArray("ambient", "arrival")]
 script = ExtResource("11_cw6j2")
-ambient_music_delay_range = Vector2(10, 10)
+ambient_music_delay_range = Vector2(30, 60)
+delay_before_arrival_music = 1.0
 ambient = NodePath("ambient")
 arrival = NodePath("arrival")
 
