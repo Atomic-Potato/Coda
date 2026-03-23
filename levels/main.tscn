@@ -40,7 +40,7 @@
 [ext_resource type="Texture2D" uid="uid://s0cmr524q03v" path="res://graphics/ship/guide/guide.png" id="32_42es5"]
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="32_duofn"]
 [ext_resource type="Texture2D" uid="uid://cpbumr4c87th1" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_front.png" id="32_f1mgo"]
-[ext_resource type="Script" path="res://scripts/systems/time_scope.gd" id="32_kgj6e"]
+[ext_resource type="Script" uid="uid://nd0gxsjitk0y" path="res://scripts/systems/time_scope.gd" id="32_kgj6e"]
 [ext_resource type="Texture2D" uid="uid://d6pwgh0k6fih" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_underlay.png" id="33_05fi1"]
 [ext_resource type="Texture2D" uid="uid://cki61m38rr342" path="res://graphics/ship/time_scope/time_scope_back.png" id="33_8rxa6"]
 [ext_resource type="PackedScene" uid="uid://bs4prcymjab6g" path="res://scripts/_testing/sine_wave.tscn" id="33_jgd10"]

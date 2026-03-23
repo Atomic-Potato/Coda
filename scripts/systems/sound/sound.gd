@@ -1,0 +1,34 @@
+class_name Sound extends Node
+
+@export_range(-80, 24) var volume_db: float = 0
+@export_range(0.01, 4) var pitch_scale: float = 1
+## The pictch_scale will be the center of this +/- value, 
+## and it should be coded in the audio player what to do with this value.
+## Also check the non exported variables for pitch_min and pitch_max
+@export_range(0, 0.99) var pitch_escalation_range: float = 0
+## Setting this to 1 sets no randomness
+@export_range(1, 16) var random_pitch: float = 1.1
+## Setting this to 1 sets no randomness
+@export_range(1, 40) var random_volume_offset_db: float = 6
+@export var delay_till_next_play_ms: int = 0
+
+@export var bus: Bus
+@export var streams: Array[AudioStream]
+
+enum Bus{
+	Master, Background, Music, Ambient, Phone
+}
+
+var guid: int
+var player_instances: Array[AudioStreamPlayer]
+var last_play_time_ms: int
+
+var pitch_min: float:
+	get: return clamp(pitch_scale - pitch_escalation_range, 0.01, 4)
+	set(v): v # bleh :p
+var pitch_max: float:
+	get: return clamp(pitch_scale + pitch_escalation_range, 0.01, 4)
+	set(v): v # bleh :p
+	
+func _ready():
+	guid = GlobalInfo.get_guid()

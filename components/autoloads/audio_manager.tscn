@@ -1,7 +1,7 @@
 [gd_scene load_steps=17 format=3 uid="uid://0s66tso273cp"]
 
 [ext_resource type="Script" uid="uid://ck6pcv5q6owjb" path="res://scripts/autoloads/audio_manager.gd" id="1_t5c0x"]
-[ext_resource type="Script" uid="uid://2a7yrxp1q851" path="res://scripts/systems/sound.gd" id="2_63cro"]
+[ext_resource type="Script" uid="uid://2a7yrxp1q851" path="res://scripts/systems/sound/sound.gd" id="2_63cro"]
 [ext_resource type="AudioStream" uid="uid://c5u16xyshbobi" path="res://audio/sfx/super_computer/cable_unplug.wav" id="4_20v4c"]
 [ext_resource type="AudioStream" uid="uid://c3yby2bnpgtjk" path="res://audio/sfx/super_computer/cable_pull.wav" id="5_31854"]
 [ext_resource type="AudioStream" uid="uid://bx6dnimmmvstn" path="res://audio/sfx/super_computer/cable_drop.wav" id="6_54j2n"]
@@ -17,7 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://ds23yghkpd5yc" path="res://audio/music/music_slow_guitar_CSHarp.wav" id="13_ki15k"]
 [ext_resource type="AudioStream" uid="uid://ratqcbsjk06l" path="res://audio/music/music_slow_guitar_DSHarp.wav" id="14_oc6hw"]
 
-[node name="AudioManager" type="Control" node_paths=PackedStringArray("sfx_cable_plug", "sfx_cable_unplug", "sfx_cable_drag_in", "sfx_cable_drag_out", "sfx_cable_drop", "sfx_character_tick_device_state", "sfx_handle_grab", "sfx_character_tick_main", "sfx_character_tick_secondary", "sfx_switch", "sfx_button_high", "sfx_button_low")]
+[node name="AudioManager" type="Control" node_paths=PackedStringArray("sfx_cable_plug", "sfx_cable_unplug", "sfx_cable_drag_in", "sfx_cable_drag_out", "sfx_cable_drop", "sfx_character_tick_device_state", "sfx_handle_grab", "sfx_character_tick_main", "sfx_character_tick_secondary", "sfx_scope_handle_tick", "sfx_switch", "sfx_button_high", "sfx_button_low")]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -36,6 +36,7 @@ sfx_character_tick_device_state = NodePath("SFX/SmallPuter/TickDeviceState")
 sfx_handle_grab = NodePath("SFX/SuperPuter/HandleGrab")
 sfx_character_tick_main = NodePath("SFX/SmallPuter/TickMain")
 sfx_character_tick_secondary = NodePath("SFX/SmallPuter/TickMainSecondary")
+sfx_scope_handle_tick = NodePath("SFX/Devices/TimeScopeHandleTick")
 sfx_switch = NodePath("SFX/Other/SwitchLow")
 sfx_button_high = NodePath("SFX/Other/ButtonHigh")
 sfx_button_low = NodePath("SFX/Other/ButtonLow")
@@ -122,6 +123,19 @@ volume_db = -24.909
 random_volume_offset_db = 2.0
 bus = 1
 streams = Array[AudioStream]([ExtResource("8_sv6mf")])
+metadata/_custom_type_script = "uid://2a7yrxp1q851"
+
+[node name="Devices" type="Node" parent="SFX"]
+
+[node name="TimeScopeHandleTick" type="Node" parent="SFX/Devices"]
+script = ExtResource("2_63cro")
+volume_db = -19.0
+pitch_scale = 0.8
+pitch_escalation_range = 0.2
+random_pitch = 1.0
+random_volume_offset_db = 1.0
+bus = 1
+streams = Array[AudioStream]([ExtResource("7_va5yv")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
 
 [node name="Other" type="Node" parent="SFX"]

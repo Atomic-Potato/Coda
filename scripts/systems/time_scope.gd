@@ -96,12 +96,14 @@ func _on_frequency_update(value: float)-> void:
 		_frequency_handle.min_value, _frequency_handle.max_value,
 		frequency_range.x, frequency_range.y)
 	_update_accuracy()
+	Events.time_scope.tick_dragged.emit(value, _frequency_handle.min_value, _frequency_handle.max_value)
 
 func _on_amplitude_update(value: float)-> void:
 	_sine_wave.amplitude = remap(value,
 		_amplitude_handle.min_value, _amplitude_handle.max_value,
 		amplitude_range.x, amplitude_range.y)
 	_update_accuracy()
+	Events.time_scope.tick_dragged.emit(value, _amplitude_handle.min_value, _amplitude_handle.max_value)
 
 func _update_accuracy()-> void:
 	if state != State.ACTIVE: return

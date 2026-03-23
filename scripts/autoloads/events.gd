@@ -5,7 +5,9 @@ var global_info: GlobalInfoEvents = GlobalInfoEvents.new()
 var map: MapEvents = MapEvents.new()
 var small_puter: SmallPuterEvents = SmallPuterEvents.new()
 var energy_dashboard: EnergyDashboardEvents = EnergyDashboardEvents.new()
+var time_scope: TimeScopeEvents = TimeScopeEvents.new()
 var landline: LandLineEvents = LandLineEvents.new()
+
 signal panic(toggled_on: bool)
 
 signal button_changed_state(high: bool)
@@ -38,6 +40,9 @@ class MapEvents:
 	signal device_state_character_written
 	signal handle_grab
 	signal handle_let_go
+
+class TimeScopeEvents:
+	signal tick_dragged(value: float, min: float, max: float)
 
 class LandLineEvents:
 	signal called_number(number: int)
