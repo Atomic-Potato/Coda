@@ -109,10 +109,12 @@ func _update_accuracy()-> void:
 	if state != State.ACTIVE: return
 	
 	var amplitude_distance: float = Funky.get_distance_from_target(
-		_amplitude_handle.value, star.amplitude, 0, 100
+		remap(_amplitude_handle.value, _amplitude_handle.min_value, _amplitude_handle.max_value, 0, 100), 
+		star.amplitude, 0, 100
 	)
 	var frequency_distance: float = Funky.get_distance_from_target(
-		_frequency_handle.value, star.frequency, 0, 100
+		remap(_frequency_handle.value, _frequency_handle.min_value, _frequency_handle.max_value, 0, 100),
+		star.frequency, 0, 100
 	)
 	#print('amp ', int(amplitude_distance * 100), ' freq ', int(frequency_distance*100))
 	var distance: int = remap(amplitude_distance + frequency_distance, 0,2, 0,1) * 100
