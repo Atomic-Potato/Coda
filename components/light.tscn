@@ -45,6 +45,20 @@ tracks/0/keys = {
 "update": 0,
 "values": [0.0, 1.0]
 }
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.13333),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"_emit_light_blink"
+}]
+}
 
 [sub_resource type="Animation" id="Animation_c3j2m"]
 resource_name = "panic"
@@ -74,6 +88,7 @@ _data = {
 scale = Vector2(10, 10)
 script = ExtResource("1_c3j2m")
 brightness = 1.0
+has_blink_sound = null
 _anim_player = NodePath("AnimationPlayer")
 _inner_mesh = NodePath("Inner")
 _outer_mesh = NodePath("Outter")

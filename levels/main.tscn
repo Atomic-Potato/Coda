@@ -985,6 +985,7 @@ scale = Vector2(3, 3)
 scale_range = Vector2(0, 3)
 border_radius = 0.0
 is_blink_on_ready = false
+has_blink_sound = true
 
 [node name="sector_light" parent="Ship/Map_SuperComputer/AnimParent" instance=ExtResource("34_y60h0")]
 position = Vector2(98, 125)
@@ -992,6 +993,7 @@ scale = Vector2(3, 3)
 scale_range = Vector2(0, 3)
 border_radius = 0.0
 is_blink_on_ready = false
+has_blink_sound = true
 
 [node name="star_light" parent="Ship/Map_SuperComputer/AnimParent" instance=ExtResource("34_y60h0")]
 position = Vector2(108, 125)
@@ -999,6 +1001,7 @@ scale = Vector2(3, 3)
 scale_range = Vector2(0, 3)
 border_radius = 0.0
 is_blink_on_ready = false
+has_blink_sound = true
 
 [node name="input_light" parent="Ship/Map_SuperComputer/AnimParent" instance=ExtResource("34_y60h0")]
 position = Vector2(57, 120)
@@ -1006,6 +1009,7 @@ scale = Vector2(3, 3)
 scale_range = Vector2(0, 3)
 border_radius = 0.0
 is_blink_on_ready = false
+has_blink_sound = true
 
 [node name="GalaxyOutputStart" type="Control" parent="Ship/Map_SuperComputer/AnimParent"]
 layout_mode = 3
@@ -1678,6 +1682,7 @@ scale_range = Vector2(0, 30.985)
 texture_size = Vector2(0.26, 0.775)
 border_radius = 0.235
 blink_speed = 0.25
+has_blink_sound = false
 
 [node name="TextureRect" type="TextureRect" parent="Ship/GuideBase"]
 layout_mode = 1
@@ -1705,7 +1710,7 @@ _amplitude_handle = NodePath("AmplitudeHandle")
 _wave_animator = NodePath("BaseTexture/WaveAnimator")
 _accuracy_label = NodePath("BaseTexture/Accuracy")
 _accuracy_light = NodePath("LightSquare")
-_state_light = NodePath("Light")
+_state_light = NodePath("TimeScopeLight")
 _switch = NodePath("BaseTexture/ShipSwitchSmall")
 
 [node name="BackTexture" type="TextureRect" parent="Ship/TimeScope"]
@@ -1740,11 +1745,12 @@ scale = Vector2(1.10144, 1.83111)
 mouse_filter = 2
 color = Color(0.176471, 0.0862745, 0.172549, 1)
 
-[node name="Light" parent="Ship/TimeScope" instance=ExtResource("34_y60h0")]
+[node name="TimeScopeLight" parent="Ship/TimeScope" instance=ExtResource("34_y60h0")]
 position = Vector2(6, 147)
 scale = Vector2(6.855, 6.855)
 scale_range = Vector2(0, 6.855)
 border_radius = 0.25
+has_blink_sound = true
 
 [node name="LightSquare" parent="Ship/TimeScope" instance=ExtResource("34_cysbd")]
 position = Vector2(44.5, 160)
@@ -1917,6 +1923,7 @@ brightness = 0.0
 scale_range = Vector2(0, 5.5)
 border_radius = 0.51
 is_blink_on_ready = false
+has_blink_sound = true
 
 [node name="CoresContainer" type="Control" parent="Ship/EnergyDashboard"]
 layout_mode = 1
@@ -2145,7 +2152,7 @@ layout_mode = 1
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("33_mig3l")
-_small_light = NodePath("SmolLight")
+_small_light = NodePath("LuminIndicatorSmolLight")
 _big_light = NodePath("bigLight")
 _button = NodePath("LuminButton")
 
@@ -2160,12 +2167,14 @@ stretch_mode = 3
 position = Vector2(16.5, 21.5)
 scale = Vector2(23, 23)
 scale_range = Vector2(0, 23)
+has_blink_sound = true
 
-[node name="SmolLight" parent="Ship/LuminIndicator" instance=ExtResource("34_y60h0")]
+[node name="LuminIndicatorSmolLight" parent="Ship/LuminIndicator" instance=ExtResource("34_y60h0")]
 position = Vector2(32, 9)
 scale = Vector2(5, 5)
 scale_range = Vector2(0, 5)
 border_radius = 0.5
+has_blink_sound = true
 
 [node name="Front" type="TextureRect" parent="Ship/LuminIndicator"]
 layout_mode = 1
@@ -2191,7 +2200,7 @@ script = ExtResource("36_map8x")
 _label = NodePath("KeypadLabel")
 _keypad_grid = NodePath("Keypad")
 fone = NodePath("FoneDown/Fone")
-_light = NodePath("Light")
+_light = NodePath("FoneDockLight")
 
 [node name="bg" type="ColorRect" parent="Ship/FoneDock"]
 layout_mode = 0
@@ -2287,11 +2296,12 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Light" parent="Ship/FoneDock" instance=ExtResource("34_y60h0")]
+[node name="FoneDockLight" parent="Ship/FoneDock" instance=ExtResource("34_y60h0")]
 position = Vector2(225, 5)
 scale = Vector2(5, 5)
 scale_range = Vector2(0, 5)
 border_radius = 0.5
+has_blink_sound = true
 
 [node name="DockingHitBox" type="Control" parent="Ship/FoneDock"]
 anchors_preset = 0

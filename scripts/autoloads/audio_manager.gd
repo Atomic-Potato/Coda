@@ -1,6 +1,7 @@
 ## class_name AudioManager
 extends Node
 
+
 @export_category('SFX: Super Puter')
 @export var sfx_cable_plug: Sound
 @export var sfx_cable_unplug: Sound
@@ -27,6 +28,7 @@ extends Node
 @export var sfx_switch: Sound
 @export var sfx_button_high: Sound
 @export var sfx_button_low: Sound
+@export var sfx_light_blink: Sound
 
 ## Returns a sound token to be passed for stop_sound if sound is loopable, otherwise null
 func play_sound(s: Sound, pitch_override: float = -1, parent: Node2D = null)-> SoundToken:
@@ -106,9 +108,9 @@ func _ready():
 		_token_screen_humming = await play_sound(sfx_screen_humming, -1, source)
 	)
 	
+	Events.light_blink.connect(func(): play_sound(sfx_light_blink))
 	Events.small_puter.character_written_main.connect(func(): play_sound(sfx_character_tick_main))
 	Events.small_puter.character_written_secondary.connect(func(): play_sound(sfx_character_tick_secondary))
-	
 	Events.time_scope.tick_dragged.connect(func(value: float, min: float, max: float):
 		play_sound(
 			sfx_scope_handle_tick, 

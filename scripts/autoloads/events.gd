@@ -12,6 +12,7 @@ signal panic(toggled_on: bool)
 
 signal button_changed_state(high: bool)
 signal switch_changed_state
+signal light_blink
 
 class GlobalInfoEvents:
 	signal energy_count_changed
