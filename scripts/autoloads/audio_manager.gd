@@ -12,6 +12,7 @@ extends Node
 @export var sfx_handle_grab: Sound
 @export var sfx_handle_let_go: Sound
 @export var sfx_screen_update: Sound
+@export var sfx_screen_no_signal: Sound
 
 @export_category('SFX: Small Puter')
 @export var sfx_character_tick_main: Sound
@@ -26,7 +27,8 @@ extends Node
 @export var sfx_button_high: Sound
 @export var sfx_button_low: Sound
 
-func play_sound(s: Sound, pitch_override: float = -1)-> void:
+## Returns a sound token to be passed for stop_sound if sound is loopable, otherwise null
+func play_sound(s: Sound, pitch_override: float = -1)-> SoundToken:
 	if not s or s.volume_db == -80: return
 	if s.delay_till_next_play_ms > 0:
 		var ticks: int = Time.get_ticks_msec()
@@ -36,7 +38,6 @@ func play_sound(s: Sound, pitch_override: float = -1)-> void:
 	var player: AudioStreamPlayer = AudioStreamPlayer.new()
 	s.player_instances.append(player)
 	add_child(player)
-	
 	
 	var randomizer: AudioStreamRandomizer = AudioStreamRandomizer.new()
 	randomizer.random_pitch = s.random_pitch
@@ -49,10 +50,33 @@ func play_sound(s: Sound, pitch_override: float = -1)-> void:
 	player.pitch_scale = s.pitch_scale if pitch_override <= -1 else pitch_override
 	player.bus = str(s.Bus.find_key(s.bus))
 	player.play()
+	
+	## Return a token to be stopped later if the sound loops
+	if s.is_looped: return SoundToken.new(s, player)
+	
+	## else free when finished
 	await player.finished
 	player.queue_free()
 	s.player_instances.remove_at(s.player_instances.find(player))
+	return null 
 
+func stop_sound(token: SoundToken)-> void:
+	if not token: 
+		push_warning('Cannot stop null token')
+		return
+	token.stream_player.stop()
+	token.sound.player_instances.remove_at(
+		token.sound.player_instances.find(token.stream_player))
+	token.stream_player.queue_free()
+
+class SoundToken:
+	var sound: Sound
+	var stream_player: AudioStreamPlayer
+	func _init(sound: Sound, player: AudioStreamPlayer):
+		self.sound = sound
+		stream_player = player
+
+var _token_screen_no_signal: SoundToken
 func _ready():
 	Events.button_changed_state.connect(func(high: bool): 
 		if high: play_sound(sfx_button_high)
@@ -69,6 +93,10 @@ func _ready():
 	Events.map.handle_grab.connect(func(): play_sound(sfx_handle_grab))
 	Events.map.handle_let_go.connect(func(): play_sound(sfx_handle_let_go))
 	Events.map.updated_screen_animtion_played.connect(func(): play_sound(sfx_screen_update))
+	Events.map.no_signal_screen_start.connect(func(): 
+		_token_screen_no_signal = await play_sound(sfx_screen_no_signal)
+		)
+	Events.map.no_signal_screen_end.connect(func(): stop_sound(_token_screen_no_signal))
 	
 	Events.small_puter.character_written_main.connect(func(): play_sound(sfx_character_tick_main))
 	Events.small_puter.character_written_secondary.connect(func(): play_sound(sfx_character_tick_secondary))

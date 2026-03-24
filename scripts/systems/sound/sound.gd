@@ -1,5 +1,7 @@
 class_name Sound extends Node
 
+## Unfortunately I could not figure out a way to automate this, so u have to specify sowy >-<
+@export var is_looped: bool = false
 @export_range(-80, 24) var volume_db: float = 0
 @export_range(0.01, 4) var pitch_scale: float = 1
 ## The pictch_scale will be the center of this +/- value, 

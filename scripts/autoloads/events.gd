@@ -42,6 +42,9 @@ class MapEvents:
 	signal handle_grab
 	signal handle_let_go
 	
+	signal no_signal_screen_start
+	signal no_signal_screen_end
+	
 
 class TimeScopeEvents:
 	signal tick_dragged(value: float, min: float, max: float)

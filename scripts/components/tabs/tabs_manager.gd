@@ -22,6 +22,7 @@ func _ready():
 	_screen_sprite.show()
 	_screen_sprite.play(ANIM_NO_SIGNAL)
 	Events.map.updated_screen.connect(_on_map_screen_update)
+	Events.map.no_signal_screen_start.emit()
 
 func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 	if tab == current_active_tab: return
@@ -36,6 +37,7 @@ func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 		_screen_sprite.show()
 		_screen_sprite.play(ANIM_NO_SIGNAL)
 		Events.map.cable_unplugged.emit()
+		Events.map.no_signal_screen_start.emit()
 	else:
 		if current_active_tab: 
 			current_active_tab.hide()
@@ -50,7 +52,10 @@ func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 		
 		Events.map.cable_plugged.emit()
 		_activation_light.set_brightness(1)
+		
 		_screen_sprite.show()
+		if _screen_sprite.is_playing() and _screen_sprite.animation == ANIM_NO_SIGNAL:
+			Events.map.no_signal_screen_end.emit()
 		_screen_sprite.play(ANIM_TAB_SWITCH)
 		Events.map.updated_screen_animtion_played.emit()
 		await _screen_sprite.animation_finished
