@@ -28,16 +28,17 @@ extends Node
 @export var sfx_button_low: Sound
 
 ## Returns a sound token to be passed for stop_sound if sound is loopable, otherwise null
-func play_sound(s: Sound, pitch_override: float = -1)-> SoundToken:
+func play_sound(s: Sound, pitch_override: float = -1, parent: Node2D = null)-> SoundToken:
 	if not s or s.volume_db == -80: return
 	if s.delay_till_next_play_ms > 0:
 		var ticks: int = Time.get_ticks_msec()
 		if  ticks - s.last_play_time_ms < s.delay_till_next_play_ms:
 			return
 		else: s.last_play_time_ms = ticks 
-	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	var player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
 	s.player_instances.append(player)
-	add_child(player)
+	if parent: parent.add_child(player)
+	else: add_child(player)
 	
 	var randomizer: AudioStreamRandomizer = AudioStreamRandomizer.new()
 	randomizer.random_pitch = s.random_pitch
@@ -48,6 +49,7 @@ func play_sound(s: Sound, pitch_override: float = -1)-> SoundToken:
 	player.stream = randomizer
 	player.volume_db = s.volume_db
 	player.pitch_scale = s.pitch_scale if pitch_override <= -1 else pitch_override
+	player.max_distance = s.max_distance
 	player.bus = str(s.Bus.find_key(s.bus))
 	player.play()
 	
@@ -71,8 +73,8 @@ func stop_sound(token: SoundToken)-> void:
 
 class SoundToken:
 	var sound: Sound
-	var stream_player: AudioStreamPlayer
-	func _init(sound: Sound, player: AudioStreamPlayer):
+	var stream_player: AudioStreamPlayer2D
+	func _init(sound: Sound, player: AudioStreamPlayer2D):
 		self.sound = sound
 		stream_player = player
 
@@ -93,8 +95,8 @@ func _ready():
 	Events.map.handle_grab.connect(func(): play_sound(sfx_handle_grab))
 	Events.map.handle_let_go.connect(func(): play_sound(sfx_handle_let_go))
 	Events.map.updated_screen_animtion_played.connect(func(): play_sound(sfx_screen_update))
-	Events.map.no_signal_screen_start.connect(func(): 
-		_token_screen_no_signal = await play_sound(sfx_screen_no_signal)
+	Events.map.no_signal_screen_start.connect(func(source: Node2D): 
+		_token_screen_no_signal = await play_sound(sfx_screen_no_signal, -1, source)
 		)
 	Events.map.no_signal_screen_end.connect(func(): stop_sound(_token_screen_no_signal))
 	

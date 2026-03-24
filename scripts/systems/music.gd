@@ -24,7 +24,7 @@ func play(s: Sound)-> void:
 	if not s or s.volume_db == -80: return
 	if current_track: current_track.stop(fade_out)
 	current_track = Track.new()
-	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	var player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
 	current_track.player = player
 	s.player_instances.append(player)
 	add_child(current_track)
@@ -48,7 +48,7 @@ func play(s: Sound)-> void:
 		current_track = null
 
 class Track extends Node:
-	var player: AudioStreamPlayer
+	var player: AudioStreamPlayer2D
 	
 	func stop(fade_out)-> void:
 		while player.volume_db > -75:

@@ -2,6 +2,7 @@ class_name Sound extends Node
 
 ## Unfortunately I could not figure out a way to automate this, so u have to specify sowy >-<
 @export var is_looped: bool = false
+## NOTE: if the node is not visible, then the sound will be muted
 @export_range(-80, 24) var volume_db: float = 0
 @export_range(0.01, 4) var pitch_scale: float = 1
 ## The pictch_scale will be the center of this +/- value, 
@@ -13,7 +14,8 @@ class_name Sound extends Node
 ## Setting this to 1 sets no randomness
 @export_range(1, 40) var random_volume_offset_db: float = 6
 @export var delay_till_next_play_ms: int = 0
-
+## maximum distance from which audio is still hearable
+@export var max_distance: float = 2000
 @export var bus: Bus
 @export var streams: Array[AudioStream]
 
@@ -22,7 +24,7 @@ enum Bus{
 }
 
 var guid: int
-var player_instances: Array[AudioStreamPlayer]
+var player_instances: Array[AudioStreamPlayer2D]
 var last_play_time_ms: int
 
 var pitch_min: float:
@@ -34,3 +36,4 @@ var pitch_max: float:
 	
 func _ready():
 	guid = GlobalInfo.get_guid()
+	

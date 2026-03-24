@@ -5,7 +5,6 @@ class_name ShipButton extends Control
 @export_category('No touchy!')
 @export var button: Button
 @export var _light: Light
-@export var _is_switch: bool
 
 var _is_panicing: bool
 signal button_down
@@ -22,7 +21,7 @@ func _ready():
 				break
 	Events.panic.connect(_panic)
 	button.button_down.connect(button_down.emit)
-	button.toggled.connect(func(x): Events.switch_changed_state.emit())
+	button.toggled.connect(func(_x): Events.switch_changed_state.emit())
 	if not button.toggle_mode:
 		button.button_down.connect(func(): 
 			#print(name, ' down')

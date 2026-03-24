@@ -23,7 +23,7 @@ class GlobalInfoEvents:
 	signal destination_star_changed
 
 class MapEvents:
-	signal ready() # called when the script is ready
+	signal ready() # called when the script is ready duh
 	signal opened(is_opened: bool)
 	signal revealed_sector(normalized_stars_positions: Array[Vector2])
 	signal tab_changed(tab: Tab, previous_tab: Tab)
@@ -42,7 +42,7 @@ class MapEvents:
 	signal handle_grab
 	signal handle_let_go
 	
-	signal no_signal_screen_start
+	signal no_signal_screen_start(source: Node2D) # am cheating i know shut up
 	signal no_signal_screen_end
 	
 

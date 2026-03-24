@@ -66,6 +66,7 @@ func blink():
 func _blink_helper(token: Funky.CancellationToken)-> void:
 	if is_panicing: return
 	await get_tree().create_timer(randf() * 1).timeout
+	if token.is_canceled: return
 	_anim_player.play(ANIM_BLINK, -1, blink_speed)
 	
 
