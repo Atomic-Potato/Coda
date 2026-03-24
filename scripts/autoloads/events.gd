@@ -28,7 +28,8 @@ class MapEvents:
 	signal revealed_sector(normalized_stars_positions: Array[Vector2])
 	signal tab_changed(tab: Tab, previous_tab: Tab)
 	signal star_selected(star: Star, normalized_position: Vector2)
-	signal updated_screen
+	signal updated_screen ## NOTE: this and the one below should be the same but am dum dum
+	signal updated_screen_animtion_played ## NOTE: im mainly using this to play the animation audio
 	
 	signal cable_plugged
 	signal cable_unplugged
@@ -40,6 +41,7 @@ class MapEvents:
 	signal device_state_character_written
 	signal handle_grab
 	signal handle_let_go
+	
 
 class TimeScopeEvents:
 	signal tick_dragged(value: float, min: float, max: float)

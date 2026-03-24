@@ -29,7 +29,7 @@ func _ready():
 			Events.button_changed_state.emit(is_high))
 		
 		button.button_up.connect(func(): 
-			print(name,':',button.name, ' up, disabled: ', str(button.disabled))
+			#print(name,':',button.name, ' up, disabled: ', str(button.disabled))
 			## NOTE: theres an issue with this signal being emitted even when disabled
 			if not button.disabled and _prev_frame_pressed == button.button_pressed: 
 				Events.button_changed_state.emit(is_high)

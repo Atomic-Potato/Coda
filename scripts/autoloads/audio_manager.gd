@@ -11,6 +11,7 @@ extends Node
 @export var sfx_character_tick_device_state: Sound
 @export var sfx_handle_grab: Sound
 @export var sfx_handle_let_go: Sound
+@export var sfx_screen_update: Sound
 
 @export_category('SFX: Small Puter')
 @export var sfx_character_tick_main: Sound
@@ -67,6 +68,7 @@ func _ready():
 	Events.map.device_state_character_written.connect(func(): play_sound(sfx_character_tick_device_state))
 	Events.map.handle_grab.connect(func(): play_sound(sfx_handle_grab))
 	Events.map.handle_let_go.connect(func(): play_sound(sfx_handle_let_go))
+	Events.map.updated_screen_animtion_played.connect(func(): play_sound(sfx_screen_update))
 	
 	Events.small_puter.character_written_main.connect(func(): play_sound(sfx_character_tick_main))
 	Events.small_puter.character_written_secondary.connect(func(): play_sound(sfx_character_tick_secondary))

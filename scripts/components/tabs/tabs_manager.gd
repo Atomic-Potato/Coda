@@ -52,6 +52,7 @@ func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 		_activation_light.set_brightness(1)
 		_screen_sprite.show()
 		_screen_sprite.play(ANIM_TAB_SWITCH)
+		Events.map.updated_screen_animtion_played.emit()
 		await _screen_sprite.animation_finished
 		_screen_sprite.hide()
 	Events.map.tab_changed.emit(tab, previous_tab)
@@ -68,5 +69,6 @@ func _on_map_screen_update()-> void:
 	if _screen_sprite.is_playing(): return
 	_screen_sprite.show()
 	_screen_sprite.play(ANIM_TAB_SWITCH)
+	Events.map.updated_screen_animtion_played.emit()
 	await _screen_sprite.animation_finished
 	_screen_sprite.hide()
