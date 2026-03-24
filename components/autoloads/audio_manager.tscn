@@ -161,8 +161,10 @@ metadata/_custom_type_script = "uid://2a7yrxp1q851"
 [node name="ButtonHigh" type="Node" parent="SFX/Other"]
 script = ExtResource("2_63cro")
 volume_db = -6.0
+pitch_scale = 1.2
 random_pitch = 1.2
 random_volume_offset_db = 3.0
+delay_till_next_play_ms = 100
 bus = 1
 streams = Array[AudioStream]([ExtResource("11_oc6hw")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
@@ -170,9 +172,10 @@ metadata/_custom_type_script = "uid://2a7yrxp1q851"
 [node name="ButtonLow" type="Node" parent="SFX/Other"]
 script = ExtResource("2_63cro")
 volume_db = -6.0
-pitch_scale = 0.699
+pitch_scale = 0.8
 random_pitch = 1.2
 random_volume_offset_db = 3.0
+delay_till_next_play_ms = 100
 bus = 1
 streams = Array[AudioStream]([ExtResource("11_oc6hw")])
 metadata/_custom_type_script = "uid://2a7yrxp1q851"
