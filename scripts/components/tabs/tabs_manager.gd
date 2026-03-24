@@ -55,7 +55,7 @@ func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
 		
 		_screen_sprite.show()
 		if _screen_sprite.is_playing() and _screen_sprite.animation == ANIM_NO_SIGNAL:
-			Events.map.no_signal_screen_end.emit()
+			Events.map.no_signal_screen_end.emit(_screen_sprite)
 		_screen_sprite.play(ANIM_TAB_SWITCH)
 		Events.map.updated_screen_animtion_played.emit()
 		await _screen_sprite.animation_finished

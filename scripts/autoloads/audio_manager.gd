@@ -13,6 +13,7 @@ extends Node
 @export var sfx_handle_let_go: Sound
 @export var sfx_screen_update: Sound
 @export var sfx_screen_no_signal: Sound
+@export var sfx_screen_humming: Sound
 
 @export_category('SFX: Small Puter')
 @export var sfx_character_tick_main: Sound
@@ -79,6 +80,7 @@ class SoundToken:
 		stream_player = player
 
 var _token_screen_no_signal: SoundToken
+var _token_screen_humming: SoundToken
 func _ready():
 	Events.button_changed_state.connect(func(high: bool): 
 		if high: play_sound(sfx_button_high)
@@ -97,8 +99,12 @@ func _ready():
 	Events.map.updated_screen_animtion_played.connect(func(): play_sound(sfx_screen_update))
 	Events.map.no_signal_screen_start.connect(func(source: Node2D): 
 		_token_screen_no_signal = await play_sound(sfx_screen_no_signal, -1, source)
-		)
-	Events.map.no_signal_screen_end.connect(func(): stop_sound(_token_screen_no_signal))
+		stop_sound(_token_screen_humming)
+	)
+	Events.map.no_signal_screen_end.connect(func(source: Node2D): 
+		stop_sound(_token_screen_no_signal)
+		_token_screen_humming = await play_sound(sfx_screen_humming, -1, source)
+	)
 	
 	Events.small_puter.character_written_main.connect(func(): play_sound(sfx_character_tick_main))
 	Events.small_puter.character_written_secondary.connect(func(): play_sound(sfx_character_tick_secondary))

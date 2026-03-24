@@ -43,7 +43,7 @@ class MapEvents:
 	signal handle_let_go
 	
 	signal no_signal_screen_start(source: Node2D) # am cheating i know shut up
-	signal no_signal_screen_end
+	signal no_signal_screen_end(source: Node2D)
 	
 
 class TimeScopeEvents:
