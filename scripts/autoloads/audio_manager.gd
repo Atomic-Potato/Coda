@@ -165,15 +165,12 @@ func _ready():
 		_token_screen_humming = await play_sound(sfx_screen_humming, -1, source)
 	)
 	_token_grabber_drag = await play_sound(sfx_super_puter_roll)
-	print(_token_grabber_drag.stream_player.volume_db)
 	mute_sound(_token_grabber_drag)
-	print(_token_grabber_drag.stream_player.volume_db)
 	Events.map.moving_puter.connect(func(speed: float, prev_speed: float):
 		if prev_speed == 0 and speed != 0:
 			fade_in(_token_grabber_drag)
 		elif prev_speed != 0 and speed == 0:
 			fade_out(_token_grabber_drag)
-		#print(_token_grabber_drag.stream_player.volume_db)
 	)
 	
 	# Small puter events
