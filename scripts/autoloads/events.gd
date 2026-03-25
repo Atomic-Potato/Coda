@@ -46,6 +46,7 @@ class MapEvents:
 	signal no_signal_screen_start(source: Node2D) # am cheating i know shut up
 	signal no_signal_screen_end(source: Node2D)
 	
+	signal moving_puter(speed: float, speed_last_frame: float)
 
 class TimeScopeEvents:
 	signal tick_dragged(value: float, min: float, max: float)

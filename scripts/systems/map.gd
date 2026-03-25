@@ -19,7 +19,9 @@ const ANIM_CLOSE: StringName = "close_map"
 @export var _button_computer_select: ShipButton
 
 var _is_open: bool
+var _previous_puter_move_speed: float
 var _previous_mouse_poisition: Vector2
+var _previous_puter_position: Vector2
 var _is_mouse_over_grab: bool
 var _is_dragging: bool
 
@@ -40,10 +42,15 @@ func _ready():
 	if _is_closed_on_ready: play_close()
 
 func _process(_delta):
-	_update_computer_dragging()
+	_update_computer_dragging(_delta)
+	
+	var speed: float = (_previous_puter_position - _super_computer_parent.position).length() / _delta
+	Events.map.moving_puter.emit(speed, _previous_puter_move_speed)
+	_previous_puter_move_speed = speed
+	_previous_puter_position = _super_computer_parent.position
 	_previous_mouse_poisition = get_global_mouse_position()
 
-func _update_computer_dragging()-> void:
+func _update_computer_dragging(delta: float)-> void:
 	if _is_dragging:
 		if Input.is_action_just_released("tap"):
 			_is_dragging = false

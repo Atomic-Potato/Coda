@@ -13,6 +13,13 @@ class_name Sound extends Node
 @export_range(1, 16) var random_pitch: float = 1.1
 ## Setting this to 1 sets no randomness
 @export_range(1, 40) var random_volume_offset_db: float = 6
+@export var fade_in: bool = false
+@export var fade_in_rate: float =  1:
+	set(v): fade_in_rate = clamp(v, 0, abs(v)) # basically keeps v positive
+@export var fade_out: bool = false
+@export var fade_out_rate: float = 1:
+	set(v): fade_out_rate = clamp(v, 0, abs(v)) # basically keeps v positive
+	
 @export var delay_till_next_play_ms: int = 0
 ## maximum distance from which audio is still hearable
 @export var max_distance: float = 2000
