@@ -28,7 +28,7 @@ func _reveal()-> void:
 	is_revealed = true
 	_button.hide()
 	GlobalInfo.energy_count -= GlobalInfo.COST.SECTOR
-	if neighbors_count > 0:
+	if neighbors_count >= 0:
 		_label_flash.text = \
 			str(neighbors_count) + '*' if star_indicators.size() > 0 \
 			else str(neighbors_count)

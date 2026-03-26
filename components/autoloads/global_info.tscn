@@ -4,3 +4,4 @@
 
 [node name="GlobalInfo" type="Node"]
 script = ExtResource("1_vwb4h")
+MAX_ENERGY = 32

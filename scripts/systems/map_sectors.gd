@@ -69,6 +69,7 @@ func _load_sectors()-> void:
 	## Finding the sectors neighbors count
 	for i: int in range(0, sect_count):
 		for j: int in range(0, sect_count):
+			_sectors[i][j].neighbors_count = 0
 			# imma go ooga booga for this one
 			# top row
 			if i-1 >= 0 and j-1 >= 0 and _sectors[i-1][j-1].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
