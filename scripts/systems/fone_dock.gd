@@ -6,6 +6,13 @@ class_name FoneDock extends Control
 @export var fone: Fone
 @export var _light: Light
 
+signal in_call_changed(in_call: bool)
+var in_call: bool:
+	set(v):
+		if v != in_call: 
+			in_call = v
+			print(in_call)
+			in_call_changed.emit(v)
 var _keys: Array[KeypadButton]
 
 signal state_changed
@@ -39,7 +46,7 @@ func _ready():
 
 
 func _on_key_pressed(key: KeypadButton)-> void:
-	if not(state == State.READY or state == State.DISABLED):
+	if not(state == State.READY or state == State.DISABLED or state == State.LISTENING):
 		return
 	if key.value >= 0:
 		_label.text += str(key.value)
@@ -48,7 +55,7 @@ func _on_key_pressed(key: KeypadButton)-> void:
 	else:
 		if key.value == -1: _label.text = ''
 		elif key.value == -2: 
-			if state != State.READY:
+			if state not in [State.READY, State.LISTENING]:
 				_label.text = ''
 			else:
 				_call_number(_label.text)
@@ -57,8 +64,8 @@ func _call_number(number: String)-> void:
 	if number.length() != _max_numbers_length:
 		push_error('Calling number exceeds maximum length')
 		return
-	if state != State.READY: 
-		print('Fone already working')
+	if in_call: 
+		print('already in call')
 		return
 	state = State.CALLING
 	match number:
@@ -67,6 +74,8 @@ func _call_number(number: String)-> void:
 				state = State.LISTENING
 		_:
 			print('TODO: logic for stations numbers')
+	
+	in_call = true
 	
 	if not star.is_signal_echo_scanned:
 		GlobalInfo.energy_count -= GlobalInfo.COST.SCAN_ECHO
@@ -90,6 +99,7 @@ func _on_fone_state_changed()-> void:
 			_label.text = ''
 			if state == State.LISTENING:
 				state = State.READY if star else State.DISABLED
+				in_call = false
 		_:
 			state = State.LISTENING
 
@@ -99,6 +109,7 @@ func _on_star_changed()-> void:
 		state_changed.emit()
 	else:
 		state = State.DISABLED
+	in_call = false
 
 func _on_state_changed()-> void:
 	match state:

@@ -45,6 +45,7 @@ func _run_panic_loop() -> void:
 		if not _is_panicing: break
 		set_pressed_no_signal(false)
 
+var _prev_pressed: bool
 func _on_mouse_hover()-> void:
 	if _is_mouse_hover:
 		if Input.is_action_pressed("tap_alt"):
@@ -58,15 +59,18 @@ func _on_mouse_hover()-> void:
 			toggle_mode = false
 	else:
 		toggle_mode = false
+	_prev_pressed = button_pressed
+	pass
 
-func _gui_input(event):
-	if event is InputEventMouseButton:
-		if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
-			toggle_mode = true
-			button_pressed = true
-			pressed.emit()
-		else:
-			toggle_mode = false
+## idk i don need it no more
+#func _gui_input(event):
+	#if event is InputEventMouseButton:
+		#if event.button_index == MOUSE_BUTTON_RIGHT and event.pressed:
+			#toggle_mode = true
+			#button_pressed = true
+			#pressed.emit()
+		#else:
+			#toggle_mode = false
 
 func toggle_disabled(toggled_on: bool)-> void:
 	disabled = toggled_on

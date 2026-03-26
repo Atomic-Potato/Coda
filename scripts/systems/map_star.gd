@@ -46,6 +46,8 @@ func _ready():
 	fone_dock.state_changed.connect(_on_dock_state_changed)
 	time_scope.state_changed.connect(_on_scope_state_changed)
 	
+	fone_dock.in_call_changed.connect(_on_in_call_changed)
+	
 func on_show_tab()-> void:
 	_update_arrows_visiblity()
 	_update_select_visibility()
@@ -153,18 +155,21 @@ var _fone_cancel_token: Funky.CancellationToken
 func _on_dock_state_changed()-> void:
 	var text: String = str(FoneDock.State.find_key(fone_dock.state))
 	match fone_dock.state:
-		FoneDock.State.CALLING:
-			Events.map.updated_screen.emit()
-			_star_animator.play('echo')
 		FoneDock.State.READY, FoneDock.State.DISABLED:
-			_star_animator.play('RESET')
 			if fone_dock.state == FoneDock.State.READY and star.is_signal_echo_scanned:
 				text = 'CALLED'
-			Events.map.updated_screen.emit()
 	if _fone_cancel_token: _fone_cancel_token.is_canceled = true
 	_fone_cancel_token = Funky.CancellationToken.new()
 	if not visible: _label_dial_state.text = text
 	else: Funky.write_cascading_text(_label_dial_state, text, 0.025, _fone_cancel_token, Events.map.device_state_character_written)
+
+func _on_in_call_changed(in_call: bool)-> void:
+	if in_call:
+		_star_animator.play('echo')
+		Events.map.updated_screen.emit()
+	else:
+		_star_animator.play('RESET')
+		Events.map.updated_screen.emit()
 
 var _scope_cancel_token: Funky.CancellationToken
 func _on_scope_state_changed(prev_state: TimeScope.State)-> void:

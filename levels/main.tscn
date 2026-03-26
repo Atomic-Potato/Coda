@@ -49,7 +49,7 @@
 [ext_resource type="PackedScene" uid="uid://c1385oa35fpoj" path="res://components/light_square.tscn" id="34_cysbd"]
 [ext_resource type="PackedScene" uid="uid://cox56tmwpjmwt" path="res://components/buttons/button.tscn" id="34_egc1g"]
 [ext_resource type="PackedScene" uid="uid://cre6k68chekb1" path="res://components/light.tscn" id="34_y60h0"]
-[ext_resource type="Script" path="res://scripts/systems/fone_dock.gd" id="36_map8x"]
+[ext_resource type="Script" uid="uid://cwa6yu7dx654v" path="res://scripts/systems/fone_dock.gd" id="36_map8x"]
 [ext_resource type="Texture2D" uid="uid://dkrq5er7etygu" path="res://graphics/ship/coms/coms.png" id="36_y60h0"]
 [ext_resource type="PackedScene" uid="uid://bpurv2v7yx5hj" path="res://components/buttons/keypad/keypad_button_1.tscn" id="37_eoee5"]
 [ext_resource type="Script" path="res://scripts/systems/fone.gd" id="37_r708q"]
