@@ -1,4 +1,4 @@
-[gd_scene load_steps=126 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=122 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
@@ -18,7 +18,6 @@
 [ext_resource type="PackedScene" uid="uid://dcwltfsakaj7a" path="res://components/buttons/arrow_button.tscn" id="16_m7o5q"]
 [ext_resource type="PackedScene" uid="uid://c6pw6lddsb8p2" path="res://components/buttons/select_button.tscn" id="17_66hhv"]
 [ext_resource type="Script" uid="uid://hk5a2x7b4qsv" path="res://scripts/systems/computer.gd" id="17_fd7wu"]
-[ext_resource type="LabelSettings" uid="uid://d2gr4fn5sohen" path="res://graphics/ui_themes/label_13px.tres" id="17_iwo8l"]
 [ext_resource type="Script" uid="uid://bn4376eoss18r" path="res://scripts/systems/energy_dashboard.gd" id="17_m080e"]
 [ext_resource type="Script" uid="uid://bl762utf7vufx" path="res://scripts/components/tabs/tabs_manager.gd" id="18_n1xy8"]
 [ext_resource type="Texture2D" uid="uid://ccrtfxi6xpc5k" path="res://graphics/effects/effect_launch.png" id="18_nljbn"]
@@ -38,7 +37,6 @@
 [ext_resource type="Texture2D" uid="uid://bij2rgximsswb" path="res://graphics/ship/guide/guide_dock.png" id="31_42es5"]
 [ext_resource type="Texture2D" uid="uid://c53llpnicb8v2" path="res://graphics/ship/super_computer/cable_endpoint1.png" id="31_tbigj"]
 [ext_resource type="Texture2D" uid="uid://s0cmr524q03v" path="res://graphics/ship/guide/guide.png" id="32_42es5"]
-[ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="32_duofn"]
 [ext_resource type="Texture2D" uid="uid://cpbumr4c87th1" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_front.png" id="32_f1mgo"]
 [ext_resource type="Script" uid="uid://nd0gxsjitk0y" path="res://scripts/systems/time_scope.gd" id="32_kgj6e"]
 [ext_resource type="Texture2D" uid="uid://d6pwgh0k6fih" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_underlay.png" id="33_05fi1"]
@@ -477,12 +475,6 @@ _data = {
 &"flicker_on": SubResource("Animation_xw4ao")
 }
 
-[sub_resource type="LabelSettings" id="LabelSettings_8rxa6"]
-line_spacing = -2.0
-font = ExtResource("32_duofn")
-font_size = 12
-font_color = Color(0.854902, 0.67451, 0.847059, 1)
-
 [sub_resource type="Animation" id="Animation_lfk36"]
 length = 0.001
 tracks/0/type = "value"
@@ -838,12 +830,6 @@ _data = {
 &"flicker_selection": SubResource("Animation_42es5")
 }
 
-[sub_resource type="LabelSettings" id="LabelSettings_egc1g"]
-line_spacing = 0.0
-font = ExtResource("32_duofn")
-font_size = 13
-font_color = Color(0.854902, 0.67451, 0.847059, 1)
-
 [sub_resource type="Animation" id="Animation_cysbd"]
 length = 0.001
 tracks/0/type = "value"
@@ -1096,6 +1082,7 @@ offset_bottom = 122.0
 mouse_filter = 1
 
 [node name="Galaxies" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_label_galaxy_name", "_galaxies_display_parent", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
+visible = false
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
 anchors_preset = 8
@@ -1127,6 +1114,7 @@ grow_horizontal = 2
 theme = ExtResource("12_c7dyn")
 text = "Galaxy A "
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CenterContainer" type="CenterContainer" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Galaxies"]
 layout_mode = 1
@@ -1227,7 +1215,6 @@ layout_mode = 1
 layout_mode = 2
 
 [node name="Star" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_map", "_star_animator", "lumin_meter", "_label_lumin_state", "fone_dock", "_label_dial_state", "time_scope", "_label_scope_state", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1317,6 +1304,7 @@ grow_horizontal = 2
 theme = ExtResource("12_c7dyn")
 text = "###"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Lumin" type="VBoxContainer" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
 custom_minimum_size = Vector2(48, 0)
@@ -1341,7 +1329,6 @@ horizontal_alignment = 1
 [node name="state" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Lumin"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
-theme_override_font_sizes/font_size = 13
 text = "..."
 horizontal_alignment = 1
 
@@ -1371,7 +1358,6 @@ horizontal_alignment = 1
 [node name="state" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Dial"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
-theme_override_font_sizes/font_size = 13
 text = "..."
 horizontal_alignment = 1
 
@@ -1401,7 +1387,6 @@ horizontal_alignment = 1
 [node name="state" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/TimeScope"]
 layout_mode = 2
 theme = ExtResource("12_c7dyn")
-theme_override_font_sizes/font_size = 13
 text = "..."
 horizontal_alignment = 1
 
@@ -1747,6 +1732,7 @@ scale_range = Vector2(0, 6.855)
 border_radius = 0.25
 
 [node name="LightSquare" parent="Ship/TimeScope" instance=ExtResource("34_cysbd")]
+visible = false
 position = Vector2(44.5, 160)
 texture_size = Vector2(0.7, 0.61)
 border_radius = 0.3
@@ -1785,10 +1771,12 @@ libraries = {
 layout_mode = 0
 offset_left = 40.0
 offset_top = 22.0
-offset_right = 49.0
+offset_right = 51.0
 offset_bottom = 32.0
-text = "99"
-label_settings = SubResource("LabelSettings_8rxa6")
+theme = ExtResource("12_c7dyn")
+text = "00"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ShipSwitchSmall" parent="Ship/TimeScope/BaseTexture" instance=ExtResource("38_xw4ao")]
 offset_left = 2.0
@@ -2073,7 +2061,7 @@ offset_left = 203.0
 offset_top = 154.0
 offset_right = 248.0
 offset_bottom = 186.0
-label_settings = ExtResource("17_iwo8l")
+theme = ExtResource("12_c7dyn")
 autowrap_mode = 3
 clip_text = true
 
@@ -2129,10 +2117,9 @@ grow_horizontal = 0
 grow_vertical = 2
 rotation = 1.5708
 theme = ExtResource("12_c7dyn")
-theme_override_constants/line_spacing = 3470
 text = "sample"
-label_settings = SubResource("LabelSettings_egc1g")
 horizontal_alignment = 1
+vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="Control" type="Control" parent="Ship/Computer"]
@@ -2361,12 +2348,11 @@ layout_mode = 2
 
 [node name="KeypadLabel" type="Label" parent="Ship/FoneDock"]
 layout_mode = 0
-offset_left = 231.0
+offset_left = 230.0
 offset_top = 42.0
-offset_right = 251.0
-offset_bottom = 55.0
+offset_right = 253.0
+offset_bottom = 51.0
 theme = ExtResource("12_c7dyn")
-theme_override_font_sizes/font_size = 12
 text = "123"
 horizontal_alignment = 1
 
@@ -2403,15 +2389,9 @@ mouse_filter = 2
 
 [node name="border" type="TextureRect" parent="Ship"]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -128.0
-offset_top = -96.0
-offset_right = 128.0
-offset_bottom = 96.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2

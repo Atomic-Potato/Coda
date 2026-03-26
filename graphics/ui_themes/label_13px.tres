@@ -1,6 +1,6 @@
 [gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://d2gr4fn5sohen"]
 
-[ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="1_3ef2e"]
+[ext_resource type="FontFile" uid="uid://bqj75r8ici5j8" path="res://graphics/fonts/Tiny5-Regular.ttf" id="1_3ef2e"]
 
 [resource]
 line_spacing = -2.0

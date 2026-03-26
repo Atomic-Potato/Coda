@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=26 format=3 uid="uid://bfi7647d1sw1h"]
 
-[ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="1_32kx0"]
+[ext_resource type="FontFile" uid="uid://bqj75r8ici5j8" path="res://graphics/fonts/Tiny5-Regular.ttf" id="1_8stih"]
 [ext_resource type="Texture2D" uid="uid://buv7blnwq4bgr" path="res://graphics/ship/buttons/switch2.png" id="2_0gebf"]
 [ext_resource type="Texture2D" uid="uid://bc1ncovtwuae2" path="res://graphics/ship/buttons/switch1.png" id="3_ct57g"]
 [ext_resource type="Texture2D" uid="uid://dh887sgqakkkf" path="res://graphics/ship/time_scope/handle_horizontal.png" id="4_8stih"]
@@ -64,6 +64,8 @@ border_width_bottom = 1
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_faomf"]
 
 [resource]
+default_font = ExtResource("1_8stih")
+default_font_size = 8
 Button/colors/font_color = Color(0.858824, 0.678431, 0.85098, 1)
 Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
 Button/colors/font_outline_color = Color(0, 0, 0, 1)
@@ -79,7 +81,7 @@ Button/constants/h_separation = 4
 Button/constants/icon_max_width = 0
 Button/constants/outline_size = 0
 Button/font_sizes/font_size = 13
-Button/fonts/font = ExtResource("1_32kx0")
+Button/fonts/font = ExtResource("1_8stih")
 Button/icons/icon = null
 Button/styles/disabled = SubResource("StyleBoxFlat_2h0u0")
 Button/styles/focus = SubResource("StyleBoxEmpty_0gebf")
@@ -107,9 +109,10 @@ HSlider/styles/grabber_area = SubResource("StyleBoxEmpty_17ex6")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxEmpty_6mb4e")
 HSlider/styles/slider = SubResource("StyleBoxEmpty_l3n3c")
 Label/colors/font_color = Color(0.858824, 0.678431, 0.85098, 1)
-Label/fonts/font = ExtResource("1_32kx0")
+Label/constants/line_spacing = -2
+Label/fonts/font = ExtResource("1_8stih")
 TabContainer/font_sizes/font_size = 13
-TabContainer/fonts/font = ExtResource("1_32kx0")
+TabContainer/fonts/font = ExtResource("1_8stih")
 TabContainer/styles/panel = SubResource("StyleBoxEmpty_ps566")
 VSlider/icons/grabber = ExtResource("4_ct57g")
 VSlider/icons/grabber_disabled = ExtResource("4_ct57g")
