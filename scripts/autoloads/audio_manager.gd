@@ -16,6 +16,10 @@ extends Node
 @export var sfx_screen_no_signal: Sound
 @export var sfx_screen_humming: Sound
 @export var sfx_super_puter_roll: Sound
+@export var sfx_sector_hover: Sound
+@export var sfx_sector_reveal_click: Sound
+@export var sfx_sector_reveal_click_has_star: Sound
+@export var sfx_sector_disable_click: Sound
 
 @export_category('SFX: Small Puter')
 @export var sfx_character_tick_main: Sound
@@ -143,7 +147,8 @@ var _token_screen_no_signal: SoundToken
 var _token_screen_humming: SoundToken
 var _token_grabber_drag: SoundToken
 func _ready():
-	
+	# Sound Events
+	Events.sound.tick.connect(func(): play_sound(sfx_scope_handle_tick))
 	
 	# Map Events
 	Events.map.cable_plugged.connect(func(): play_sound(sfx_cable_plug))
@@ -171,6 +176,15 @@ func _ready():
 			fade_in(_token_grabber_drag)
 		elif prev_speed != 0 and speed == 0:
 			fade_out(_token_grabber_drag)
+	)
+	Events.map.hovered_over_sector.connect(func(): play_sound(sfx_sector_hover))
+	Events.map.sector_revealed.connect(func(sector: Sector): 
+		if sector.star_indicators.size() > 0: play_sound(sfx_sector_reveal_click_has_star)
+		else: play_sound(sfx_sector_reveal_click)
+	)
+	Events.map.sector_toggle_disabled.connect(func(toggled_on: bool, sector: Sector):
+		if not toggled_on: play_sound(sfx_sector_disable_click)
+		else: play_sound(sfx_sector_reveal_click)
 	)
 	
 	# Small puter events

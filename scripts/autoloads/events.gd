@@ -2,6 +2,7 @@
 extends Node
 
 var global_info: GlobalInfoEvents = GlobalInfoEvents.new()
+var sound: SoundEvents = SoundEvents.new()
 var map: MapEvents = MapEvents.new()
 var small_puter: SmallPuterEvents = SmallPuterEvents.new()
 var energy_dashboard: EnergyDashboardEvents = EnergyDashboardEvents.new()
@@ -48,6 +49,10 @@ class MapEvents:
 	signal no_signal_screen_end(source: Node2D)
 	
 	signal moving_puter(speed: float, speed_last_frame: float)
+	
+	signal hovered_over_sector
+	signal sector_revealed(sector: Sector) # i just realized theres another one just like this..
+	signal sector_toggle_disabled(toggle_on: bool, sector: Sector)
 
 class TimeScopeEvents:
 	signal tick_dragged(value: float, min: float, max: float)
@@ -64,4 +69,7 @@ class SmallPuterEvents:
 	signal character_written_main
 	signal character_written_secondary
 	signal character_written_center
-	
+
+## Use these when u just wish to emit a sound without having to put it in the audio manager
+class SoundEvents:
+	signal tick

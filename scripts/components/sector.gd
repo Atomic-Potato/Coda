@@ -8,7 +8,7 @@ const ANIM_SECTOR_NEIGHBOR_FLASH = 'sector_neighbor_flash'
 @export var _anim_player: AnimationPlayer
 var is_revealed: bool;
 
-signal on_reveal(neighbors: int)
+signal on_reveal(sector: Sector)
 var is_toggle_on_reveal: bool
 var star_indicators: Array[StarIndicator]
 var neighbors_count: int:
@@ -18,9 +18,31 @@ var neighbors_count: int:
 			str(value) + '*' if star_indicators.size() > 0 \
 			else str(value)
 
+var _prev_is_hovered: bool
+
 func _ready():
-	_button.button_up.connect(_reveal)
 	_label_neighbors_count.hide()
+
+
+func _process(_delta):
+	if Funky.is_mouse_over(_button):
+		if Input.is_action_just_released('left_mouse') or Input.is_action_just_released('right_mouse'):
+			_update_button()
+	if _button.is_hovered() != _prev_is_hovered:
+		if _prev_is_hovered == false: 
+			Events.map.hovered_over_sector.emit()
+	_prev_is_hovered = _button.is_hovered()
+
+func _update_button()-> void:
+	if not _button.visible: return
+	if Input.is_action_just_released('left_mouse') and not _button.disabled:
+		_reveal()
+	elif Input.is_action_just_released('right_mouse'):
+		_toggle_disable()
+
+func _toggle_disable()-> void:
+	_button.disabled = not _button.disabled
+	Events.map.sector_toggle_disabled.emit(not _button.disabled, self)
 
 func _reveal()-> void:
 	if not _is_can_reveal():
@@ -38,7 +60,8 @@ func _reveal()-> void:
 		add_child(indicator)
 	if is_toggle_on_reveal:
 		toggle_neighbors_view(true)
-	on_reveal.emit(neighbors_count)
+	on_reveal.emit(self)
+	Events.map.sector_revealed.emit(self)
 
 func _is_can_reveal()-> bool:
 	return GlobalInfo.energy_count > 0 \

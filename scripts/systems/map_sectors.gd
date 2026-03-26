@@ -8,8 +8,12 @@ var _random_stars_lumin_range: int = 1
 var _random_stars_amplitude_range: int = 100
 @export_range(0, 100, 1) 
 var _random_stars_frequency_range: int = 100
-@export var _content_margin: Vector2i = Vector2i(10, 20)
+@export var _content_margin: Vector2i = Vector2i(2, 2)
+@export var _star_view_title: String = 'STARS VIEW'
+@export var _neighbors_view_title: String = 'NEIGHBORS VIEW'
+@export_category('Components')
 @export var _sectors_grid: GridContainer
+@export var _sectors_area: Control
 @export var _sector_scene: PackedScene
 @export var _star_indicator_scene: PackedScene
 @export var _random_star: Star
@@ -17,6 +21,8 @@ var _random_stars_frequency_range: int = 100
 @export var _anim_player: AnimationPlayer
 @export var _map_star: MapStar
 @export var _map: Map
+@export var _label_view_title: Label
+@export var _label_view_update: Label
 
 var _sectors: Array[Array]
 var _row_sectors: Array[Sector]
@@ -24,6 +30,7 @@ var _row_sectors: Array[Sector]
 func _ready():
 	Events.global_info.galaxy_changed.connect(_load_sectors)
 	_check_view_switcher.toggled.connect(_switch_view)
+	_update_view_title(_check_view_switcher.button_pressed)
 
 func _load_sectors()-> void:
 	## Deleting old sectors
@@ -35,14 +42,16 @@ func _load_sectors()-> void:
 	var sect_count = GlobalInfo.galaxy.sectors
 	_sectors_grid.columns = sect_count
 	var sector_size: Vector2i = Vector2i(
-		(self.size.x - sect_count - _content_margin.x)  / sect_count, 
-		(self.size.y - sect_count - _content_margin.y) / sect_count
+		absf(_sectors_area.size.x - sect_count + 1 - _content_margin.x)  / sect_count, 
+		absf(_sectors_area.size.y - sect_count + 1 - _content_margin.y) / sect_count
 	)
 	
+	print(sector_size)
 	## adding new sectors
 	for i: int in range(0, sect_count*sect_count):
 		var sector: Sector = _sector_scene.instantiate()
 		sector.custom_minimum_size = sector_size
+		sector.size = sector_size
 		sector.on_reveal.connect(_on_sector_revealed)
 		_row_sectors.append(sector)
 	var offset: int = 0
@@ -99,18 +108,34 @@ func _switch_view(toggle_on: bool)-> void:
 	for sector: Sector in _row_sectors:
 		sector.is_toggle_on_reveal = toggle_on
 		sector.toggle_neighbors_view(toggle_on)
+	_update_view_title(toggle_on)
+	Events.sound.tick.emit()
 
-func _on_sector_revealed(neighbors: int)-> void:
-	_flash_view_button(neighbors)
+func _update_view_title(toggle_on: bool)-> void:
+	_label_view_title.text = _star_view_title if not toggle_on else _neighbors_view_title
+	if _view_update_token: _view_update_token.is_canceled = true 
+	_label_view_update.text = ''
+
+func _on_sector_revealed(sector: Sector)-> void:
+	_flash_view_button(sector)
 	_update_revealed_indicators()
 	Events.map.revealed_sector.emit(
 		_map.get_normalized_stars_positions()
 	)
 
-func _flash_view_button(neighbors: int)-> void:
-	if neighbors <= 0 or _check_view_switcher.button_pressed: return
-	_anim_player.stop()
-	_anim_player.play(ANIM_VIEW_FLASH)
+var _view_update_token: Funky.CancellationToken
+func _flash_view_button(sector: Sector)-> void:
+	if _view_update_token: _view_update_token.is_canceled = true
+	_view_update_token = Funky.CancellationToken.new()
+	var text: String
+	if not _check_view_switcher.button_pressed:
+		text = '<view updated>'
+	elif sector.star_indicators.size() > 0:
+		text = '<star found>' 
+	Funky.write_cascading_text(
+		_label_view_update, text, 0.005, _view_update_token, 
+		Events.map.device_state_character_written, true, 1)
+		
 
 func _select_star(star: Star, indicator: StarIndicator)-> void:
 	_map_star.star = star

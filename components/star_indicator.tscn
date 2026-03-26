@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3 uid="uid://n5lh4im16tme"]
 
 [ext_resource type="Script" uid="uid://d1vojpylcoudt" path="res://scripts/components/star_indicator.gd" id="1_k7va1"]
-[ext_resource type="Texture2D" uid="uid://b07w8cxpglra3" path="res://graphics/destinations/sector_stars/small_star_regular.png" id="2_h4o57"]
+[ext_resource type="PackedScene" uid="uid://h1nsyueybaug" path="res://components/teeny_tiny_star.tscn" id="2_h4o57"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_h4o57"]
 
@@ -31,7 +31,7 @@ border_color = Color(0.858824, 0.678431, 0.85098, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xpjnf"]
 
-[node name="StarIndicator" type="Control" node_paths=PackedStringArray("_button", "_texture_rect")]
+[node name="StarIndicator" type="Control" node_paths=PackedStringArray("_button")]
 custom_minimum_size = Vector2(8, 8)
 layout_mode = 3
 anchors_preset = 8
@@ -47,7 +47,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k7va1")
 _button = NodePath("TextureRect/Button")
-_texture_rect = NodePath("TextureRect")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
@@ -62,7 +61,6 @@ offset_right = 3.5
 offset_bottom = 3.5
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_h4o57")
 expand_mode = 2
 stretch_mode = 3
 
@@ -84,3 +82,17 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_y50fk")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_8bi13")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxEmpty_3uj2r")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_xpjnf")
+
+[node name="TeenyTinyStar" parent="TextureRect" instance=ExtResource("2_h4o57")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -1.0
+offset_top = -1.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2

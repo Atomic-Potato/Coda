@@ -12,6 +12,6 @@ texture_medium = ExtResource("4_fdxhb")
 texture_large = ExtResource("3_fdxhb")
 sectors = 8
 required_cores = 0
-dead_stars_count = 10
+dead_stars_count = 20
 custom_stars = Array[ExtResource("1_fdxhb")]([])
 metadata/_custom_type_script = "uid://deej4mfjjdgtb"

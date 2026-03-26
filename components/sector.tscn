@@ -1,8 +1,24 @@
-[gd_scene load_steps=7 format=3 uid="uid://dbcghowjel1y"]
+[gd_scene load_steps=10 format=3 uid="uid://dbcghowjel1y"]
 
 [ext_resource type="Script" uid="uid://dxubsyeobgiks" path="res://scripts/components/sector.gd" id="1_256yh"]
 [ext_resource type="Theme" uid="uid://c5axv1gdblnxv" path="res://graphics/ui_themes/sector_theme.tres" id="1_ehd1k"]
 [ext_resource type="Theme" uid="uid://bfi7647d1sw1h" path="res://graphics/ui_themes/main_theme.tres" id="2_0jbkt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2g14m"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ehd1k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0jbkt"]
+bg_color = Color(0.407843, 0.227451, 0.407843, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.862745, 0.682353, 0.854902, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
 
 [sub_resource type="Animation" id="Animation_ke5dv"]
 length = 0.001
@@ -66,17 +82,18 @@ _data = {
 }
 
 [node name="Sector" type="Control" node_paths=PackedStringArray("_button", "_label_neighbors_count", "_label_flash", "_anim_player")]
-custom_minimum_size = Vector2(19, 13)
+custom_minimum_size = Vector2(15, 10)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 19.0
-offset_bottom = 13.0
+offset_right = 15.0
+offset_bottom = 10.0
 theme = ExtResource("1_ehd1k")
 script = ExtResource("1_256yh")
 _button = NodePath("Button")
 _label_neighbors_count = NodePath("NeighborsCount")
 _label_flash = NodePath("FlashLabel")
 _anim_player = NodePath("AnimationPlayer")
+metadata/_edit_vertical_guides_ = [16.0]
 
 [node name="Button" type="Button" parent="."]
 layout_mode = 1
@@ -86,6 +103,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_ehd1k")
+button_mask = 0
+
+[node name="HoverBorder" type="Button" parent="Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2g14m")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_ehd1k")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_0jbkt")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0jbkt")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2g14m")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_2g14m")
 
 [node name="NeighborsCount" type="Label" parent="."]
 layout_mode = 1
