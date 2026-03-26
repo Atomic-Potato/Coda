@@ -18,7 +18,7 @@ func _ready():
 func _process(delta):
 	if _is_locked: return
 	
-	if Funky.is_mouse_over(_hitbox) and Input.is_action_pressed('tap'):
+	if Funky.is_mouse_over(_hitbox) and Input.is_action_just_pressed('tap'):
 		_is_grabbed = true
 	if _is_grabbed and Input.is_action_just_released("tap"):
 		_is_grabbed = false

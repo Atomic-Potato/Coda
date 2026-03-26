@@ -64,7 +64,7 @@
 [ext_resource type="PackedScene" uid="uid://bhvq8hpka6ust" path="res://components/buttons/keypad/keypad_button_6.tscn" id="42_2m3c7"]
 [ext_resource type="PackedScene" uid="uid://cw88m4qav4ks0" path="res://components/graphical/dashboard_tick.tscn" id="42_jt8kp"]
 [ext_resource type="PackedScene" uid="uid://bvkcsyxkwhife" path="res://components/buttons/keypad/keypad_button_7.tscn" id="43_g5y6o"]
-[ext_resource type="Script" path="res://scripts/components/handle.gd" id="44_gjtaa"]
+[ext_resource type="Script" uid="uid://tene0bbo1u1m" path="res://scripts/components/handle.gd" id="44_gjtaa"]
 [ext_resource type="Texture2D" uid="uid://b8fnt5k46u7s7" path="res://graphics/ship/energy_dashboard/launch_handle.png" id="44_lfk36"]
 [ext_resource type="PackedScene" uid="uid://b5osq67p52pop" path="res://components/buttons/keypad/keypad_button_8.tscn" id="44_raj2e"]
 [ext_resource type="PackedScene" uid="uid://l2tb2o2037u7" path="res://components/buttons/keypad/keypad_button_9.tscn" id="45_m7o5q"]
