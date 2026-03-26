@@ -37,9 +37,9 @@ func _ready():
 	
 	Events.global_info.galaxy_changed.connect(_on_galaxy_changed)
 	Events.global_info.destination_galaxy_changed.connect(_on_destination_galaxy_changed)
-	
 	Events.global_info.star_changed.connect(_on_star_changed)
 	Events.global_info.destination_star_changed.connect(_on_destination_star_changed)
+	Events.global_info.destination_cleared.connect(_clear_main)
 	
 	Events.energy_dashboard.launch_ended.connect(_clear_main)
 	Events.map.tab_changed.connect(_on_map_tab_changed)

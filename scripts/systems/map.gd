@@ -39,6 +39,10 @@ func _ready():
 	_drag_hitbox.mouse_entered.connect(func(): _is_mouse_over_grab = true)
 	_drag_hitbox.mouse_exited.connect(func(): _is_mouse_over_grab = false)
 	
+	Events.map.tab_changed.connect(func(tab: Tab, prev_tab: Tab):
+		if not tab: GlobalInfo.clear_destination()
+	)
+	
 	if _is_closed_on_ready: play_close()
 
 func _process(_delta):

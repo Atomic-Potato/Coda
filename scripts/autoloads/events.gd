@@ -22,6 +22,7 @@ class GlobalInfoEvents:
 	signal destination_changed
 	signal destination_galaxy_changed
 	signal destination_star_changed
+	signal destination_cleared
 
 class MapEvents:
 	signal ready() # called when the script is ready duh

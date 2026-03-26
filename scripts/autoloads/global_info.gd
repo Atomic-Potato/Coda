@@ -66,6 +66,7 @@ func _ready_delayed():
 func clear_destination()-> void:
 	destination_star = null
 	destination_galaxy = null
+	Events.global_info.destination_cleared.emit()
 
 var _current_guid: int = -1
 func get_guid()-> int:
