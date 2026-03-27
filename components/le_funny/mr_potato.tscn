@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://bg3tlpwvrft4h"]
+
+[ext_resource type="Script" uid="uid://bjrpkkwunujuv" path="res://scripts/le_funny/mr_potato.gd" id="1_qcss4"]
+[ext_resource type="Texture2D" uid="uid://b7j3vmbp6w86" path="res://graphics/other/FURAS MR POTATO.png" id="2_is4op"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdq23"]
+atlas = ExtResource("2_is4op")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bpp2s"]
+atlas = ExtResource("2_is4op")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_orpfh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdq23")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bpp2s")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="MrPotato" type="Node2D" node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_qcss4")
+sprite = NodePath("AnimatedSprite2D")
+speed_range = Vector2(10, 100)
+rotation_speed_range = Vector2(10, 100)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_orpfh")
+frame_progress = 0.0423198

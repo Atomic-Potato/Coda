@@ -2,6 +2,7 @@
 extends Node
 
 @export var _debugging_label: Label
+@export var _mr_potato: PackedScene
 
 func _ready():
 	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
@@ -19,6 +20,9 @@ func _process(_delta):
 	if Input.is_action_just_pressed("panic_stop"): Events.panic.emit(false)
 	if Input.is_action_just_pressed("screenshot"): 
 		write('Capture: ' + screenshot())
+	if Input.is_action_just_pressed('dev_spawn_mrpotato'):
+		var potato: Node2D = _mr_potato.instantiate()
+		GlobalInfo.space_parent_node.add_child(potato)
 	
 	if Input.is_action_just_pressed('hax'):
 		write(_get_all_inputs())

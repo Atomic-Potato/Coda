@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://do5fi78cuxyav"]
+[gd_scene load_steps=5 format=3 uid="uid://do5fi78cuxyav"]
 
 [ext_resource type="Script" uid="uid://drgocm3bo2a2p" path="res://scripts/autoloads/tester.gd" id="1_xr2p0"]
 [ext_resource type="FontFile" uid="uid://2troam6n73pl" path="res://graphics/fonts/m5x7.ttf" id="2_1462w"]
+[ext_resource type="PackedScene" uid="uid://bg3tlpwvrft4h" path="res://components/le_funny/mr_potato.tscn" id="2_l8aay"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_1462w"]
 font = ExtResource("2_1462w")
@@ -18,6 +19,7 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_xr2p0")
 _debugging_label = NodePath("Label")
+_mr_potato = ExtResource("2_l8aay")
 
 [node name="Label" type="Label" parent="."]
 visible = false

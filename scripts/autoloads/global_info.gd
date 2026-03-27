@@ -55,6 +55,8 @@ var destination_star: Star:
 		if energy_cores == 0 and is_infinite_cores: energy_cores = MAX_CORES
 		Events.global_info.energy_cores_changed.emit()
 
+var space_parent_node: Control
+
 func _ready():
 	_ready_delayed()
 	
