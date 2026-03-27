@@ -128,9 +128,9 @@ func _flash_view_button(sector: Sector)-> void:
 	if _view_update_token: _view_update_token.is_canceled = true
 	_view_update_token = Funky.CancellationToken.new()
 	var text: String
-	if not _check_view_switcher.button_pressed:
+	if not _check_view_switcher.button_pressed and sector.star_indicators.size() == 0:
 		text = '<view updated>'
-	elif sector.star_indicators.size() > 0:
+	elif _check_view_switcher.button_pressed and sector.star_indicators.size() > 0:
 		text = '<star found>' 
 	Funky.write_cascading_text(
 		_label_view_update, text, 0.005, _view_update_token, 
