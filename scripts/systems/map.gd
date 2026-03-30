@@ -6,6 +6,7 @@ const ANIM_CLOSE: StringName = "close_map"
 ## The y position range for grabbing and dragging the computer sprite 
 @export var _dragging_range: Vector2
 @export var _is_closed_on_ready: bool = true
+@export var _closing_speed_rate: float = 1
 @export_category('Components')
 @export var _drag_hitbox: Control
 @export var _anim_player: AnimationPlayer
@@ -81,7 +82,7 @@ func play_close():
 	while t <= 1:
 		var delta: float = Funky.get_ticks_sec() - prev_frame_time
 		prev_frame_time = Funky.get_ticks_sec()
-		t += delta
+		t += delta * _closing_speed_rate
 		_super_computer_parent.position.y = lerpf(initial_y, _dragging_range.x, t)
 		await get_tree().process_frame
  

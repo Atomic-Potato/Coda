@@ -1,12 +1,16 @@
 class_name EnergyDashboard extends Node
 
-const ANIM_EFFECT_LAUNCH: StringName = 'effect_launch'
+const ANIM_LAUNCH_START: StringName = 'launch_start'
+const ANIM_LAUNCH_START_TRANSITION: StringName = 'launch_start_transition'
+const ANIM_LAUNCH_LOOP: StringName = 'launch_loop'
+const ANIM_LAUNCH_END: StringName = 'launch_end'
 const ANIM_LEVER_READY: StringName = 'ready'
 const ANIM_LEVER_LAUNCH: StringName = 'launch'
 const ANIM_LEVER_FAIL: StringName = 'fail'
 
 @export var _bars_fillup_speed_multiplier: float = 2
-
+## How many times the launch animation loops before arriving to destination
+@export var _launch_animation_loops: int = 4
 @export_category("Components")
 @export var _anim_player: AnimationPlayer
 @export var _lever_animator: AnimationPlayer
@@ -37,12 +41,11 @@ func _ready():
 
 func _launch()-> void:
 	if _is_can_launch():
-		print("TODO: Different anims for galaxy and star launches")
 		if GlobalInfo.destination_galaxy:
 			GlobalInfo.energy_cores -= GlobalInfo.destination_galaxy.required_cores
 		elif GlobalInfo.destination_star:
 			GlobalInfo.energy_count -= GlobalInfo.COST.STAR_LAUNCH
-		_anim_player.play(ANIM_EFFECT_LAUNCH)
+		_play_launch_animation()
 		_update_launch_button()
 		Events.energy_dashboard.launched.emit()
 		
@@ -51,6 +54,20 @@ func _launch()-> void:
 		_lever_animator.play('RESET')
 	else:
 		_lever_animator.play(ANIM_LEVER_FAIL, -1, 0.75)
+
+func _play_launch_animation()-> void:
+	_anim_player.play(ANIM_LAUNCH_START)
+	await _anim_player.animation_finished
+	_anim_player.play(ANIM_LAUNCH_START_TRANSITION)
+	await _anim_player.animation_finished
+	Events.energy_dashboard.launch_covered_screen.emit()
+	for i in range(_launch_animation_loops):
+		_anim_player.play(ANIM_LAUNCH_LOOP)
+		await _anim_player.animation_finished
+	_anim_player.play(ANIM_LAUNCH_END)
+	await _anim_player.animation_finished
+	Events.energy_dashboard.launch_ended.emit()
+	
 
 func _update_launch_button()->void:
 	if _is_can_launch(): 
@@ -220,9 +237,3 @@ func _is_can_launch()-> bool:
 		is_sufficient_energy = GlobalInfo.energy_count >= GlobalInfo.COST.STAR_LAUNCH
 	
 	return is_sufficient_energy and not _anim_player.is_playing()
-
-func _emit_launch_covered_screen()-> void:
-	Events.energy_dashboard.launch_covered_screen.emit()
-	
-func _emit_launch_ended()-> void:
-	Events.energy_dashboard.launch_ended.emit()
