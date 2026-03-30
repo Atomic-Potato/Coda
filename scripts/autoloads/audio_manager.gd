@@ -183,8 +183,9 @@ func _ready():
 		else: play_sound(sfx_sector_reveal_click)
 	)
 	Events.map.sector_toggle_disabled.connect(func(toggled_on: bool, sector: Sector):
-		if not toggled_on: play_sound(sfx_sector_disable_click)
-		else: play_sound(sfx_sector_reveal_click)
+		play_sound(sfx_sector_disable_click)
+		#if not toggled_on: play_sound(sfx_sector_disable_click)
+		#else: play_sound(sfx_sector_reveal_click)
 	)
 	
 	# Small puter events
