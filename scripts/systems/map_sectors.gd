@@ -2,12 +2,7 @@ class_name MapSectors extends Tab
 
 const ANIM_VIEW_FLASH = 'view_flash'
 
-@export_range(0, 4, 1) 
-var _random_stars_lumin_range: int = 1
-@export_range(0, 100, 1) 
-var _random_stars_amplitude_range: int = 100
-@export_range(0, 100, 1) 
-var _random_stars_frequency_range: int = 100
+
 @export var _content_margin: Vector2i = Vector2i(2, 2)
 @export var _star_view_title: String = 'STARS VIEW'
 @export var _neighbors_view_title: String = 'NEIGHBORS VIEW'
@@ -16,7 +11,6 @@ var _random_stars_frequency_range: int = 100
 @export var _sectors_area: Control
 @export var _sector_scene: PackedScene
 @export var _star_indicator_scene: PackedScene
-@export var _random_star: Star
 @export var _check_view_switcher: CheckButton
 @export var _anim_player: AnimationPlayer
 @export var _map_star: MapStar
@@ -94,14 +88,8 @@ func _load_sectors()-> void:
 
 func _forge_random_star()-> StarIndicator:
 	var indicator: StarIndicator = _star_indicator_scene.instantiate()
-	indicator.star = _random_star.duplicate(true)
+	indicator.star = GameManager.forge_random_star_object()
 	indicator.selected_star.connect(_select_star)
-	## Creating random name
-	indicator.star.name = char(randi_range(65, 90)) + '-'
-	indicator.star.name += str(randi_range(100, 999))
-	indicator.star.lumin = randi_range(0, _random_stars_lumin_range)
-	indicator.star.amplitude = randi_range(20, _random_stars_amplitude_range)
-	indicator.star.frequency = randi_range(0, _random_stars_frequency_range)
 	return indicator
 
 func _switch_view(toggle_on: bool)-> void:

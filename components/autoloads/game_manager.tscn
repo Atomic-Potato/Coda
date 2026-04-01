@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b7iynwqtapsbk"]
+
+[ext_resource type="Script" uid="uid://c8nki0jjcadbm" path="res://scripts/autoloads/game_manager.gd" id="1_q40og"]
+[ext_resource type="Resource" uid="uid://byjv4q4nn0yab" path="res://resources/star/random_star.tres" id="2_68nf8"]
+
+[node name="GameManager" type="Node"]
+script = ExtResource("1_q40og")
+_random_star_template = ExtResource("2_68nf8")
+_random_stars_amplitude_range = 30
+_random_stars_frequency_range = 30

@@ -16,10 +16,10 @@ var is_infinite_cores: bool = false:
 
 enum COST {
 	SECTOR = 1,
-	STAR_LAUNCH = 1,
-	SCAN_LUMIN = 1,
-	SCAN_ECHO = 1,
-	SCAN_TIME = 1,
+	STAR_LAUNCH = 0,
+	SCAN_LUMIN = 0,
+	SCAN_ECHO = 0,
+	SCAN_TIME = 0,
 }
 
 var galaxy: Galaxy:
@@ -48,6 +48,7 @@ var destination_star: Star:
 	set(v):
 		energy_count = clamp(v, 0, MAX_ENERGY)
 		if energy_count == 0 and is_infinite_energy: energy_count = MAX_ENERGY
+		if energy_count == 0: Events.global_info.energy_depleted.emit()
 		Events.global_info.energy_count_changed.emit()
 @export var energy_cores: int:
 	set(v):
@@ -55,10 +56,21 @@ var destination_star: Star:
 		if energy_cores == 0 and is_infinite_cores: energy_cores = MAX_CORES
 		Events.global_info.energy_cores_changed.emit()
 
+var grace_jump: GraceJump:
+	set(v):
+		if grace_jump != v:
+			grace_jump = v
+			Events.global_info.grace_jump_changed.emit()
+
 var space_parent_node: Control
+
+enum GraceJump{
+	UNAVAILABLE, USED, AVAILABLE
+}
 
 func _ready():
 	_ready_delayed()
+	Events.global_info.energy_count_changed.connect(_update_grace_jump)
 	
 func _ready_delayed():
 	await get_tree().create_timer(1).timeout
@@ -74,3 +86,12 @@ var _current_guid: int = -1
 func get_guid()-> int:
 	_current_guid += 1
 	return _current_guid
+
+func _update_grace_jump()-> void:
+	match grace_jump:
+		GraceJump.USED:
+			if energy_count != 0: grace_jump = GraceJump.UNAVAILABLE
+		GraceJump.UNAVAILABLE:
+			if energy_count == 0: grace_jump = GraceJump.AVAILABLE
+		GraceJump.AVAILABLE:
+			if energy_count != 0: grace_jump = GraceJump.UNAVAILABLE

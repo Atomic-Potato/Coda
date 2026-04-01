@@ -1,6 +1,7 @@
 #class_name Events
 extends Node
 
+var game_manager: GameManagerEvents = GameManagerEvents.new()
 var global_info: GlobalInfoEvents = GlobalInfoEvents.new()
 var sound: SoundEvents = SoundEvents.new()
 var map: MapEvents = MapEvents.new()
@@ -15,9 +16,14 @@ signal button_changed_state(high: bool)
 signal switch_changed_state
 signal light_blink
 
+class GameManagerEvents:
+	signal game_lost
+
 class GlobalInfoEvents:
 	signal energy_count_changed
 	signal energy_cores_changed
+	signal grace_jump_changed
+	signal energy_depleted
 	signal galaxy_changed
 	signal star_changed
 	signal destination_changed

@@ -75,6 +75,17 @@ func _update_launch_button()->void:
 	else: 
 		_lever_animator.play('RESET')
 
+
+func _is_can_launch()-> bool:
+	var is_sufficient_energy: bool
+	if GlobalInfo.destination_galaxy:
+		is_sufficient_energy = GlobalInfo.energy_cores >= GlobalInfo.destination_galaxy.required_cores
+	elif GlobalInfo.destination_star:
+		is_sufficient_energy = GlobalInfo.energy_count >= GlobalInfo.COST.STAR_LAUNCH
+	
+	return is_sufficient_energy and not _anim_player.is_playing()
+
+
 var _energy_bar_token: Funky.CancellationToken
 var _energy_target: BarTarget = BarTarget.new()
 func _update_displayed_energy()->void:
@@ -228,12 +239,3 @@ func _update_bar_ticks(count: int, size: float, ticks: Array[Tick], container: C
 			tick.move_to_front()
 			ticks.append(tick)
 			await tick.instantiated
-
-func _is_can_launch()-> bool:
-	var is_sufficient_energy: bool
-	if GlobalInfo.destination_galaxy:
-		is_sufficient_energy = GlobalInfo.energy_cores >= GlobalInfo.destination_galaxy.required_cores
-	elif GlobalInfo.destination_star:
-		is_sufficient_energy = GlobalInfo.energy_count >= GlobalInfo.COST.STAR_LAUNCH
-	
-	return is_sufficient_energy and not _anim_player.is_playing()
