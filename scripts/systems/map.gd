@@ -83,7 +83,8 @@ func play_close():
 		var delta: float = Funky.get_ticks_sec() - prev_frame_time
 		prev_frame_time = Funky.get_ticks_sec()
 		t += delta * _closing_speed_rate
-		_super_computer_parent.position.y = lerpf(initial_y, _dragging_range.x, t)
+		_super_computer_parent.position.y = clampf(
+			lerpf(initial_y, _dragging_range.x, t), _dragging_range.x, _dragging_range.y) 
 		await get_tree().process_frame
  
 func open():

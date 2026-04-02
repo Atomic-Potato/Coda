@@ -56,7 +56,7 @@ func _launch()-> void:
 		_lever_animator.play(ANIM_LEVER_FAIL, -1, 0.75)
 
 func _play_launch_animation()-> void:
-	_anim_player.play(ANIM_LAUNCH_START)
+	_anim_player.play(ANIM_LAUNCH_START, -1, 3)
 	await _anim_player.animation_finished
 	_anim_player.play(ANIM_LAUNCH_START_TRANSITION)
 	await _anim_player.animation_finished

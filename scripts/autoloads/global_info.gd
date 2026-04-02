@@ -24,6 +24,7 @@ enum COST {
 
 var galaxy: Galaxy:
 	set(v):
+		if galaxy == v: return
 		galaxy = v
 		Events.global_info.galaxy_changed.emit()
 var destination_galaxy: Galaxy:
@@ -35,6 +36,7 @@ var destination_galaxy: Galaxy:
 		
 var star: Star:
 	set(v):
+		if star == v: return
 		star = v
 		Events.global_info.star_changed.emit()
 var destination_star: Star:
