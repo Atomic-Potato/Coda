@@ -1,13 +1,15 @@
-[gd_resource type="Resource" script_class="Galaxy" load_steps=5 format=3 uid="uid://x6f1fdx6cgwk"]
+[gd_resource type="Resource" script_class="Galaxy" load_steps=6 format=3 uid="uid://x6f1fdx6cgwk"]
 
 [ext_resource type="Script" uid="uid://deej4mfjjdgtb" path="res://resources/galaxy/galaxy.gd" id="1_7klus"]
 [ext_resource type="Script" uid="uid://bgspwlhrghvgi" path="res://resources/star/star.gd" id="1_fdxhb"]
+[ext_resource type="PackedScene" uid="uid://s3jqi0dhdu18" path="res://components/action_sequences/empty_sequence.tscn" id="2_8xmix"]
 [ext_resource type="Texture2D" uid="uid://du3e4rcov2fh3" path="res://graphics/destinations/stations/station_A.png" id="3_fdxhb"]
 [ext_resource type="Texture2D" uid="uid://bp83lfcmqrfpo" path="res://graphics/galaxies/alpha.png" id="4_fdxhb"]
 
 [resource]
 script = ExtResource("1_7klus")
 name = &"ALPHA"
+entry_sequence_scene = ExtResource("2_8xmix")
 texture_medium = ExtResource("4_fdxhb")
 texture_large = ExtResource("3_fdxhb")
 sectors = 8

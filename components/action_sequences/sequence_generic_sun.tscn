@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://boidm20t6jhn5"]
+
+[ext_resource type="Script" uid="uid://8axeocss8jcu" path="res://scripts/systems/action_sequence/sequence.gd" id="1_7wvsf"]
+[ext_resource type="PackedScene" uid="uid://jwauy5ayt080" path="res://components/action_sequences/actions/action_give_energy.tscn" id="2_00e64"]
+
+[node name="SequenceGenericSun" type="Node"]
+script = ExtResource("1_7wvsf")
+metadata/_custom_type_script = "uid://8axeocss8jcu"
+
+[node name="ActionGiveEnergy" parent="." instance=ExtResource("2_00e64")]
+energy_given = 6

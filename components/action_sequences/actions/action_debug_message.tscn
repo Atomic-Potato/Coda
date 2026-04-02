@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://xfo1dwqyd0dl"]
+
+[ext_resource type="Script" uid="uid://bx7mnj6h2areq" path="res://scripts/systems/action_sequence/actions/action_debug_message.gd" id="1_16bca"]
+
+[node name="ActionDebugMessage" type="Node"]
+script = ExtResource("1_16bca")
+message = "Debug Action: Performed action squence"

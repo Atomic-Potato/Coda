@@ -37,6 +37,8 @@ func on_show_tab()-> void:
 
 func _create_galaxies():
 	for galaxy: Galaxy in _resource_galaxies:
+		galaxy.entry_sequence = galaxy.entry_sequence_scene.instantiate()
+		add_child(galaxy.entry_sequence)
 		var texture: TextureRect = TextureRect.new()
 		texture.texture = galaxy.texture_medium
 		texture.hide()

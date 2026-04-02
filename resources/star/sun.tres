@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Star" load_steps=3 format=3 uid="uid://b6hpqrygx11x"]
+
+[ext_resource type="PackedScene" uid="uid://boidm20t6jhn5" path="res://components/action_sequences/sequence_generic_sun.tscn" id="1_27j10"]
+[ext_resource type="Script" uid="uid://bgspwlhrghvgi" path="res://resources/star/star.gd" id="1_uxo1n"]
+
+[resource]
+script = ExtResource("1_uxo1n")
+name = "SUN"
+entry_sequence_scene = ExtResource("1_27j10")
+type = 0
+lumin = 0
+frequency = 0.0
+amplitude = 0.0
+energy = 0
+metadata/_custom_type_script = "uid://bgspwlhrghvgi"

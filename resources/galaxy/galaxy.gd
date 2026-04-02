@@ -1,6 +1,9 @@
 class_name Galaxy extends Resource
 
 @export var name: StringName
+@export var entry_sequence_scene: PackedScene
+var entry_sequence: Sequence
+@export_category('Properties')
 @export var texture_medium: CompressedTexture2D
 @export var texture_large: CompressedTexture2D
 ## Works best if u choose an even value

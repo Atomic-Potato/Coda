@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://cufgygromgqdh"]
+
+[ext_resource type="Script" uid="uid://8axeocss8jcu" path="res://scripts/systems/action_sequence/sequence.gd" id="1_kyasa"]
+[ext_resource type="PackedScene" uid="uid://ibstocvbwxqs" path="res://components/action_sequences/actions/action_give_cores.tscn" id="2_kyasa"]
+
+[node name="SequenceGenericBlackHole" type="Node"]
+script = ExtResource("1_kyasa")
+metadata/_custom_type_script = "uid://8axeocss8jcu"
+
+[node name="ActionGiveCores" parent="." instance=ExtResource("2_kyasa")]
+cores_given = 1

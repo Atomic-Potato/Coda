@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://jwauy5ayt080"]
+
+[ext_resource type="Script" uid="uid://du3cyj6jofswx" path="res://scripts/systems/action_sequence/actions/action_give_energy.gd" id="1_80toa"]
+
+[node name="ActionGiveEnergy" type="Node"]
+script = ExtResource("1_80toa")

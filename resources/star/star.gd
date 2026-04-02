@@ -11,6 +11,8 @@ enum Luminosity{
 }
 
 @export var name: String
+@export var entry_sequence_scene: PackedScene
+var entry_sequence: Sequence
 
 @export_category("Properties")
 @export var type: Type

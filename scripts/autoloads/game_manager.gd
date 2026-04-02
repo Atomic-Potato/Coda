@@ -12,6 +12,7 @@ var _random_stars_frequency_range: int = 100
 
 func _ready():
 	Events.global_info.grace_jump_changed.connect(_check_for_game_loss)
+	Events.energy_dashboard.launch_ended.connect(_run_entry_sequence)
 
 func _check_for_game_loss()-> void:
 	if GlobalInfo.grace_jump == GlobalInfo.GraceJump.USED and GlobalInfo.energy_count == 0:
@@ -26,3 +27,18 @@ func forge_random_star_object()-> Star:
 	star.amplitude = randi_range(20, _random_stars_amplitude_range)
 	star.frequency = randi_range(0, _random_stars_frequency_range)
 	return star
+
+func _run_entry_sequence()-> void:
+	if GlobalInfo.star: GlobalInfo.star.entry_sequence.start()
+	elif GlobalInfo.galaxy: GlobalInfo.galaxy.entry_sequence.start()
+
+
+
+
+
+
+
+
+
+
+#

@@ -1,13 +1,15 @@
-[gd_resource type="Resource" script_class="Galaxy" load_steps=5 format=3 uid="uid://br8toj666oult"]
+[gd_resource type="Resource" script_class="Galaxy" load_steps=6 format=3 uid="uid://br8toj666oult"]
 
 [ext_resource type="Script" uid="uid://deej4mfjjdgtb" path="res://resources/galaxy/galaxy.gd" id="1_5sflm"]
 [ext_resource type="Script" uid="uid://bgspwlhrghvgi" path="res://resources/star/star.gd" id="1_gael7"]
+[ext_resource type="PackedScene" uid="uid://s3jqi0dhdu18" path="res://components/action_sequences/empty_sequence.tscn" id="2_4t6j8"]
 [ext_resource type="Texture2D" uid="uid://c4icg17injlss" path="res://graphics/stellar_objects/black_holes/black_hole_alpha.png" id="3_gael7"]
 [ext_resource type="Texture2D" uid="uid://ovg87ysym4t7" path="res://graphics/galaxies/gamma.png" id="4_4t6j8"]
 
 [resource]
 script = ExtResource("1_5sflm")
 name = &"GAMMA"
+entry_sequence_scene = ExtResource("2_4t6j8")
 texture_medium = ExtResource("4_4t6j8")
 texture_large = ExtResource("3_gael7")
 sectors = 6

@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://s3jqi0dhdu18"]
+
+[ext_resource type="Script" uid="uid://8axeocss8jcu" path="res://scripts/systems/action_sequence/sequence.gd" id="1_1k44g"]
+[ext_resource type="PackedScene" uid="uid://xfo1dwqyd0dl" path="res://components/action_sequences/actions/action_debug_message.tscn" id="2_cs2mr"]
+
+[node name="EmptySequence" type="Node"]
+script = ExtResource("1_1k44g")
+metadata/_custom_type_script = "uid://8axeocss8jcu"
+
+[node name="ActionDebugMessage" parent="." instance=ExtResource("2_cs2mr")]
