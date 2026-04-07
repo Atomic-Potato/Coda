@@ -95,6 +95,7 @@ func _set_brightness_helper(value: float, interpolate: bool, time: float, token:
 			t = remap(Time.get_ticks_msec(), time_start, time_start + time * 1000, 0, 1)
 			t = clamp(t, 0, 1)
 			brightness = lerp(value_initial, value, t)
+			if get_tree() == null: return
 			await get_tree().process_frame
 
 ## NOTE: this is is to avoid emitting again when the animation ping pongs

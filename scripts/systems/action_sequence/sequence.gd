@@ -10,12 +10,12 @@ var _cancel_token: Funky.CancellationToken
 func _ready():
 	for object in get_children():
 		if object is SequenceObject: sequence_objects.append(object)
-	print('Loaded actions: ', sequence_objects.size())
+	#print('Loaded actions: ', sequence_objects.size())
 
 func start(restart: bool = false, cancel_token: Funky.CancellationToken = null)-> void:
 	if sequence_objects.is_empty(): 
 		finished.emit()
-		push_warning('Empty sequence: ', name)
+		#push_warning('Empty sequence: ', name)
 		return
 	_cancel_token = cancel_token if cancel_token else Funky.CancellationToken.new()
 	if is_always_restart or restart: _restart()

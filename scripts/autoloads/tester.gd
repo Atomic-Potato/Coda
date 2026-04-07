@@ -27,6 +27,9 @@ func _process(_delta):
 	if Input.is_action_just_pressed('hax'):
 		write(_get_all_inputs())
 	
+	if Input.is_action_just_pressed("dev_reload_current_scene"):
+		get_tree().reload_current_scene()
+	
 	if Input.is_action_pressed("modifier"): 
 		if Input.is_action_just_pressed("add"): GlobalInfo.energy_cores += 1
 		if Input.is_action_just_pressed("remove"): GlobalInfo.energy_cores -= 1

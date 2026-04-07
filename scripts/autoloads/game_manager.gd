@@ -11,13 +11,16 @@ var _random_stars_amplitude_range: int = 100
 var _random_stars_frequency_range: int = 100
 
 func _ready():
-	Events.global_info.grace_jump_changed.connect(_check_for_game_loss)
+	Events.global_info.star_changed.connect(_on_star_changed)
 	Events.global_info.star_changed.connect(_run_star_entry_sequence)
 	Events.global_info.galaxy_changed.connect(_run_galaxy_entry_sequence)
 
 func _check_for_game_loss()-> void:
-	if GlobalInfo.grace_jump == GlobalInfo.GraceJump.USED and GlobalInfo.energy_count == 0:
+	if not GlobalInfo.has_sufficient_launch_resources():
 		Events.game_manager.game_lost.emit()
+		get_tree().current_scene.free()
+		print('Lost')
+		
 
 func forge_random_star_object()-> Star:
 	var star: Star = _random_star_template.duplicate(true)
@@ -35,7 +38,8 @@ func _run_star_entry_sequence()-> void:
 func _run_galaxy_entry_sequence()-> void:
 	if GlobalInfo.galaxy: GlobalInfo.galaxy.entry_sequence.start()
 
-
+func _on_star_changed()-> void:
+	GlobalInfo.star.entry_sequence.finished.connect(_check_for_game_loss)
 
 
 

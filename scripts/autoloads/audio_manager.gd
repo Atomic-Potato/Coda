@@ -78,6 +78,7 @@ func stop_sound(token: SoundToken)-> void:
 	if not token: 
 		push_warning('Cannot stop null token')
 		return
+	if not token.stream_player: return
 	token.stream_player.stop()
 	token.sound.player_instances.remove_at(
 		token.sound.player_instances.find(token.stream_player))

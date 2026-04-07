@@ -32,6 +32,7 @@ func _ready():
 	
 	_main_display.label = _label_main
 	_main_display.signal_on_char_write = Events.small_puter.character_written_main
+	_main_display.erase_delay = 2.25
 	_secondary_display.label = _label_secondary
 	_secondary_display.signal_on_char_write = Events.small_puter.character_written_secondary
 	
@@ -40,11 +41,13 @@ func _ready():
 	Events.global_info.star_changed.connect(_on_star_changed)
 	Events.global_info.destination_star_changed.connect(_on_destination_star_changed)
 	Events.global_info.destination_cleared.connect(_clear_main)
+	Events.global_info.grace_jump_changed.connect(_on_grace_jump_changed)
 	
 	Events.energy_dashboard.launch_ended.connect(_clear_main)
 	Events.map.tab_changed.connect(_on_map_tab_changed)
 	Events.map.star_selected.connect(_on_star_selected)
 	Events.map.revealed_sector.connect(_on_reavled_sector)
+	
 	_blink()
 
 func _clear_main()-> void: _write_text(_main_display, "", false)
@@ -79,9 +82,12 @@ func _write_text(display: WritingDisplay, text: String, is_stop_blink: bool = tr
 	_visuals_parent.modulate.a = 0
 	display.label.self_modulate.a = 1
 	display.refresh_token()
-	await Funky.write_cascading_text(display.label, text, _character_delay, display.cancel_token, display.signal_on_char_write)
+	await Funky.write_cascading_text(
+		display.label, text, _character_delay, display.cancel_token, 
+		display.signal_on_char_write, false, display.erase_delay)
+	if not get_tree(): return
 	await get_tree().create_timer(1).timeout
-	if _visuals_parent.visible and display.label == _label_main:
+	if _visuals_parent.modulate.a == 1 and display.label == _label_main:
 		display.label.self_modulate.a = 0
 	_visuals_parent.modulate.a = 1
 	
@@ -92,12 +98,15 @@ func _blink()->void:
 	while true:
 		# ik its stupid fking scuffed ahh solution, but fuk u thats why
 		while not _is_blink:
+			if not get_tree(): return
 			await get_tree().create_timer(1).timeout
 			
 		_label_main.text = _label_main.text + "|"
+		if not get_tree(): return
 		await get_tree().create_timer(_caret_delay).timeout
 		if _label_main.text.ends_with("|"):
 			_label_main.text = _label_main.text.trim_suffix("|")
+			if not get_tree(): return
 			await get_tree().create_timer(_caret_delay).timeout
 
 func _on_reavled_sector(stars_normalized_positions: Array[Vector2])-> void:
@@ -148,13 +157,17 @@ class WritingDisplay:
 	var label: Label
 	var signal_on_char_write: Signal
 	var cancel_token: Funky.CancellationToken = Funky.CancellationToken.new()
+	var erase_delay: float = -1
 	
 	func refresh_token()-> void:
 		cancel_token.is_canceled = true
 		cancel_token = Funky.CancellationToken.new()
 
-
-
+func _on_grace_jump_changed()-> void:
+	if GlobalInfo.grace_jump == GlobalInfo.GraceJump.AVAILABLE:
+		_write_text(_main_display, "energy depleted\nemergency jump: ready\nuse it wisely")
+	elif GlobalInfo.grace_jump == GlobalInfo.GraceJump.UNAVAILABLE:
+		_write_text(_main_display, "emergency jump: deactivated")
 
 
 

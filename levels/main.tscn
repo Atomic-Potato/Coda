@@ -1948,7 +1948,7 @@ libraries = {
 &"": SubResource("AnimationLibrary_gjtaa")
 }
 
-[node name="EnergyDashboard" type="Control" parent="Ship" node_paths=PackedStringArray("_anim_player", "_lever_animator", "_cores_container", "_cores_fill_up_bar", "_energy_container", "_energy_fill_up_bar", "_launch_handle", "_launch_light", "_button_launch")]
+[node name="EnergyDashboard" type="Control" parent="Ship" node_paths=PackedStringArray("_anim_player", "_lever_animator", "_cores_container", "_cores_fill_up_bar", "_energy_container", "_energy_fill_up_bar", "_launch_handle", "_launch_light")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1967,7 +1967,6 @@ _energy_fill_up_bar = NodePath("EnergyContainer/FillUpColor")
 _tick = ExtResource("42_jt8kp")
 _launch_handle = NodePath("LaunchHandle")
 _launch_light = NodePath("Light")
-_button_launch = NodePath("launch")
 
 [node name="BG" type="ColorRect" parent="Ship/EnergyDashboard"]
 layout_mode = 0

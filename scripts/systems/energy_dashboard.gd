@@ -22,9 +22,6 @@ const ANIM_LEVER_FAIL: StringName = 'fail'
 @export var _launch_handle: Handle
 @export var _launch_light: Light
 
-@export_category('**DEPRECTAED**')
-@export var _button_launch: Button
-
 var _cores_ticks: Array[Tick]
 var _energy_ticks: Array[Tick]
 
@@ -41,10 +38,7 @@ func _ready():
 
 func _launch()-> void:
 	if _is_can_launch():
-		if GlobalInfo.destination_galaxy:
-			GlobalInfo.energy_cores -= GlobalInfo.destination_galaxy.required_cores
-		elif GlobalInfo.destination_star:
-			GlobalInfo.energy_count -= GlobalInfo.COST.STAR_LAUNCH
+		GlobalInfo.consume_launch_resources()
 		_play_launch_animation()
 		_update_launch_button()
 		Events.energy_dashboard.launched.emit()
@@ -77,13 +71,7 @@ func _update_launch_button()->void:
 
 
 func _is_can_launch()-> bool:
-	var is_sufficient_energy: bool
-	if GlobalInfo.destination_galaxy:
-		is_sufficient_energy = GlobalInfo.energy_cores >= GlobalInfo.destination_galaxy.required_cores
-	elif GlobalInfo.destination_star:
-		is_sufficient_energy = GlobalInfo.energy_count >= GlobalInfo.COST.STAR_LAUNCH
-	
-	return is_sufficient_energy and not _anim_player.is_playing()
+	return GlobalInfo.has_sufficient_launch_resources() and not _anim_player.is_playing()
 
 
 var _energy_bar_token: Funky.CancellationToken
