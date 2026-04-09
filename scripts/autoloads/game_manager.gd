@@ -22,11 +22,9 @@ func _check_for_game_loss()-> void:
 	if not ctxt.global_info.has_sufficient_launch_resources():
 		Events.game_manager.game_lost.emit()
 		restart_game()
-		print('Lost')
 
 func restart_game()-> void:
-	get_tree().current_scene.queue_free()
-	get_tree().root.add_child(main_scene.instantiate())
+	get_tree().reload_current_scene()
 
 func forge_random_star_object()-> Star:
 	var star: Star = _random_star_template.duplicate(true)

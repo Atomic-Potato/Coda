@@ -1003,6 +1003,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("12_1fput")
 _dragging_range = Vector2(-121, 0)
+_is_closed_on_ready = false
 _closing_speed_rate = 2.0
 _drag_hitbox = NodePath("AnimParent/grab_hitbox")
 _anim_player = NodePath("AnimationPlayer")
@@ -2119,7 +2120,7 @@ libraries = {
 &"": SubResource("AnimationLibrary_101e6")
 }
 
-[node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary", "_screen_area", "_selection_anim", "_visuals_parent")]
+[node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary", "_screen_area", "_selection_line", "_selection_anim", "_visuals_parent")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2132,6 +2133,7 @@ _label_main = NodePath("Main")
 _label_secondary = NodePath("Secondary2/Secondary")
 _screen_area = NodePath("Main")
 _teeny_tiny_star = ExtResource("23_vg6jq")
+_selection_line = [NodePath("Main/Visuals/SelectionLines/left"), NodePath("Main/Visuals/SelectionLines/right"), NodePath("Main/Visuals/SelectionLines/up"), NodePath("Main/Visuals/SelectionLines/down")]
 _selection_anim = NodePath("SelectionAnimator")
 _visuals_parent = NodePath("Main/Visuals")
 

@@ -14,13 +14,13 @@ echo "$TEXT"
 for FILE in $(grep -lrP "(GlobalInfo\.)|(GameManager\.)|(AudioManager\.)|(Funky\.)|(Tester\.)"); 
 do
     if [ -f "$FILE" ]; then  # Ensure it's a file
-        echo "$TEXT" >> "$FILE"
-        sed -i "s/GlobalInfo\./ctxt\.global_info\./g" $FILE
-        sed -i "s/GameManager\./ctxt\.game_man\./g" $FILE
-        sed -i "s/AudioManager\./ctxt\.audio_man\./g" $FILE
+        #echo "$TEXT" >> "$FILE"
+        #sed -i "s/GlobalInfo\./ctxt\.global_info\./g" $FILE
+        #sed -i "s/GameManager\./ctxt\.game_man\./g" $FILE
+        #sed -i "s/AudioManager\./ctxt\.audio_man\./g" $FILE
         #sed -i "s/Funky\./ctxt\.Funky\./g" $FILE
-        sed -i "s/Tester\./ctxt\.tester\./g" $FILE
-        echo "Updated $FILE"
+        #sed -i "s/Tester\./ctxt\.tester\./g" $FILE
+        #echo "Updated $FILE"
     fi
 done
 
