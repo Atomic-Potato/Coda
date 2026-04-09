@@ -1,5 +1,4 @@
-## class_name GlobalInfo
-extends Node
+class_name GlobalInfo extends Node
 
 @export var MAX_CORES: int = 3
 @export var MAX_ENERGY: int = 10

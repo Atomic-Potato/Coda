@@ -1,0 +1,30 @@
+[gd_scene load_steps=7 format=3 uid="uid://cjk2spk72mv4e"]
+
+[ext_resource type="PackedScene" uid="uid://0s66tso273cp" path="res://components/autoloads/audio_manager.tscn" id="1_e0v4m"]
+[ext_resource type="Script" uid="uid://c0axgkmg86v0r" path="res://scripts/autoloads/context.gd" id="1_u0jrw"]
+[ext_resource type="PackedScene" uid="uid://b7iynwqtapsbk" path="res://components/autoloads/game_manager.tscn" id="2_jf0kq"]
+[ext_resource type="PackedScene" uid="uid://b7luviyd0y3rs" path="res://components/autoloads/global_info.tscn" id="3_u0jrw"]
+[ext_resource type="PackedScene" uid="uid://do5fi78cuxyav" path="res://components/autoloads/tester.tscn" id="4_qbpgr"]
+[ext_resource type="PackedScene" uid="uid://b8uv2tjxhp8r0" path="res://components/autoloads/funky.tscn" id="5_jf0kq"]
+
+[node name="Context" type="Node" node_paths=PackedStringArray("game_man", "global_info", "audio_man", "funky", "tester")]
+script = ExtResource("1_u0jrw")
+game_man = NodePath("GameManager")
+global_info = NodePath("GlobalInfo")
+audio_man = NodePath("AudioManager")
+funky = NodePath("Funky")
+tester = NodePath("Tester")
+
+[node name="AudioManager" parent="." instance=ExtResource("1_e0v4m")]
+
+[node name="GameManager" parent="." instance=ExtResource("2_jf0kq")]
+_random_stars_lumin_range = null
+
+[node name="GlobalInfo" parent="." instance=ExtResource("3_u0jrw")]
+MAX_CORES = null
+energy_count = null
+energy_cores = null
+
+[node name="Tester" parent="." instance=ExtResource("4_qbpgr")]
+
+[node name="Funky" parent="." instance=ExtResource("5_jf0kq")]

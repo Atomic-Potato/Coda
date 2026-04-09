@@ -1,0 +1,3 @@
+grep -lrP "(GlobalInfo\.)|(GameManager\.)|(AudioManager\.)|(Funky\.)|(Tester\.)"
+
+

@@ -1,5 +1,4 @@
-# class_name Tester
-extends Node
+class_name Tester extends Node
 
 @export var _debugging_label: Label
 @export var _mr_potato: PackedScene

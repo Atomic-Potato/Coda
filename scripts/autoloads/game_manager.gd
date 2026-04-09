@@ -1,5 +1,4 @@
-## class_name GameManager
-extends Node
+class_name GameManager extends Node
 
 @export_category('Random Stars')
 @export var _random_star_template: Star
@@ -10,6 +9,8 @@ var _random_stars_amplitude_range: int = 100
 @export_range(0, 100, 1) 
 var _random_stars_frequency_range: int = 100
 
+var main_scene: PackedScene
+
 func _ready():
 	Events.global_info.star_changed.connect(_on_star_changed)
 	Events.global_info.star_changed.connect(_run_star_entry_sequence)
@@ -18,9 +19,12 @@ func _ready():
 func _check_for_game_loss()-> void:
 	if not GlobalInfo.has_sufficient_launch_resources():
 		Events.game_manager.game_lost.emit()
-		get_tree().current_scene.free()
+		restart_game()
 		print('Lost')
-		
+
+func restart_game()-> void:
+	get_tree().current_scene.queue_free()
+	get_tree().root.add_child(main_scene.instantiate())
 
 func forge_random_star_object()-> Star:
 	var star: Star = _random_star_template.duplicate(true)

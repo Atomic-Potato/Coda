@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://b8uv2tjxhp8r0"]
+
+[ext_resource type="Script" uid="uid://obejcu1vmkhc" path="res://scripts/autoloads/funky.gd" id="1_3pbwo"]
+
+[node name="Funky" type="Node"]
+script = ExtResource("1_3pbwo")
