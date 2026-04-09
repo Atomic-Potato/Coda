@@ -29,8 +29,8 @@ func initialize(context: Context = null):
 
 func _process(_delta):
 	if not initialized: return
-	
 	if ctxt.funky.is_mouse_over(_button):
+		print(name)
 		if Input.is_action_just_released('left_mouse') or Input.is_action_just_released('right_mouse'):
 			_update_button()
 	if _button.is_hovered() != _prev_is_hovered:

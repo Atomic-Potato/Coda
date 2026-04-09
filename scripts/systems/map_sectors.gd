@@ -46,6 +46,7 @@ func _load_sectors()-> void:
 	## adding new sectors
 	for i: int in range(0, sect_count*sect_count):
 		var sector: Sector = _sector_scene.instantiate()
+		sector.initialize(ctxt)
 		sector.custom_minimum_size = sector_size
 		sector.size = sector_size
 		sector.on_reveal.connect(_on_sector_revealed)
