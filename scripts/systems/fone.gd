@@ -38,6 +38,7 @@ func _ready():
 	state = State.DOCKED
 
 func _process(_delta):
+	if not initialized: return
 	_select_state()
 	_execute_state_logic()
 
@@ -107,5 +108,7 @@ func _execute_state_logic()-> void:
 			_rotation_parent.rotation_degrees = -90
 
 var ctxt: Context
+var initialized: bool = false
 func initialize(context: Context = null):
 	self.ctxt = context
+	initialized = true

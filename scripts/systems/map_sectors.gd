@@ -21,7 +21,9 @@ const ANIM_VIEW_FLASH = 'view_flash'
 var _sectors: Array[Array]
 var _row_sectors: Array[Sector]
 
-func _ready():
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
 	Events.global_info.galaxy_changed.connect(_load_sectors)
 	_check_view_switcher.toggled.connect(_switch_view)
 	_update_view_title(_check_view_switcher.button_pressed)
@@ -153,7 +155,3 @@ func _update_revealed_indicators()-> void:
 
 
 #
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

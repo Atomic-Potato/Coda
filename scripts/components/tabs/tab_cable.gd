@@ -19,10 +19,15 @@ enum State{
 	RELEASED,
 }
 
-func _ready():
+var ctxt: Context
+var initialized: bool
+func initialize(context: Context = null):
+	self.ctxt = context
 	light.set_brightness(0)
-
+	initialized = true
+	
 func _process(_delta):
+	if not initialized: return
 	_select_state()
 	_update_state()
 
@@ -113,7 +118,3 @@ func _state_update_just_released()-> void:
 	_rope_renderer.has_endpoint = false
 	_rope_renderer.end_point_texture.texture = _released_texture
 	
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

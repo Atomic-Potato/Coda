@@ -32,7 +32,11 @@ var star: Star:
 		star = v
 		star_changed.emit()
 
-func _ready():
+var ctxt: Context
+var initialized: bool
+func initialize(context: Context = null):
+	self.ctxt = context
+	
 	state_changed.connect(_on_state_changed)
 	state = State.DISABLED
 	
@@ -43,8 +47,11 @@ func _ready():
 	
 	_switch.button.pressed.connect(_on_switch_pressed)
 	star_changed.connect(_on_star_update)
+	
+	initialized = true
 
 func _process(_delta):
+	if not initialized: return
 	_select_state()
 
 func _select_state()-> void:
@@ -131,7 +138,3 @@ func _on_switch_pressed()-> void:
 	if not state == State.DISABLED: return
 	await get_tree().create_timer(.5).timeout
 	_switch.button.button_pressed = false
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

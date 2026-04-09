@@ -26,7 +26,10 @@ var _main_display: WritingDisplay = WritingDisplay.new()
 var _secondary_display: WritingDisplay = WritingDisplay.new()
 var _center_display: WritingDisplay = WritingDisplay.new()
 
-func _ready():
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
+	
 	_label_main.text = ""
 	_label_secondary.text = ""
 	
@@ -168,7 +171,3 @@ func _on_grace_jump_changed()-> void:
 		_write_text(_main_display, "energy depleted\nemergency jump: ready\nuse it wisely")
 	elif ctxt.global_info.grace_jump == ctxt.global_info.GraceJump.UNAVAILABLE:
 		_write_text(_main_display, "emergency jump: deactivated")
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

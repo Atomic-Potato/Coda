@@ -12,7 +12,9 @@ var _selected_galaxy_index: int = 0
 func get_player_galaxy()-> Galaxy: return _resource_galaxies[_player_galaxy_index]
 func get_selected_galaxy()-> Galaxy: return _resource_galaxies[_selected_galaxy_index]
 
-func _ready():
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
 	Events.energy_dashboard.launch_ended.connect(_on_galaxy_reached)
 	call_deferred("_ready_deffered")
 
@@ -97,7 +99,3 @@ func _update_select_button()-> void:
 		_button_computer_select.toggle_disabled(false)
 	else:
 		_button_computer_select.toggle_disabled(true) 
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

@@ -28,7 +28,9 @@ var star: Star:
 
 var _is_panicing: bool
 
-func _ready():
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
 	star_changed.connect(_select_state)
 	_button.button_down.connect(_on_button)
 	state_changed.connect(_update_state_logic)
@@ -80,7 +82,3 @@ func _panic(toggled_on: bool)-> void:
 	_is_panicing = toggled_on
 	if not toggled_on:
 		star = star
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

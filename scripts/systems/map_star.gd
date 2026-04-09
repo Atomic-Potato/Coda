@@ -29,10 +29,10 @@ var star: Star:
 
 var indicators: Array[StarIndicator]
 
-func _ready():
-	# Initialization
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
 	_update_select_visibility()
-	
 	# Events
 	Events.energy_dashboard.launch_ended.connect(_on_star_reached)
 	visibility_changed.connect(func(): _toggle_properties_visbility(visible))
@@ -184,7 +184,3 @@ func _on_scope_state_changed(prev_state: TimeScope.State)-> void:
 		)
 
 #
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

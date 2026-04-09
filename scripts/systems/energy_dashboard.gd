@@ -25,7 +25,10 @@ const ANIM_LEVER_FAIL: StringName = 'fail'
 var _cores_ticks: Array[Tick]
 var _energy_ticks: Array[Tick]
 
-func _ready():
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
+	
 	_update_displayed_cores()
 	_update_displayed_energy()
 	_update_launch_button()
@@ -227,7 +230,3 @@ func _update_bar_ticks(count: int, size: float, ticks: Array[Tick], container: C
 			tick.move_to_front()
 			ticks.append(tick)
 			await tick.instantiated
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

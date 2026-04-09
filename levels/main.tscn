@@ -1,9 +1,11 @@
-[gd_scene load_steps=132 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=134 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
+[ext_resource type="Script" uid="uid://dboil8pibchd7" path="res://scripts/initializer.gd" id="1_lwrit"]
 [ext_resource type="Script" uid="uid://0qsda6uc65n5" path="res://scripts/space_renderer.gd" id="1_m6gxc"]
 [ext_resource type="Script" uid="uid://bvcbndqiwr4rv" path="res://scripts/visuals/hide_children.gd" id="1_w23s1"]
 [ext_resource type="Script" uid="uid://bsgrl2ktmrtro" path="res://scripts/components/rope_renderer.gd" id="1_xlu2f"]
+[ext_resource type="PackedScene" uid="uid://cjk2spk72mv4e" path="res://components/autoloads/context.tscn" id="2_101e6"]
 [ext_resource type="Texture2D" uid="uid://txdaawh34rf7" path="res://graphics/ship/small_computer/small_computer.png" id="5_tbigj"]
 [ext_resource type="Script" uid="uid://dmljuppu7qo86" path="res://scripts/systems/map.gd" id="12_1fput"]
 [ext_resource type="Script" uid="uid://deej4mfjjdgtb" path="res://resources/galaxy/galaxy.gd" id="12_4fc0e"]
@@ -56,7 +58,7 @@
 [ext_resource type="PackedScene" uid="uid://cxb367pfgtxqp" path="res://components/switch_small.tscn" id="38_xw4ao"]
 [ext_resource type="Texture2D" uid="uid://bdrtijwg58jsi" path="res://graphics/ship/coms/phone1.png" id="39_2m3c7"]
 [ext_resource type="Texture2D" uid="uid://cufud5tgd87xs" path="res://graphics/ship/coms/phone2.png" id="39_g5y6o"]
-[ext_resource type="Script" uid="uid://m0e70s7ei6yq" path="res://scripts/systems/guide.gd" id="39_lajhm"]
+[ext_resource type="Script" path="res://scripts/systems/guide.gd" id="39_lajhm"]
 [ext_resource type="PackedScene" uid="uid://c7r2674ujl1lp" path="res://components/buttons/keypad/keypad_button_3.tscn" id="39_xlu2f"]
 [ext_resource type="PackedScene" uid="uid://bbka0hq8w0b37" path="res://components/buttons/keypad/keypad_button_4.tscn" id="40_map8x"]
 [ext_resource type="PackedScene" uid="uid://dl5kg5u7jd1y7" path="res://components/buttons/keypad/keypad_button_5.tscn" id="41_r708q"]
@@ -935,7 +937,9 @@ _data = {
 &"ring": SubResource("Animation_8rxa6")
 }
 
-[node name="main" type="Node"]
+[node name="main" type="Node" node_paths=PackedStringArray("context")]
+script = ExtResource("1_lwrit")
+context = NodePath("Context")
 metadata/_edit_horizontal_guides_ = [0.0]
 
 [node name="2D World" type="Node2D" parent="."]
@@ -2115,7 +2119,7 @@ libraries = {
 &"": SubResource("AnimationLibrary_101e6")
 }
 
-[node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary", "_screen_area", "_selection_line", "_selection_anim", "_visuals_parent")]
+[node name="Computer" type="Control" parent="Ship" node_paths=PackedStringArray("_label_main", "_label_secondary", "_screen_area", "_selection_anim", "_visuals_parent")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -2128,7 +2132,6 @@ _label_main = NodePath("Main")
 _label_secondary = NodePath("Secondary2/Secondary")
 _screen_area = NodePath("Main")
 _teeny_tiny_star = ExtResource("23_vg6jq")
-_selection_line = [NodePath("Main/Visuals/SelectionLines/left"), NodePath("Main/Visuals/SelectionLines/right"), NodePath("Main/Visuals/SelectionLines/up"), NodePath("Main/Visuals/SelectionLines/down")]
 _selection_anim = NodePath("SelectionAnimator")
 _visuals_parent = NodePath("Main/Visuals")
 
@@ -2494,3 +2497,5 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("1_2262g")
 stretch_mode = 2
+
+[node name="Context" parent="." instance=ExtResource("2_101e6")]

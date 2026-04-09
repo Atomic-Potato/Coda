@@ -3,14 +3,12 @@ class_name Tester extends Node
 @export var _debugging_label: Label
 @export var _mr_potato: PackedScene
 
-func _ready():
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
 	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
 	DirAccess.make_dir_absolute("user://Screenshots")
 	write('Press H for list of hax')
-	call_deferred('_ready_deferred')
-	
-func _ready_deferred()-> void:
-	get_tree().root.move_child(self, get_tree().root.get_child_count() - 1)
 	
 	
 func _process(_delta):
@@ -92,6 +90,3 @@ func _get_all_inputs()-> String:
 		out += '\n'
 	return out
 	
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

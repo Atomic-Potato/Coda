@@ -20,11 +20,16 @@ var neighbors_count: int:
 
 var _prev_is_hovered: bool
 
-func _ready():
+var ctxt: Context
+var initialized: bool = false
+func initialize(context: Context = null):
+	self.ctxt = context
 	_label_neighbors_count.hide()
-
+	initialized = true
 
 func _process(_delta):
+	if not initialized: return
+	
 	if ctxt.funky.is_mouse_over(_button):
 		if Input.is_action_just_released('left_mouse') or Input.is_action_just_released('right_mouse'):
 			_update_button()
@@ -86,7 +91,3 @@ func _get_rand_offset()-> Vector2:
 	
 	
 	
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

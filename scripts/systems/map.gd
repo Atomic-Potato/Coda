@@ -29,7 +29,10 @@ var _is_dragging: bool
 var selected_indicator_index: int = -1
 var revealed_indicators: Array[StarIndicator]
 
-func _ready():
+var ctxt: Context
+var initialized: bool = false
+func initialize(context: Context = null):
+	self.ctxt = context
 	_super_computer_sprite.play('default')
 	
 	_button_computer_left.toggle_disabled(true)
@@ -45,8 +48,10 @@ func _ready():
 	)
 	
 	if _is_closed_on_ready: play_close()
+	initialized = true
 
 func _process(_delta):
+	if not initialized: return
 	_update_computer_dragging(_delta)
 	
 	var speed: float = (_previous_puter_position - _super_computer_parent.position).length() / _delta
@@ -108,7 +113,3 @@ func get_normalized_stars_positions()-> Array[Vector2]:
 		var pos: Vector2 = get_indicator_normalized_position(indicator)
 		positions.append(pos)
 	return positions
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context

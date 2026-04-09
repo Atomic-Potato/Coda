@@ -11,14 +11,12 @@ var _random_stars_frequency_range: int = 100
 
 var main_scene: PackedScene
 
-func _ready():
-	Events.global_info.star_changed.connect(_on_star_changed)
-	Events.global_info.star_changed.connect(_run_star_entry_sequence)
-	Events.global_info.galaxy_changed.connect(_run_galaxy_entry_sequence)
-
 var ctxt: Context
 func initialize(context: Context = null):
 	self.ctxt = context
+	Events.global_info.star_changed.connect(_on_star_changed)
+	Events.global_info.star_changed.connect(_run_star_entry_sequence)
+	Events.global_info.galaxy_changed.connect(_run_galaxy_entry_sequence)
 	
 func _check_for_game_loss()-> void:
 	if not ctxt.global_info.has_sufficient_launch_resources():

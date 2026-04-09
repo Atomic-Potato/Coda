@@ -41,10 +41,7 @@ var pitch_max: float:
 	get: return clamp(pitch_scale + pitch_escalation_range, 0.01, 4)
 	set(v): v # bleh :p
 	
-func _ready():
-	guid = ctxt.global_info.get_guid()
-	
-
 var ctxt: Context
 func initialize(context: Context = null):
 	self.ctxt = context
+	guid = ctxt.global_info.get_guid()

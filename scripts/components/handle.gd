@@ -11,11 +11,17 @@ var _initial_position: Vector2i
 var _max_position: Vector2i
 var _is_grabbed: bool
 
-func _ready():
+var ctxt: Context
+var initialized: bool = false
+func initialize(context: Context = null):
+	self.ctxt = context
 	_initial_position = position
 	_max_position = Vector2(position.x, position.y + _move_range)
+	initialized = true
 
 func _process(delta):
+	if not initialized: return
+	
 	if _is_locked: return
 	
 	if ctxt.funky.is_mouse_over(_hitbox) and Input.is_action_just_pressed('tap'):
@@ -45,7 +51,3 @@ func release():
 func lock():
 	_is_locked = true
 	_is_grabbed = false
-
-var ctxt: Context
-func initialize(context: Context = null):
-	self.ctxt = context
