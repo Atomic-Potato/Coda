@@ -85,7 +85,7 @@ func _on_state_changed(prev_state: State)-> void:
 			_update_accuracy()
 			if not star.is_energy_scanned:
 				star.is_energy_scanned = true
-				GlobalInfo.energy_count -= GlobalInfo.COST.SCAN_TIME
+				ctxt.global_info.energy_count -= ctxt.global_info.COST.SCAN_TIME
 
 func _on_star_update()-> void:
 	# This is an exception
@@ -108,11 +108,11 @@ func _on_amplitude_update(value: float)-> void:
 func _update_accuracy()-> void:
 	if state != State.ACTIVE: return
 	
-	var amplitude_distance: float = Funky.get_distance_from_target(
+	var amplitude_distance: float = ctxt.funky.get_distance_from_target(
 		remap(_amplitude_handle.value, _amplitude_handle.min_value, _amplitude_handle.max_value, 0, 100), 
 		star.amplitude, 0, 100
 	)
-	var frequency_distance: float = Funky.get_distance_from_target(
+	var frequency_distance: float = ctxt.funky.get_distance_from_target(
 		remap(_frequency_handle.value, _frequency_handle.min_value, _frequency_handle.max_value, 0, 100),
 		star.frequency, 0, 100
 	)
@@ -131,3 +131,7 @@ func _on_switch_pressed()-> void:
 	if not state == State.DISABLED: return
 	await get_tree().create_timer(.5).timeout
 	_switch.button.button_pressed = false
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

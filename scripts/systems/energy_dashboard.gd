@@ -38,7 +38,7 @@ func _ready():
 
 func _launch()-> void:
 	if _is_can_launch():
-		GlobalInfo.consume_launch_resources()
+		ctxt.global_info.consume_launch_resources()
 		_play_launch_animation()
 		_update_launch_button()
 		Events.energy_dashboard.launched.emit()
@@ -71,14 +71,14 @@ func _update_launch_button()->void:
 
 
 func _is_can_launch()-> bool:
-	return GlobalInfo.has_sufficient_launch_resources() and not _anim_player.is_playing()
+	return ctxt.global_info.has_sufficient_launch_resources() and not _anim_player.is_playing()
 
 
 var _energy_bar_token: Funky.CancellationToken
 var _energy_target: BarTarget = BarTarget.new()
 func _update_displayed_energy()->void:
-	var energy_size: float = _energy_container.size.x / GlobalInfo.MAX_ENERGY
-	_energy_target.target = energy_size * GlobalInfo.energy_count
+	var energy_size: float = _energy_container.size.x / ctxt.global_info.MAX_ENERGY
+	_energy_target.target = energy_size * ctxt.global_info.energy_count
 	
 	if not _energy_bar_token or _energy_bar_token.is_job_done:
 		_energy_bar_token = Funky.CancellationToken.new()
@@ -89,7 +89,7 @@ func _update_displayed_energy()->void:
 			_energy_bar_token
 		)
 	_update_bar_ticks(
-		GlobalInfo.energy_count,
+		ctxt.global_info.energy_count,
 		energy_size,
 		_energy_ticks,
 		_energy_container,
@@ -100,8 +100,8 @@ var _core_bar_token: Funky.CancellationToken
 var _core_target: BarTarget = BarTarget.new()
 func _update_displayed_cores()->void:
 	# managing bar
-	var core_size: float = _cores_container.size.x / GlobalInfo.MAX_CORES
-	_core_target.target = core_size * GlobalInfo.energy_cores
+	var core_size: float = _cores_container.size.x / ctxt.global_info.MAX_CORES
+	_core_target.target = core_size * ctxt.global_info.energy_cores
 	if not _core_bar_token or _core_bar_token.is_job_done:
 		_core_bar_token = Funky.CancellationToken.new()
 		_update_bar(
@@ -111,7 +111,7 @@ func _update_displayed_cores()->void:
 			_core_bar_token
 		)
 	_update_bar_ticks(
-		GlobalInfo.energy_cores,
+		ctxt.global_info.energy_cores,
 		core_size,
 		_cores_ticks,
 		_cores_container,
@@ -227,3 +227,7 @@ func _update_bar_ticks(count: int, size: float, ticks: Array[Tick], container: C
 			tick.move_to_front()
 			ticks.append(tick)
 			await tick.instantiated
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

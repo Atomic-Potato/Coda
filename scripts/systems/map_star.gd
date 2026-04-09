@@ -94,19 +94,19 @@ func _update_arrows_visiblity()-> void:
 
 func _update_select_visibility()-> void:
 	if not visible: return
-	if GlobalInfo.star == star or GlobalInfo.destination_star == star or star == null:
+	if ctxt.global_info.star == star or ctxt.global_info.destination_star == star or star == null:
 		_button_computer_select.toggle_disabled(true)
 	else: _button_computer_select.toggle_disabled(false)
 
 func _set_destination()-> void:
-	if star: GlobalInfo.destination_star = star
+	if star: ctxt.global_info.destination_star = star
 
 func _on_star_reached()-> void:
 	# Set new star
-	if GlobalInfo.destination_star:
-		GlobalInfo.star = GlobalInfo.destination_star
-		GlobalInfo.star.is_explored = true
-		GlobalInfo.clear_destination()
+	if ctxt.global_info.destination_star:
+		ctxt.global_info.star = ctxt.global_info.destination_star
+		ctxt.global_info.star.is_explored = true
+		ctxt.global_info.clear_destination()
 	# Clear map
 	star = null
 	_set_star_texture()
@@ -144,7 +144,7 @@ func _on_lumin_state_changed()-> void:
 	_lumin_cancel_token = Funky.CancellationToken.new()
 	if not visible: _label_lumin_state.text = str((LuminosityMeter.State.keys())[lumin_meter.state])
 	else:
-		Funky.write_cascading_text(
+		ctxt.funky.write_cascading_text(
 			_label_lumin_state,
 			str((LuminosityMeter.State.keys())[lumin_meter.state]),
 			0.025, _lumin_cancel_token, Events.map.device_state_character_written
@@ -161,7 +161,7 @@ func _on_dock_state_changed()-> void:
 	if _fone_cancel_token: _fone_cancel_token.is_canceled = true
 	_fone_cancel_token = Funky.CancellationToken.new()
 	if not visible: _label_dial_state.text = text
-	else: Funky.write_cascading_text(_label_dial_state, text, 0.025, _fone_cancel_token, Events.map.device_state_character_written)
+	else: ctxt.funky.write_cascading_text(_label_dial_state, text, 0.025, _fone_cancel_token, Events.map.device_state_character_written)
 
 func _on_in_call_changed(in_call: bool)-> void:
 	if in_call:
@@ -177,10 +177,14 @@ func _on_scope_state_changed(prev_state: TimeScope.State)-> void:
 	_scope_cancel_token = Funky.CancellationToken.new()
 	if not visible: _label_scope_state.text = str((TimeScope.State.keys())[time_scope.state])
 	else: 
-		Funky.write_cascading_text(
+		ctxt.funky.write_cascading_text(
 			_label_scope_state,
 			str((TimeScope.State.keys())[time_scope.state]),
 			0.025, _scope_cancel_token, Events.map.device_state_character_written
 		)
 
 #
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

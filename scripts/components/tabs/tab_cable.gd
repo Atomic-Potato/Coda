@@ -28,14 +28,14 @@ func _process(_delta):
 
 func _select_state():
 	if (_state == State.DOCKED and _is_tab_active) or _state == State.RELEASED:
-		if Funky.is_mouse_over(_hitbox) and Input.is_action_just_pressed("tap"):
+		if ctxt.funky.is_mouse_over(_hitbox) and Input.is_action_just_pressed("tap"):
 			_state = State.JUST_GRABED
 	else:
 		if _state == State.JUST_GRABED and Input.is_action_pressed("tap"):
 			_state = State.GRABBED
 		elif _state == State.GRABBED:
 			if Input.is_action_just_released("tap"):
-				if Funky.is_mouse_over(tabs_manager.cable_input_hitbox):
+				if ctxt.funky.is_mouse_over(tabs_manager.cable_input_hitbox):
 					_state = State.DOCKED
 				else:
 					_state = State.JUST_RELEASED
@@ -79,7 +79,7 @@ func _update_state():
 				Events.map.cable_drag_in.emit()
 		
 		State.GRABBED:
-			var is_over_input: bool =  Funky.is_mouse_over(tabs_manager.cable_input_hitbox)
+			var is_over_input: bool =  ctxt.funky.is_mouse_over(tabs_manager.cable_input_hitbox)
 			
 			# rotation and position
 			_rope_renderer.end_point.global_position = get_global_mouse_position()
@@ -113,3 +113,7 @@ func _state_update_just_released()-> void:
 	_rope_renderer.has_endpoint = false
 	_rope_renderer.end_point_texture.texture = _released_texture
 	
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

@@ -27,7 +27,7 @@ func _ready_deffered()-> void:
 	
 	_create_galaxies()
 	_player_galaxy_index = 0
-	GlobalInfo.galaxy = get_player_galaxy()
+	ctxt.global_info.galaxy = get_player_galaxy()
 	_display_galaxy(0)
 
 
@@ -51,7 +51,7 @@ func _unselect_galaxy():
 
 func _select_currently_displayed_galaxy():
 	_selected_galaxy_index = _current_displayed_galaxy_index
-	GlobalInfo.destination_galaxy = get_selected_galaxy()
+	ctxt.global_info.destination_galaxy = get_selected_galaxy()
 
 func _display_galaxy(index: int):
 	_texture_rects_galaxies[_current_displayed_galaxy_index].hide()
@@ -70,9 +70,9 @@ func _display_prev_galaxy():
 		_display_galaxy(_current_displayed_galaxy_index - 1)
 
 func _on_galaxy_reached()-> void:
-	if GlobalInfo.destination_galaxy:
-		GlobalInfo.galaxy = GlobalInfo.destination_galaxy
-		GlobalInfo.clear_destination()
+	if ctxt.global_info.destination_galaxy:
+		ctxt.global_info.galaxy = ctxt.global_info.destination_galaxy
+		ctxt.global_info.clear_destination()
 		_player_galaxy_index = _selected_galaxy_index
 		_unselect_galaxy()
 
@@ -92,8 +92,12 @@ func _update_select_button()-> void:
 	if not visible: return
 	var displayed_galaxy: Galaxy = _resource_galaxies[_current_displayed_galaxy_index]
 	if displayed_galaxy \
-	and displayed_galaxy != GlobalInfo.destination_galaxy \
-	and displayed_galaxy != GlobalInfo.galaxy:
+	and displayed_galaxy != ctxt.global_info.destination_galaxy \
+	and displayed_galaxy != ctxt.global_info.galaxy:
 		_button_computer_select.toggle_disabled(false)
 	else:
 		_button_computer_select.toggle_disabled(true) 
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

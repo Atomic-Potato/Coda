@@ -18,12 +18,8 @@ tester = NodePath("Tester")
 [node name="AudioManager" parent="." instance=ExtResource("1_e0v4m")]
 
 [node name="GameManager" parent="." instance=ExtResource("2_jf0kq")]
-_random_stars_lumin_range = null
 
 [node name="GlobalInfo" parent="." instance=ExtResource("3_u0jrw")]
-MAX_CORES = null
-energy_count = null
-energy_cores = null
 
 [node name="Tester" parent="." instance=ExtResource("4_qbpgr")]
 

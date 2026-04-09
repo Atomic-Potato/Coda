@@ -98,20 +98,20 @@ func get_guid()-> int:
 
 func has_sufficient_launch_resources()-> bool:
 	var has_the_guds: bool
-	if GlobalInfo.destination_galaxy:
-		has_the_guds = GlobalInfo.energy_cores >= GlobalInfo.destination_galaxy.required_cores
-	elif GlobalInfo.destination_star:
-		has_the_guds = GlobalInfo.energy_count >= GlobalInfo.COST.STAR_LAUNCH or grace_jump == GraceJump.AVAILABLE
+	if destination_galaxy:
+		has_the_guds = energy_cores >= destination_galaxy.required_cores
+	elif destination_star:
+		has_the_guds = energy_count >= COST.STAR_LAUNCH or grace_jump == GraceJump.AVAILABLE
 	return has_the_guds
 
 ## Returns true if it manages to consume a resource
 func consume_launch_resources()-> bool:
-	if GlobalInfo.destination_galaxy:
-		GlobalInfo.energy_cores -= GlobalInfo.destination_galaxy.required_cores
+	if destination_galaxy:
+		energy_cores -= destination_galaxy.required_cores
 		return true
-	elif GlobalInfo.destination_star:
-		if GlobalInfo.energy_count > 0:
-			GlobalInfo.energy_count -= GlobalInfo.COST.STAR_LAUNCH
+	elif destination_star:
+		if energy_count > 0:
+			energy_count -= COST.STAR_LAUNCH
 			return true
 		elif grace_jump == GraceJump.AVAILABLE:
 			grace_jump = GraceJump.USED

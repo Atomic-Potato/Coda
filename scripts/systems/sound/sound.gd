@@ -42,5 +42,9 @@ var pitch_max: float:
 	set(v): v # bleh :p
 	
 func _ready():
-	guid = GlobalInfo.get_guid()
+	guid = ctxt.global_info.get_guid()
 	
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

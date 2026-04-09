@@ -43,19 +43,19 @@ func _process(_delta):
 
 func _select_state()-> void:
 	if state == State.DOCKED or state == State.RELEASED:
-		if Funky.is_mouse_over(_hitbox) and Input.is_action_just_pressed("tap"):
+		if ctxt.funky.is_mouse_over(_hitbox) and Input.is_action_just_pressed("tap"):
 			state = State.JUST_GRABED
 	else:
 		if state == State.JUST_GRABED and Input.is_action_pressed("tap"):
 			state = State.GRABBED
 		elif state == State.GRABBED or state == State.GRABBED_OVER_KEYPAD:
 			if Input.is_action_just_released("tap"):
-				if Funky.is_mouse_over(_dock_hitbox):
+				if ctxt.funky.is_mouse_over(_dock_hitbox):
 					state = State.DOCKED
 				else:
 					state = State.JUST_RELEASED
 			elif Input.is_action_pressed("tap"):
-				if Funky.is_mouse_over(_keypad):
+				if ctxt.funky.is_mouse_over(_keypad):
 					state = State.GRABBED_OVER_KEYPAD
 				else:
 					state = State.GRABBED
@@ -94,7 +94,7 @@ func _execute_state_logic()-> void:
 			_rotation_parent.rotation_degrees = 0
 			# setting texture
 			var texture: CompressedTexture2D = \
-				_texture_docked if Funky.is_mouse_over(_dock_hitbox) else _texture_undocked
+				_texture_docked if ctxt.funky.is_mouse_over(_dock_hitbox) else _texture_undocked
 			if _texture_rect.texture != texture: _texture_rect.texture = texture
 		State.RELEASED:
 			_rope_renderer.has_endpoint = false
@@ -105,3 +105,7 @@ func _execute_state_logic()-> void:
 		State.GRABBED_OVER_KEYPAD:
 			self.global_position = get_global_mouse_position() + _keypad_hover_offset
 			_rotation_parent.rotation_degrees = -90
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

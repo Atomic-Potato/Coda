@@ -4,4 +4,4 @@ extends SequenceAction
 
 func run(cancel_token: Funky.CancellationToken)-> void:
 	super.run(cancel_token)
-	GlobalInfo.energy_count += energy_given
+	ctxt.global_info.energy_count += energy_given

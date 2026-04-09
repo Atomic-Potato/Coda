@@ -16,8 +16,12 @@ func _ready():
 	Events.global_info.star_changed.connect(_run_star_entry_sequence)
 	Events.global_info.galaxy_changed.connect(_run_galaxy_entry_sequence)
 
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
+	
 func _check_for_game_loss()-> void:
-	if not GlobalInfo.has_sufficient_launch_resources():
+	if not ctxt.global_info.has_sufficient_launch_resources():
 		Events.game_manager.game_lost.emit()
 		restart_game()
 		print('Lost')
@@ -37,19 +41,10 @@ func forge_random_star_object()-> Star:
 	return star
 
 func _run_star_entry_sequence()-> void:
-	if GlobalInfo.star: 
-		GlobalInfo.star.entry_sequence.start()
+	if ctxt.global_info.star: 
+		ctxt.global_info.star.entry_sequence.start()
 func _run_galaxy_entry_sequence()-> void:
-	if GlobalInfo.galaxy: GlobalInfo.galaxy.entry_sequence.start()
+	if ctxt.global_info.galaxy: ctxt.global_info.galaxy.entry_sequence.start()
 
 func _on_star_changed()-> void:
-	GlobalInfo.star.entry_sequence.finished.connect(_check_for_game_loss)
-
-
-
-
-
-
-
-
-#
+	ctxt.global_info.star.entry_sequence.finished.connect(_check_for_game_loss)

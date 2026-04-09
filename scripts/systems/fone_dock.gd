@@ -78,7 +78,7 @@ func _call_number(number: String)-> void:
 	in_call = true
 	
 	if not star.is_signal_echo_scanned:
-		GlobalInfo.energy_count -= GlobalInfo.COST.SCAN_ECHO
+		ctxt.global_info.energy_count -= ctxt.global_info.COST.SCAN_ECHO
 	star.is_signal_echo_scanned = true
 	Events.landline.called_number.emit(int(number))
 
@@ -128,5 +128,6 @@ func _on_state_changed()-> void:
 	else:
 		fone.animator.play('RESET')
 
-
-#
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

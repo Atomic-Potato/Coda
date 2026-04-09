@@ -21,7 +21,7 @@ func _process(_delta):
 		write('Capture: ' + screenshot())
 	if Input.is_action_just_pressed('dev_spawn_mrpotato'):
 		var potato: Node2D = _mr_potato.instantiate()
-		GlobalInfo.space_parent_node.add_child(potato)
+		ctxt.global_info.space_parent_node.add_child(potato)
 	
 	if Input.is_action_just_pressed('hax'):
 		write(_get_all_inputs())
@@ -30,17 +30,17 @@ func _process(_delta):
 		get_tree().reload_current_scene()
 	
 	if Input.is_action_pressed("modifier"): 
-		if Input.is_action_just_pressed("add"): GlobalInfo.energy_cores += 1
-		if Input.is_action_just_pressed("remove"): GlobalInfo.energy_cores -= 1
+		if Input.is_action_just_pressed("add"): ctxt.global_info.energy_cores += 1
+		if Input.is_action_just_pressed("remove"): ctxt.global_info.energy_cores -= 1
 		if Input.is_action_just_pressed('toggle_inf_resources'):
-			GlobalInfo.is_infinite_cores = not GlobalInfo.is_infinite_cores
-			write('Infinite cores: ' + str(GlobalInfo.is_infinite_cores))
+			ctxt.global_info.is_infinite_cores = not ctxt.global_info.is_infinite_cores
+			write('Infinite cores: ' + str(ctxt.global_info.is_infinite_cores))
 	else:
-		if Input.is_action_just_pressed("add"): GlobalInfo.energy_count += 1
-		if Input.is_action_just_pressed("remove"): GlobalInfo.energy_count -= 1
+		if Input.is_action_just_pressed("add"): ctxt.global_info.energy_count += 1
+		if Input.is_action_just_pressed("remove"): ctxt.global_info.energy_count -= 1
 		if Input.is_action_just_pressed('toggle_inf_resources'):
-			GlobalInfo.is_infinite_energy = not GlobalInfo.is_infinite_energy
-			write('Infinite energy: ' + str(GlobalInfo.is_infinite_energy))
+			ctxt.global_info.is_infinite_energy = not ctxt.global_info.is_infinite_energy
+			write('Infinite energy: ' + str(ctxt.global_info.is_infinite_energy))
 		if Input.is_action_just_pressed("dev_music"):
 			var music: int = AudioServer.get_bus_index("Music")
 			AudioServer.set_bus_mute(music, not AudioServer.is_bus_mute(music))
@@ -92,14 +92,6 @@ func _get_all_inputs()-> String:
 		out += '\n'
 	return out
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-#
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

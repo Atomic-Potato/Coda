@@ -25,7 +25,7 @@ func _ready():
 
 
 func _process(_delta):
-	if Funky.is_mouse_over(_button):
+	if ctxt.funky.is_mouse_over(_button):
 		if Input.is_action_just_released('left_mouse') or Input.is_action_just_released('right_mouse'):
 			_update_button()
 	if _button.is_hovered() != _prev_is_hovered:
@@ -49,7 +49,7 @@ func _reveal()-> void:
 		return
 	is_revealed = true
 	_button.hide()
-	GlobalInfo.energy_count -= GlobalInfo.COST.SECTOR
+	ctxt.global_info.energy_count -= ctxt.global_info.COST.SECTOR
 	if neighbors_count >= 0:
 		_label_flash.text = \
 			str(neighbors_count) + '*' if star_indicators.size() > 0 \
@@ -64,8 +64,8 @@ func _reveal()-> void:
 	Events.map.sector_revealed.emit(self)
 
 func _is_can_reveal()-> bool:
-	return GlobalInfo.energy_count > 0 \
-		and GlobalInfo.energy_count >= GlobalInfo.COST.SECTOR
+	return ctxt.global_info.energy_count > 0 \
+		and ctxt.global_info.energy_count >= ctxt.global_info.COST.SECTOR
 
 func toggle_neighbors_view(toggle_on: bool)-> void:
 	if not is_revealed: return
@@ -86,3 +86,7 @@ func _get_rand_offset()-> Vector2:
 	
 	
 	
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

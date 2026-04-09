@@ -41,7 +41,7 @@ func _ready():
 	_drag_hitbox.mouse_exited.connect(func(): _is_mouse_over_grab = false)
 	
 	Events.map.tab_changed.connect(func(tab: Tab, prev_tab: Tab):
-		if not tab: GlobalInfo.clear_destination()
+		if not tab: ctxt.global_info.clear_destination()
 	)
 	
 	if _is_closed_on_ready: play_close()
@@ -77,11 +77,11 @@ func play_open(force: bool = false):
 		_tabs_manager.current_active_tab.show()
 func play_close():
 	var t: float 
-	var prev_frame_time: float = Funky.get_ticks_sec()
+	var prev_frame_time: float = ctxt.funky.get_ticks_sec()
 	var initial_y: float = _super_computer_parent.position.y
 	while t <= 1:
-		var delta: float = Funky.get_ticks_sec() - prev_frame_time
-		prev_frame_time = Funky.get_ticks_sec()
+		var delta: float = ctxt.funky.get_ticks_sec() - prev_frame_time
+		prev_frame_time = ctxt.funky.get_ticks_sec()
 		t += delta * _closing_speed_rate
 		_super_computer_parent.position.y = clampf(
 			lerpf(initial_y, _dragging_range.x, t), _dragging_range.x, _dragging_range.y) 
@@ -108,3 +108,7 @@ func get_normalized_stars_positions()-> Array[Vector2]:
 		var pos: Vector2 = get_indicator_normalized_position(indicator)
 		positions.append(pos)
 	return positions
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

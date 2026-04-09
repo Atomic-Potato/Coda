@@ -54,9 +54,9 @@ func _clear_main()-> void: _write_text(_main_display, "", false)
 func _clear_secondary()-> void: _write_text(_secondary_display, "", false)
 
 func _on_galaxy_changed():
-	_write_text(_secondary_display, "orbit: " + GlobalInfo.galaxy.name, false)
+	_write_text(_secondary_display, "orbit: " + ctxt.global_info.galaxy.name, false)
 func _on_destination_galaxy_changed():
-	var galaxy: Galaxy = GlobalInfo.destination_galaxy
+	var galaxy: Galaxy = ctxt.global_info.destination_galaxy
 	if not galaxy: return
 	_write_text(
 		_main_display, 
@@ -65,14 +65,14 @@ func _on_destination_galaxy_changed():
 	)
 
 func _on_star_changed():
-	_write_text(_secondary_display, GlobalInfo.star.name, false)
+	_write_text(_secondary_display, ctxt.global_info.star.name, false)
 func _on_destination_star_changed():
-	var star: Star = GlobalInfo.destination_star
+	var star: Star = ctxt.global_info.destination_star
 	if not star: return
 	var _name: String = star.name if star.is_explored else "unknown"
 	_write_text(
 		_main_display, 
-		"Dest:\n" + _name + "\nEnergy: " + str(GlobalInfo.COST.STAR_LAUNCH) \
+		"Dest:\n" + _name + "\nEnergy: " + str(ctxt.global_info.COST.STAR_LAUNCH) \
 		if star else ""
 	)
 
@@ -82,7 +82,7 @@ func _write_text(display: WritingDisplay, text: String, is_stop_blink: bool = tr
 	_visuals_parent.modulate.a = 0
 	display.label.self_modulate.a = 1
 	display.refresh_token()
-	await Funky.write_cascading_text(
+	await ctxt.funky.write_cascading_text(
 		display.label, text, _character_delay, display.cancel_token, 
 		display.signal_on_char_write, false, display.erase_delay)
 	if not get_tree(): return
@@ -164,11 +164,11 @@ class WritingDisplay:
 		cancel_token = Funky.CancellationToken.new()
 
 func _on_grace_jump_changed()-> void:
-	if GlobalInfo.grace_jump == GlobalInfo.GraceJump.AVAILABLE:
+	if ctxt.global_info.grace_jump == ctxt.global_info.GraceJump.AVAILABLE:
 		_write_text(_main_display, "energy depleted\nemergency jump: ready\nuse it wisely")
-	elif GlobalInfo.grace_jump == GlobalInfo.GraceJump.UNAVAILABLE:
+	elif ctxt.global_info.grace_jump == ctxt.global_info.GraceJump.UNAVAILABLE:
 		_write_text(_main_display, "emergency jump: deactivated")
 
-
-
-#
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

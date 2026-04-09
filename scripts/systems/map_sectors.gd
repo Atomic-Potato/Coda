@@ -33,7 +33,7 @@ func _load_sectors()-> void:
 	for child: Node in _sectors_grid.get_children(): child.queue_free()
 	
 	## Setting up
-	var sect_count = GlobalInfo.galaxy.sectors
+	var sect_count = ctxt.global_info.galaxy.sectors
 	_sectors_grid.columns = sect_count
 	var sector_size: Vector2i = Vector2i(
 		absf(_sectors_area.size.x - sect_count + 1 - _content_margin.x)  / sect_count, 
@@ -51,14 +51,14 @@ func _load_sectors()-> void:
 	var offset: int = 0
 	
 	## Create random stars
-	for i: int in range(0, GlobalInfo.galaxy.dead_stars_count):
+	for i: int in range(0, ctxt.global_info.galaxy.dead_stars_count):
 		_row_sectors[(i) % _row_sectors.size()]\
 			.star_indicators.append(_forge_random_star())
 		offset += 1
 	## Append custom stars
-	for i: int in range(0, GlobalInfo.galaxy.custom_stars.size()):
+	for i: int in range(0, ctxt.global_info.galaxy.custom_stars.size()):
 		var indicator: StarIndicator = _star_indicator_scene.instantiate()
-		indicator.star = GlobalInfo.galaxy.custom_stars[i]
+		indicator.star = ctxt.global_info.galaxy.custom_stars[i]
 		indicator.selected_star.connect(_select_star)
 		_row_sectors[(i + offset) % _row_sectors.size()]\
 			.star_indicators.append(indicator)
@@ -88,7 +88,7 @@ func _load_sectors()-> void:
 
 func _forge_random_star()-> StarIndicator:
 	var indicator: StarIndicator = _star_indicator_scene.instantiate()
-	indicator.star = GameManager.forge_random_star_object()
+	indicator.star = ctxt.game_man.forge_random_star_object()
 	indicator.selected_star.connect(_select_star)
 	return indicator
 
@@ -120,7 +120,7 @@ func _flash_view_button(sector: Sector)-> void:
 		text = '<view updated>'
 	elif _check_view_switcher.button_pressed and sector.star_indicators.size() > 0:
 		text = '<star found>' 
-	Funky.write_cascading_text(
+	ctxt.funky.write_cascading_text(
 		_label_view_update, text, 0.005, _view_update_token, 
 		Events.map.device_state_character_written, true, 1)
 		
@@ -153,3 +153,7 @@ func _update_revealed_indicators()-> void:
 
 
 #
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context

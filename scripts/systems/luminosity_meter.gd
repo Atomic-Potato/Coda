@@ -66,7 +66,7 @@ func _update_state_logic()-> void:
 func _on_button()-> void:
 	if not (star and not star.is_luminosity_scanned): return
 	star.is_luminosity_scanned = true
-	GlobalInfo.energy_count -= GlobalInfo.COST.SCAN_LUMIN
+	ctxt.global_info.energy_count -= ctxt.global_info.COST.SCAN_LUMIN
 	_select_state()
 
 func _adjust_big_light_brightness(time: float = .25)-> void:
@@ -80,3 +80,7 @@ func _panic(toggled_on: bool)-> void:
 	_is_panicing = toggled_on
 	if not toggled_on:
 		star = star
+
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
