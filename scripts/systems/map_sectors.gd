@@ -60,7 +60,7 @@ func _load_sectors()-> void:
 		offset += 1
 	## Append custom stars
 	for i: int in range(0, ctxt.global_info.galaxy.custom_stars.size()):
-		var indicator: StarIndicator = _star_indicator_scene.instantiate()
+		var indicator: StarIndicator = ctxt.game_man.instantiate(_star_indicator_scene)
 		indicator.star = ctxt.global_info.galaxy.custom_stars[i]
 		indicator.selected_star.connect(_select_star)
 		_row_sectors[(i + offset) % _row_sectors.size()]\
@@ -90,7 +90,7 @@ func _load_sectors()-> void:
 			if i+1 < sect_count and j+1 < sect_count and _sectors[i+1][j+1].star_indicators.size() > 0: _sectors[i][j].neighbors_count += 1
 
 func _forge_random_star()-> StarIndicator:
-	var indicator: StarIndicator = _star_indicator_scene.instantiate()
+	var indicator: StarIndicator = ctxt.game_man.instantiate(_star_indicator_scene)
 	indicator.star = ctxt.game_man.forge_random_star_object()
 	indicator.selected_star.connect(_select_star)
 	return indicator

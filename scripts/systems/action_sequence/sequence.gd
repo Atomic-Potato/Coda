@@ -7,9 +7,14 @@ var sequence_objects: Array[SequenceObject]
 var _sequence_index: int = 0
 var _cancel_token: Funky.CancellationToken
 
-func _ready():
+var ctxt: Context
+func initialize(context: Context = null):
+	self.ctxt = context
 	for object in get_children():
-		if object is SequenceObject: sequence_objects.append(object)
+		if object is SequenceObject: 
+			sequence_objects.append(object)
+			if object.has_method('initialize'): 
+				object.initialize(ctxt)
 	#print('Loaded actions: ', sequence_objects.size())
 
 func start(restart: bool = false, cancel_token: Funky.CancellationToken = null)-> void:

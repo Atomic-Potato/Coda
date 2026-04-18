@@ -24,6 +24,7 @@ func _check_for_game_loss()-> void:
 		restart_game()
 
 func restart_game()-> void:
+	await get_tree().create_timer(0.1).timeout
 	get_tree().reload_current_scene()
 
 func forge_random_star_object()-> Star:
@@ -35,6 +36,12 @@ func forge_random_star_object()-> Star:
 	star.amplitude = randi_range(20, _random_stars_amplitude_range)
 	star.frequency = randi_range(0, _random_stars_frequency_range)
 	return star
+
+func instantiate(scene: PackedScene)-> Node:
+	var node: Node = scene.instantiate()
+	if node.has_method("initialize"):
+		node.initialize(ctxt)
+	return node
 
 func _run_star_entry_sequence()-> void:
 	if ctxt.global_info.star: 
