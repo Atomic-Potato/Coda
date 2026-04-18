@@ -28,7 +28,7 @@ func initialize(context: Context = null):
 	initialized = true
 
 func _process(_delta):
-	if not initialized: return
+	if not initialized or not is_visible_in_tree(): return
 	if ctxt.funky.is_mouse_over(_button):
 		if Input.is_action_just_released('left_mouse') or Input.is_action_just_released('right_mouse'):
 			_update_button()

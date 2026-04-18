@@ -44,7 +44,7 @@
 [ext_resource type="Script" uid="uid://nd0gxsjitk0y" path="res://scripts/systems/time_scope.gd" id="32_kgj6e"]
 [ext_resource type="Texture2D" uid="uid://d6pwgh0k6fih" path="res://graphics/ship/luminosity_inidcator/lulinosity_indicator_underlay.png" id="33_05fi1"]
 [ext_resource type="Texture2D" uid="uid://cki61m38rr342" path="res://graphics/ship/time_scope/time_scope_back.png" id="33_8rxa6"]
-[ext_resource type="PackedScene" uid="uid://bs4prcymjab6g" path="res://scripts/_testing/sine_wave.tscn" id="33_jgd10"]
+[ext_resource type="PackedScene" uid="uid://bs4prcymjab6g" path="res://components/sine_wave.tscn" id="33_jgd10"]
 [ext_resource type="Texture2D" uid="uid://demmvamh5bvhb" path="res://graphics/ship/energy_dashboard/energy_dashboard.png" id="33_m7o5q"]
 [ext_resource type="Script" uid="uid://o4t3dwrogpgg" path="res://scripts/systems/luminosity_meter.gd" id="33_mig3l"]
 [ext_resource type="PackedScene" uid="uid://c1385oa35fpoj" path="res://components/light_square.tscn" id="34_cysbd"]
@@ -58,7 +58,7 @@
 [ext_resource type="PackedScene" uid="uid://cxb367pfgtxqp" path="res://components/switch_small.tscn" id="38_xw4ao"]
 [ext_resource type="Texture2D" uid="uid://bdrtijwg58jsi" path="res://graphics/ship/coms/phone1.png" id="39_2m3c7"]
 [ext_resource type="Texture2D" uid="uid://cufud5tgd87xs" path="res://graphics/ship/coms/phone2.png" id="39_g5y6o"]
-[ext_resource type="Script" path="res://scripts/systems/guide.gd" id="39_lajhm"]
+[ext_resource type="Script" uid="uid://m0e70s7ei6yq" path="res://scripts/systems/guide.gd" id="39_lajhm"]
 [ext_resource type="PackedScene" uid="uid://c7r2674ujl1lp" path="res://components/buttons/keypad/keypad_button_3.tscn" id="39_xlu2f"]
 [ext_resource type="PackedScene" uid="uid://bbka0hq8w0b37" path="res://components/buttons/keypad/keypad_button_4.tscn" id="40_map8x"]
 [ext_resource type="PackedScene" uid="uid://dl5kg5u7jd1y7" path="res://components/buttons/keypad/keypad_button_5.tscn" id="41_r708q"]
@@ -1201,6 +1201,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Sectors" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_sectors_grid", "_sectors_area", "_check_view_switcher", "_anim_player", "_map_star", "_map", "_label_view_title", "_label_view_update", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
+visible = false
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
 anchors_preset = 8
@@ -1318,14 +1319,16 @@ layout_mode = 1
 layout_mode = 2
 
 [node name="Star" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_map", "_star_animator", "lumin_meter", "_label_lumin_state", "fone_dock", "_label_dial_state", "time_scope", "_label_scope_state", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 65.0
+offset_top = 25.0
+offset_right = -65.0
+offset_bottom = -72.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 2
 script = ExtResource("25_wk3pi")
 _anim_player = NodePath("AnimationPlayer")
 _texture_rect = NodePath("Texture/StarTexture")
@@ -1351,14 +1354,12 @@ libraries = {
 [node name="Texture" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
 custom_minimum_size = Vector2(86, 95)
 layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 65.0
-offset_top = -71.0
-offset_right = 151.0
-offset_bottom = 24.0
-grow_vertical = 2
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -95.0
+offset_right = 86.0
+grow_vertical = 0
 
 [node name="StarTexture" type="TextureRect" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Texture"]
 layout_mode = 1
@@ -1413,14 +1414,16 @@ vertical_alignment = 1
 [node name="Lumin" type="VBoxContainer" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 1
-anchors_preset = 1
+anchors_preset = 6
 anchor_left = 1.0
+anchor_top = 0.5
 anchor_right = 1.0
-offset_left = -113.0
-offset_top = 31.0
-offset_right = -65.0
-offset_bottom = 55.0
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -36.0
+offset_bottom = -12.0
 grow_horizontal = 0
+grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="Lumin" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/Lumin"]
@@ -1444,10 +1447,9 @@ anchor_left = 1.0
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -113.0
-offset_top = -35.5
-offset_right = -65.0
-offset_bottom = -11.5
+offset_left = -48.0
+offset_top = -12.0
+offset_bottom = 12.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/separation = 0
@@ -1468,17 +1470,16 @@ horizontal_alignment = 1
 [node name="TimeScope" type="VBoxContainer" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star"]
 custom_minimum_size = Vector2(48, 0)
 layout_mode = 1
-anchors_preset = 3
+anchors_preset = 6
 anchor_left = 1.0
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -113.0
-offset_top = -102.0
-offset_right = -65.0
-offset_bottom = -78.0
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = 12.0
+offset_bottom = 36.0
 grow_horizontal = 0
-grow_vertical = 0
+grow_vertical = 2
 theme_override_constants/separation = 0
 
 [node name="title" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Star/TimeScope"]
