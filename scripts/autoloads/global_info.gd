@@ -83,8 +83,6 @@ func _ready():
 	
 func _ready_delayed():
 	await get_tree().create_timer(1).timeout
-	energy_count = MAX_ENERGY
-	energy_cores = MAX_CORES
 
 func clear_destination()-> void:
 	destination_star = null
@@ -99,7 +97,7 @@ func get_guid()-> int:
 func has_sufficient_launch_resources()-> bool:
 	var has_the_guds: bool
 	if destination_galaxy:
-		has_the_guds = energy_cores >= destination_galaxy.required_cores
+		has_the_guds = energy_cores >= MAX_CORES
 	elif destination_star:
 		has_the_guds = energy_count >= COST.STAR_LAUNCH or grace_jump == GraceJump.AVAILABLE
 	return has_the_guds
@@ -107,7 +105,7 @@ func has_sufficient_launch_resources()-> bool:
 ## Returns true if it manages to consume a resource
 func consume_launch_resources()-> bool:
 	if destination_galaxy:
-		energy_cores -= destination_galaxy.required_cores
+		energy_cores = 0
 		return true
 	elif destination_star:
 		if energy_count > 0:

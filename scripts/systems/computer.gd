@@ -63,7 +63,7 @@ func _on_destination_galaxy_changed():
 	if not galaxy: return
 	_write_text(
 		_main_display, 
-		"Dest:\n" + galaxy.name + "\nCores: " + str(galaxy.required_cores) \
+		"Dest:\n" + galaxy.name\
 		if galaxy else ""
 	)
 

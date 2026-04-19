@@ -13,7 +13,6 @@ entry_sequence_scene = ExtResource("2_4t6j8")
 texture_medium = ExtResource("4_4t6j8")
 texture_large = ExtResource("3_gael7")
 sectors = 6
-required_cores = 2
 dead_stars_count = 25
 custom_stars = Array[ExtResource("1_gael7")]([])
 metadata/_custom_type_script = "uid://deej4mfjjdgtb"

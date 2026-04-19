@@ -8,7 +8,6 @@ var entry_sequence: Sequence
 @export var texture_large: CompressedTexture2D
 ## Works best if u choose an even value
 @export var sectors: int 
-@export var required_cores: int
 @export var dead_stars_count: int
 ## Contains stars resources
 @export var custom_stars: Array[Star]

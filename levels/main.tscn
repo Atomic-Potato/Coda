@@ -1155,8 +1155,7 @@ offset_right = 61.0
 offset_bottom = 122.0
 mouse_filter = 1
 
-[node name="Galaxies" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_label_galaxy_name", "_galaxies_display_parent", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
-visible = false
+[node name="Galaxies" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_label_galaxy_name", "_label_state", "_galaxies_display_parent", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
 custom_minimum_size = Vector2(126, 95)
 layout_mode = 1
 anchors_preset = 8
@@ -1172,14 +1171,15 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("14_66hhv")
-_label_galaxy_name = NodePath("Label")
+_label_galaxy_name = NodePath("Name")
+_label_state = NodePath("State")
 _galaxies_display_parent = NodePath("CenterContainer")
-_resource_galaxies = Array[ExtResource("12_4fc0e")]([ExtResource("13_21ko3"), ExtResource("14_iwo8l"), ExtResource("15_j7211")])
+_galaxies = Array[ExtResource("12_4fc0e")]([ExtResource("13_21ko3"), ExtResource("14_iwo8l"), ExtResource("15_j7211")])
 _button_computer_left = NodePath("../../Computer/LeftArrowButton")
 _button_computer_right = NodePath("../../Computer/RightArrowButton2")
 _button_computer_select = NodePath("../../Computer/SelectButton")
 
-[node name="Label" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Galaxies"]
+[node name="Name" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Galaxies"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -1187,6 +1187,24 @@ offset_bottom = 13.0
 grow_horizontal = 2
 theme = ExtResource("12_c7dyn")
 text = "Galaxy A "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="State" type="Label" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager/Galaxies"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -6.5
+offset_right = 16.0
+offset_bottom = 6.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("12_c7dyn")
+text = "STATE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -1319,6 +1337,7 @@ layout_mode = 1
 layout_mode = 2
 
 [node name="Star" type="Control" parent="Ship/Map_SuperComputer/AnimParent/ScreenTabsManager" node_paths=PackedStringArray("_anim_player", "_texture_rect", "_label_name", "_label_info", "_map", "_star_animator", "lumin_meter", "_label_lumin_state", "fone_dock", "_label_dial_state", "time_scope", "_label_scope_state", "_button_computer_left", "_button_computer_right", "_button_computer_select")]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

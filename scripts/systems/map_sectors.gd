@@ -42,7 +42,6 @@ func _load_sectors()-> void:
 		absf(_sectors_area.size.y - sect_count + 1 - _content_margin.y) / sect_count
 	)
 	
-	print(sector_size)
 	## adding new sectors
 	for i: int in range(0, sect_count*sect_count):
 		var sector: Sector = _sector_scene.instantiate()

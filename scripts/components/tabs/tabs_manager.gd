@@ -22,6 +22,10 @@ func _ready():
 	_screen_sprite.show()
 	_screen_sprite.play(ANIM_NO_SIGNAL)
 	Events.map.updated_screen.connect(_on_map_screen_update)
+	_ready_delayed()
+
+func _ready_delayed():
+	await get_tree().create_timer(0.01)
 	Events.map.no_signal_screen_start.emit(_screen_sprite)
 
 func switch_to_tab(tab: Tab, tab_cable: TabCable)-> void:
