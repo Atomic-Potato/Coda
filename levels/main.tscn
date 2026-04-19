@@ -457,21 +457,6 @@ animations = [{
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_66hhv"]
 load_path = "res://.godot/imported/cable_endpoint1.png-f0c83d129587c405fb211d24ec89fa4d.ctex"
 
-[sub_resource type="Animation" id="Animation_eubvn"]
-resource_name = "hide"
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 1),
-"transitions": PackedFloat32Array(0.28, 0.28),
-"update": 0,
-"values": [Vector2(0, 0), Vector2(-56, 0)]
-}
-
 [sub_resource type="Animation" id="Animation_lqknd"]
 length = 0.001
 tracks/0/type = "value"
@@ -485,6 +470,21 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_eubvn"]
+resource_name = "hide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.28, 0.28),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-56, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_suol0"]
@@ -934,6 +934,21 @@ _data = {
 &"flicker_selection": SubResource("Animation_42es5")
 }
 
+[sub_resource type="Animation" id="Animation_quwh8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
 [sub_resource type="Animation" id="Animation_ab3qh"]
 resource_name = "hide"
 length = 0.75
@@ -950,7 +965,13 @@ tracks/0/keys = {
 "values": [Vector2(0, 0), Vector2(-36, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_quwh8"]
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h8rj1"]
+_data = {
+&"RESET": SubResource("Animation_quwh8"),
+&"hide": SubResource("Animation_ab3qh")
+}
+
+[sub_resource type="Animation" id="Animation_ljv8w"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -963,12 +984,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0, 0)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_h8rj1"]
-_data = {
-&"RESET": SubResource("Animation_quwh8"),
-&"hide": SubResource("Animation_ab3qh")
 }
 
 [sub_resource type="Animation" id="Animation_h8rj1"]
@@ -985,21 +1000,6 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(0.28, 0.28),
 "update": 0,
 "values": [Vector2(0, 0), Vector2(36, 0)]
-}
-
-[sub_resource type="Animation" id="Animation_ljv8w"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(0, 0)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ljv8w"]
@@ -1051,6 +1051,8 @@ _data = {
 script = ExtResource("1_lwrit")
 context = NodePath("Context")
 metadata/_edit_horizontal_guides_ = [0.0]
+
+[node name="Context" parent="." instance=ExtResource("2_101e6")]
 
 [node name="2D World" type="Node2D" parent="."]
 
@@ -2647,5 +2649,3 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("1_2262g")
 stretch_mode = 2
-
-[node name="Context" parent="." instance=ExtResource("2_101e6")]

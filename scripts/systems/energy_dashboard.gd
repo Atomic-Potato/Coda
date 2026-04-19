@@ -157,6 +157,7 @@ func _update_bar(bar: ColorRect, bt: BarTarget, bg_node: Control, cancel_token: 
 			last_frame_time = Time.get_ticks_msec() / 1000.0
 			
 			sub_bar.scale.x = lerpf(initial_value, scale_target, t)
+			if not get_tree(): return
 			await get_tree().process_frame
 		t = 0
 		last_frame_time = (Time.get_ticks_msec() / 1000.0)
@@ -187,6 +188,7 @@ func _update_bar(bar: ColorRect, bt: BarTarget, bg_node: Control, cancel_token: 
 				bar.size.x = clamp(bar.size.x, bt.target, initial_value)
 			else:
 				bar.size.x = clamp(bar.size.x, initial_value, bt.target)
+			if not get_tree(): return
 			await get_tree().process_frame
 		
 		if not is_increasing:

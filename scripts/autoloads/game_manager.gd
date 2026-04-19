@@ -24,7 +24,7 @@ func _check_for_game_loss()-> void:
 		restart_game()
 
 func restart_game()-> void:
-	await get_tree().create_timer(0.1).timeout
+	await get_tree().create_timer(1).timeout
 	get_tree().reload_current_scene()
 
 func forge_random_star_object()-> Star:
