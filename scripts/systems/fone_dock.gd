@@ -5,6 +5,7 @@ class_name FoneDock extends Control
 @export var _keypad_grid: GridContainer
 @export var fone: Fone
 @export var _light: Light
+@export var _animator: AnimationPlayer
 
 signal in_call_changed(in_call: bool)
 var in_call: bool:
@@ -43,6 +44,7 @@ func _ready():
 	state_changed.connect(_on_state_changed)
 	
 	state = State.DISABLED
+	_update_visibility()
 
 
 func _on_key_pressed(key: KeypadButton)-> void:
@@ -110,6 +112,16 @@ func _on_star_changed()-> void:
 	else:
 		state = State.DISABLED
 	in_call = false
+	_update_visibility()
+
+var is_hidden: bool
+func _update_visibility()-> void:
+	if star and is_hidden: 
+		is_hidden = false
+		_animator.play_backwards('hide')
+	elif not is_hidden: 
+		_animator.play('hide')
+		is_hidden = true
 
 func _on_state_changed()-> void:
 	match state:

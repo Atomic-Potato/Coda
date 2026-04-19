@@ -11,6 +11,7 @@ class_name TimeScope extends Control
 @export var _accuracy_light: Light
 @export var _state_light: Light
 @export var _switch: ShipButton
+@export var _animator: AnimationPlayer
 
 signal accuracy_found
 
@@ -36,6 +37,8 @@ var ctxt: Context
 var initialized: bool
 func initialize(context: Context = null):
 	self.ctxt = context
+	
+	_update_visibility()
 	
 	state_changed.connect(_on_state_changed)
 	state = State.DISABLED
@@ -97,6 +100,16 @@ func _on_state_changed(prev_state: State)-> void:
 func _on_star_update()-> void:
 	# This is an exception
 	state = State.DISABLED
+	_update_visibility()
+
+var is_hidden: bool
+func _update_visibility()-> void:
+	if star and is_hidden: 
+		is_hidden = false
+		_animator.play_backwards('hide')
+	elif not is_hidden: 
+		_animator.play('hide')
+		is_hidden = true
 
 func _on_frequency_update(value: float)-> void:
 	_sine_wave.frequency = remap(value,

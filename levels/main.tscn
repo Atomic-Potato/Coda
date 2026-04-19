@@ -1,4 +1,4 @@
-[gd_scene load_steps=134 format=3 uid="uid://b22bc2m4n4nyi"]
+[gd_scene load_steps=143 format=3 uid="uid://b22bc2m4n4nyi"]
 
 [ext_resource type="Texture2D" uid="uid://xfa1lp40lopk" path="res://graphics/ship/border.png" id="1_2262g"]
 [ext_resource type="Script" uid="uid://dboil8pibchd7" path="res://scripts/initializer.gd" id="1_lwrit"]
@@ -457,6 +457,42 @@ animations = [{
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_66hhv"]
 load_path = "res://.godot/imported/cable_endpoint1.png-f0c83d129587c405fb211d24ec89fa4d.ctex"
 
+[sub_resource type="Animation" id="Animation_eubvn"]
+resource_name = "hide"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.28, 0.28),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-56, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lqknd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_suol0"]
+_data = {
+&"RESET": SubResource("Animation_lqknd"),
+&"hide": SubResource("Animation_eubvn")
+}
+
 [sub_resource type="Animation" id="Animation_lajhm"]
 length = 0.001
 tracks/0/type = "value"
@@ -896,6 +932,80 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_t11aa"),
 &"flicker_selection": SubResource("Animation_42es5")
+}
+
+[sub_resource type="Animation" id="Animation_ab3qh"]
+resource_name = "hide"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(0.28, 0.28),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-36, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_quwh8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h8rj1"]
+_data = {
+&"RESET": SubResource("Animation_quwh8"),
+&"hide": SubResource("Animation_ab3qh")
+}
+
+[sub_resource type="Animation" id="Animation_h8rj1"]
+resource_name = "hide"
+length = 0.75
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(0.28, 0.28),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(36, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ljv8w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ljv8w"]
+_data = {
+&"RESET": SubResource("Animation_ljv8w"),
+&"hide": SubResource("Animation_h8rj1")
 }
 
 [sub_resource type="Animation" id="Animation_cysbd"]
@@ -1799,7 +1909,7 @@ grow_vertical = 0
 texture = ExtResource("31_42es5")
 stretch_mode = 2
 
-[node name="TimeScope" type="Control" parent="Ship" node_paths=PackedStringArray("_sine_wave", "_frequency_handle", "_amplitude_handle", "_wave_animator", "_accuracy_label", "_accuracy_light", "_state_light", "_switch")]
+[node name="TimeScope" type="Control" parent="Ship" node_paths=PackedStringArray("_sine_wave", "_frequency_handle", "_amplitude_handle", "_wave_animator", "_accuracy_label", "_accuracy_light", "_state_light", "_switch", "_animator")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1816,6 +1926,12 @@ _accuracy_label = NodePath("BaseTexture/Accuracy")
 _accuracy_light = NodePath("LightSquare")
 _state_light = NodePath("TimeScopeLight")
 _switch = NodePath("BaseTexture/ShipSwitchSmall")
+_animator = NodePath("TimeScopeAnimator")
+
+[node name="TimeScopeAnimator" type="AnimationPlayer" parent="Ship/TimeScope"]
+libraries = {
+&"": SubResource("AnimationLibrary_suol0")
+}
 
 [node name="BackTexture" type="TextureRect" parent="Ship/TimeScope"]
 layout_mode = 1
@@ -2249,7 +2365,7 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="LuminIndicator" type="Control" parent="Ship" node_paths=PackedStringArray("_small_light", "_big_light", "_button")]
+[node name="LuminIndicator" type="Control" parent="Ship" node_paths=PackedStringArray("_small_light", "_big_light", "_button", "_animator")]
 layout_mode = 1
 anchors_preset = 0
 mouse_filter = 2
@@ -2257,6 +2373,12 @@ script = ExtResource("33_mig3l")
 _small_light = NodePath("LuminIndicatorSmolLight")
 _big_light = NodePath("bigLight")
 _button = NodePath("LuminButton")
+_animator = NodePath("LuminAnimator")
+
+[node name="LuminAnimator" type="AnimationPlayer" parent="Ship/LuminIndicator"]
+libraries = {
+&"": SubResource("AnimationLibrary_h8rj1")
+}
 
 [node name="Underlay" type="TextureRect" parent="Ship/LuminIndicator"]
 layout_mode = 1
@@ -2290,7 +2412,7 @@ offset_top = 36.0
 offset_right = 13.0
 offset_bottom = 47.0
 
-[node name="FoneDock" type="Control" parent="Ship" node_paths=PackedStringArray("_label", "_keypad_grid", "fone", "_light")]
+[node name="FoneDock" type="Control" parent="Ship" node_paths=PackedStringArray("_label", "_keypad_grid", "fone", "_light", "_animator")]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
@@ -2301,6 +2423,12 @@ _label = NodePath("KeypadLabel")
 _keypad_grid = NodePath("Keypad")
 fone = NodePath("FoneDown/Fone")
 _light = NodePath("FoneDockLight")
+_animator = NodePath("FoneDockAnimator")
+
+[node name="FoneDockAnimator" type="AnimationPlayer" parent="Ship/FoneDock"]
+libraries = {
+&"": SubResource("AnimationLibrary_ljv8w")
+}
 
 [node name="bg" type="ColorRect" parent="Ship/FoneDock"]
 layout_mode = 0
