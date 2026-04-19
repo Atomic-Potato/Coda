@@ -8,7 +8,7 @@ func initialize(context: Context = null):
 	self.ctxt = context
 	if not (Engine.is_editor_hint() or OS.is_debug_build()): return
 	DirAccess.make_dir_absolute("user://Screenshots")
-	write('Press H for list of hax')
+	#write('Press H for list of hax')
 	
 	
 func _process(_delta):
